@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 6 章　注意力分數的計算與點積模型</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 6 章　注意力分數的計算與點積模型</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱》第 6/7 章</p>
+</div>
+<h2>1. 注意力分數的計算與點積模型 <small><a href="https://youtu.be/hYdO9CscNes?t=1290" target="_blank">⏱ 21:30</a></small></h2>
+<p><strong>本章要回答的問題</strong>：模型該如何自動計算兩個向量之間的關聯程度（即 Attention Score）？</p>
+<p><strong>直覺</strong>：這就像是在社群網路分析或圖神經網路中，我們要去計算兩個節點（例如兩個使用者或兩個概念）之間的邊權重一樣（補充）。我們希望透過節點自身的特徵，來量化彼此的關聯性。不過，直接拿兩個原始特徵向量去做內積有時不夠靈活，因為傳送訊息的人和接收訊息的人扮演的角色不同；這就像在傳播學中，發訊者（Sender）與收訊者（Receiver）的權責不對等，不能單靠雙方原始屬性直接衡量，必須先經過不同的視角轉換（補充）。</p>
+<p><strong>正式說明</strong>：在自注意力機制（Self-attention）中，為了計算兩個向量之間的注意力分數（Attention Score，即 <span class="math inline">$\alpha$</span>），我們需要衡量它們的關聯程度 [21:30]。最常見的做法是點積模型（Dot-product model） [21:40]。給定兩個輸入向量 <span class="math inline">$a^i$</span> 與 <span class="math inline">$a^j$</span>，我們分別將它們乘以兩個不同的權重矩陣 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 得到查詢向量（Query）<span class="math inline">$q$</span> 與鍵向量（Key）<span class="math inline">$k$</span> [21:50]：
+<div class="math inline">$$q = W^q a^i$$</div>
+<div class="math inline">$$k = W^k a^j$$</div>
+接著，我們計算 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 的內積（Dot product）來得到純量（Scalar）<span class="math inline">$\alpha$</span> [22:15]：
+<div class="math inline">$$\alpha = q \cdot k = (W^q a^i)^T (W^k a^j)$$</div>
+這裡的 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 是可學習的引數矩陣。除了點積模型外，亦有將 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 串接後送入激勵函式（Activation function）的加法模型（Additive attention），但在 Transformer 中最常使用的仍是點積模型 [22:23]。</p>
+<p><strong>例子</strong>：假設我們有兩個維度為 2 的輸入向量 <span class="math inline">$a^1 = [1, 0]^T$</span> 與 <span class="math inline">$a^2 = [0, 1]^T$</span>，以及簡單的權重矩陣 <span class="math inline">$W^q = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$</span> 與 <span class="math inline">$W^k = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}$</span>。我們可計算出 <span class="math inline">$q = W^q a^1 = [1, 0]^T$</span>，而 <span class="math inline">$k = W^k a^2 = [1, 0]^T$</span>。接著計算兩者的內積得到注意力分數 <span class="math inline">$\alpha = q \cdot k = (1)(1) + (0)(0) = 1$</span>（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為計算注意力分數時，可以直接拿原始輸入向量 <span class="math inline">$a^i$</span> 和 <span class="math inline">$a^j$</span> 互相比對或做內積；但正確的做法是必須先透過 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 將其投影到 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 的空間中，才能有效地捕捉不對稱且具任務導向的關聯性 [21:50]。</p>
+<p><strong>小結</strong>：1. 注意力分數 <span class="math inline">$\alpha$</span> 用於量化兩個向量之間的關聯程度。2. 點積模型透過 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 矩陣將輸入轉換為 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 後進行內積運算。3. 雖然存在加法模型等其他計算方式，但點積模型是 Transformer 架構中最常用的標準做法 [22:33]。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在計算自注意力機制的注意力分數（Attention Score）時，關於模型設計與運算過程，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1290" target="_blank">⏱ 21:30</a></small></p><ol type='A'><li>模型直接將兩個原始輸入向量 <span class="math inline">$a^i$</span> 與 <span class="math inline">$a^j$</span> 進行內積來作為注意力分數。</li><li>我們需要透過不同的權重矩陣 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 將輸入向量分別轉換為 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 向量，再進行點積運算。</li><li>加法模型（Additive attention）是目前 Transformer 架構中最常使用的注意力分數計算方法。</li><li>注意力分數 <span class="math inline">$\alpha$</span> 是一個高維度的矩陣，用來記錄整段序列所有特徵的交互作用。</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二個選項，因為根據課程內容，計算 <span class="math inline">$\alpha$</span> 時必須先將輸入分別乘上 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 得到 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 再做點積。第一個選項錯在誤以為可以直接用原始輸入向量計算；第三個選項錯在把最常用的點積模型與加法模型搞混了（Transformer 使用的是點積模型而非加法模型）；第四個選項錯在 <span class="math inline">$\alpha$</span> 經點積後得到的是一個純量（Scalar）而非高維矩陣。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:41:07</footer></body></html>

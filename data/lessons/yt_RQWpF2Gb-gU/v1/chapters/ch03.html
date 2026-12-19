@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 3 章　量子搜尋界限與 NP 問題的二次方加速</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 3 章　量子搜尋界限與 NP 問題的二次方加速</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 3/9 章</p>
+</div>
+<h2>1. 量子搜尋界限與 NP 問題的二次方加速 <small><a href="https://youtu.be/RQWpF2Gb-gU?t=194" target="_blank">⏱ 03:14</a></small></h2>
+<h3>直覺說明</h3>
+<p>在流行科普中，大眾常誤以為量子電腦只要利用量子疊加態進行「平行運算」，就能對所有問題帶來指數加速（Exponential Speedup），將時間複雜度降至 <span class="math inline">$\mathcal{O}(\log N)$</span>。然而這是一種常見的誤解。事實上，能夠獲得指數加速的問題極為罕見且具備特殊結構（最著名的例子是用於質因數分解的 Shor 演算法）。</p>
+<p>對於一般性的無結構搜尋或黑盒驗證問題，量子計算所能提供的加速度極限並非指數級，而是<strong>二次方加速（Quadratic Speedup）</strong>，其複雜度為 <span class="math inline">$\mathcal{O}(\sqrt{N})$</span>。雖然二次方加速不如指數加速令人驚嘆，但它的重要性在於「通用性」。</p>
+<h3>正式定義與理論下限</h3>
+<p>這類搜尋問題代表了電腦科學中極為廣泛的一類問題——<strong>NP 問題（NP Problems）</strong>。NP 問題的特徵是：給定一個候選解，我們能快速（在多項式時間內）完成<strong>驗證（Verification）</strong>，但要尋找正確解卻非常困難。</p>
+<p>關於量子搜尋的複雜度界限，有兩個關鍵的時間節點與理論成果：</p>
+<ol>
+<li><strong>理論下限（Theoretical Lower Bound）</strong>：1994 年的理論證明指出，量子電腦在面對無結構搜尋問題時，其計算極限不可能超越 <span class="math inline">$\mathcal{O}(\sqrt{N})$</span>。</li>
+<li><strong>演算法實現</strong>：1996 年，羅夫·古羅佛（Lov Grover）提出了<strong>古羅佛演算法（Grover's Algorithm）</strong>，成功達到了這個 <span class="math inline">$\mathcal{O}(\sqrt{N})$</span> 的理論下限。</li>
+</ol>
+<p>在漸進記號（Big-O Notation）背後，Grover 演算法的精確迭代步數為：
+<div class="math inline">$$\text{Steps} \approx \frac{\pi}{4} \sqrt{N}$$</div>
+這項結果證明瞭，對於任何只要能設計出黑盒驗證機制的 NP 問題，量子電腦都能提供穩定的二次方加速。</p>
+<h3>具體例子</h3>
+<p>假設我們要在一個包含 <span class="math inline">$N$</span> 個選項的資料庫中搜尋唯一符合條件的目標解：</p>
+<ul>
+<li>
+<p><strong>案例一：包含 <span class="math inline">$N = 1,000,000$</span>（一百萬）個選項</strong></p>
+<ul>
+<li>經典電腦（平均）：需要嘗試 <span class="math inline">$\frac{N}{2} = 500,000$</span> 次試驗，複雜度為 <span class="math inline">$\mathcal{O}(N)$</span>。</li>
+<li>Grover 演算法：大約只需要 <span class="math inline">$\frac{\pi}{4} \sqrt{1,000,000} \approx \frac{\pi}{4} \times 1,000 \approx 785$</span> 次操作，數量級為 <span class="math inline">$1,000$</span> 步（<span class="math inline">$\mathcal{O}(\sqrt{N})$</span>）。</li>
+</ul>
+</li>
+<li>
+<p><strong>案例二：搜尋空間擴大至 <span class="math inline">$N = 1,000,000,000,000$</span>（一兆）個選項</strong></p>
+<ul>
+<li>經典電腦：需要約 <span class="math inline">$5 \times 10^{11}$</span> 次嘗試。</li>
+<li>Grover 演算法：僅需約 <span class="math inline">$1,000,000$</span>（一百萬）次操作即可完成。</li>
+</ul>
+</li>
+</ul>
+<p>雖然 <span class="math inline">$\mathcal{O}(\sqrt{N})$</span> 演算法在實際工程應用中仍需考慮其他常數與硬體開銷，但它作為一種可泛化至所有 NP 問題的通用加速手段，在理論與應用層面上皆具備極高的震撼力與美感。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於無結構搜尋問題的量子複雜度界限與 NP 問題加速，下列敘述何者正確？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=194" target="_blank">⏱ 03:14</a></small></p><ol type='A'><li>量子電腦利用平行疊加態，普遍能將所有 NP 問題的搜尋複雜度降低至 O(log N) 的指數加速</li><li>1994 年已證明無結構量子搜尋的理論下限為 O(√N)，而 Grover 演算法在 1996 年實現了此二次方加速</li><li>Shor 演算法證明瞭所有搜尋問題都能獲得指數加速（Exponential Speedup）</li><li>Grover 演算法的精確複雜度隱藏了常數 1/2，代表搜尋所需步驟精確為 N/2 次</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 B 正確。1994 年理論證明量子無結構搜尋的下限為 O(√N)，Lov Grover 於 1996 年提出了達到此下限的演算法。選項 A 錯誤，O(log N) 指數加速僅適用於極少數特定問題，非普遍 NP 問題；選項 C 錯誤，Shor 演算法僅針對質因數分解等特定問題達成指數加速，非一般搜尋問題；選項 D 錯誤，Grover 演算法隱藏的精確常數項為 π/4。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

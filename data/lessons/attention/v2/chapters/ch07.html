@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 7 章　機器翻譯實驗成果與模型變體評估</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 7 章　機器翻譯實驗成果與模型變體評估</h1><p class='src'>來源：<a href="https://arxiv.org/pdf/1706.03762" target="_blank">Attention Is All You Need</a></p><div class='sum'><p>《Transformer 模型的架構與自注意力機制解析》第 7/8 章</p>
+</div>
+<h2>1. 機器翻譯實驗成果與模型變體評估 <small><a href="https://arxiv.org/pdf/1706.03762#page=8" target="_blank">⏱ p.8</a></small></h2>
+<p><strong>本章要回答的問題</strong>：Transformer 在各大機器翻譯任務上的 BLEU 表現與各組件消融實驗結果為何？</p>
+<p><strong>直覺</strong>：想像你在開發一個大型 AI 專案（類似你獲得國科會大專生研究計畫時的經驗），你必須透過「消融實驗（Ablation Study）」來證明自己加的每一模組（如 Graph Embedding）都不是多餘的。這就像你在調校圖神經網路時，把層數、聚合函數或 dropout 一個一個拿掉或修改，看準確率（Accuracy）會怎麼掉。不過，機器學習的消融實驗沒辦法像數學證明那樣完美隔離所有變因，因為超參數之間常常會互相影響（補充）。</p>
+<p><strong>正式說明</strong>：在機器翻譯評估中，我們採用雙語評估下（BLEU，Bilingual Evaluation Understudy）分數來衡量模型輸出與參考譯文之間的字面相似度。根據實驗結果，大模型在 WMT 2014 英語對德語（English-to-German, EN-DE）任務上創下了 28.4 的 BLEU 新紀錄，而在英語對法語（English-to-French, EN-FR）任務上則達到了 41.8 的 BLEU 分數 (p.8)。為了評估架構中各組件的影響，研究團隊對基本模型（Base model）進行了消融實驗，調整了注意力頭數 <span class="math inline">$h$</span>、鍵與值維度 <span class="math inline">$d_k, d_v$</span>，以及 dropout 率 <span class="math inline">$P_{drop}$</span> 等超參數，並透過 dev 集（newstest2013）的困惑度（Perplexity, PPL）與 BLEU 分數來觀察效能變化 (p.9)。</p>
+<p><strong>例子</strong>：假設我們在基礎模型中將注意力頭數 <span class="math inline">$h$</span> 從 8 改為單頭（<span class="math inline">$h=1$</span>），在保持總運算量不變的情況下，其開發集上的 BLEU 分數會下降 0.9；而當我們將鍵的大小 <span class="math inline">$d_k$</span> 縮小（例如從 64 減至 16 或 32 時），模型辨識鍵與值相容性的能力變差，導致模型品質顯著下滑 (p.9)。這就像你在設計異質圖神經網路時，如果把特徵投影的維度壓得太小，圖節點之間的語意訊息就會遺失。</p>
+<p><strong>常見誤解</strong>：初學者常以為消融實驗中「把模型改大就一定能無條件獲得更好的泛化能力」，但事實上，如果沒有配合適當的正規化策略（如調整 <span class="math inline">$P_{drop}$</span> ），模型很容易在訓練集上過擬合（Overfitting），導致驗證集表現下降。另一個誤解是認為 BLEU 分數愈高就代表語意絕對完美，但 BLEU 本質上只基於 n-gram 的精確度匹配，無法完全捕捉深層語意（補充）。</p>
+<p><strong>小結</strong>：• 透過在 WMT 2014 機器翻譯任務上的測試，Transformer 的大模型（Transformer (big)）在 EN-DE 與 EN-FR 分別創下了 28.4 與 41.8 的 BLEU 新高紀錄 (p.8)。• 消融實驗證實，過少或過多的注意力頭數、以及縮小金鑰維度 <span class="math inline">$d_k$</span> 均會負面影響模型表現 (p.9)。• 實驗同時證明，適當的 dropout 與夠大的模型規模是避免過擬合與維持高效能的關鍵 (p.9)。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 根據 Transformer 的消融實驗結果（Table 3），若在維持總運算量不變的前提下，將注意力頭數（h）從原先的 8 減少為單頭（h=1），對模型在開發集上的翻譯表現會產生什麼影響？</b> <small><a href="https://arxiv.org/pdf/1706.03762#page=8" target="_blank">⏱ p.8</a></small></p><ol type='A'><li>BLEU 分數會顯著下降（約 0.9），顯示多頭機制有助於不同表示子空間的資訊萃取</li><li>BLEU 分數會顯著上升，因為單頭注意力機制的計算參數較少且不易過擬合</li><li>BLEU 分數完全不會改變，因為總運算量保持不變</li><li>BLEU 分數會上升，因為單頭專注於單一子空間時可以學得更深</li></ol><details><summary>看答案</summary><b>(A)</b> 根據文獻實驗，單頭注意力比最佳設定（h=8）的 BLEU 差了 0.9，證明瞭多頭機制能讓模型同時關注不同表示子空間的重要性。選項 B、D 錯在誤以為引數少或專注單一空間表現會更好；選項 C 錯在忽略了子空間多樣性對模型表達能力影響。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:42:20</footer></body></html>

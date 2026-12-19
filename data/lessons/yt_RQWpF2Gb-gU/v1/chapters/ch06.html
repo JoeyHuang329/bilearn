@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 6 章　Ket 記號與量子閘的矩陣變換（以 Hadamard 閘為例）</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 6 章　Ket 記號與量子閘的矩陣變換（以 Hadamard 閘為例）</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 6/9 章</p>
+</div>
+<h2>1. Ket 記號與量子閘的矩陣變換（以 Hadamard 閘為例） <small><a href="https://youtu.be/RQWpF2Gb-gU?t=842" target="_blank">⏱ 14:02</a></small></h2>
+<h3>直覺說明</h3>
+<p>在經典計算機中，我們使用邏輯閘（Logic Gates）操作二元位元；而在量子計算中，基本的運算單元則是「量子閘（Quantum Gate）」。從幾何視角來看，量子閘的本質就是在高維狀態空間中對態向量（State Vector）進行旋轉（Rotation）或翻轉（Flip）的算子。為了更直觀地標記這些高維向量，量子力學採用了 Dirac Ket 記號（Ket Notation，如 <span class="math inline">$|0\rangle$</span> 與 <span class="math inline">$|1\rangle$</span>）。量子演算法的精髓，就是將一系列量子閘組合起來，將原本無法直接讀取的狀態向量逐步進行空間旋轉，最終使其振幅（Amplitude）與機率集中在代表正確解答的座標軸上。</p>
+<h3>正式定義與幾何變換</h3>
+<p>在單一量子位元（Qubit）的二維狀態空間中，我們可以定義一組標準正交基底向量（Orthonormal Basis Vectors）：
+<div class="math inline">$$|0\rangle = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \quad |1\rangle = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$$</div></p>
+<p>任意量子態 <span class="math inline">$|\psi\rangle$</span> 皆可寫成這組基底向量的權重和（Weighted Sum）：
+<div class="math inline">$$|\psi\rangle = \alpha |0\rangle + \beta |1\rangle = \begin{bmatrix} \alpha \\ \beta \end{bmatrix}$$</div>
+其中 <span class="math inline">$\alpha, \beta \in \mathbb{C}$</span> 且滿足模長歸一化條件 <span class="math inline">$|\alpha|^2 + |\beta|^2 = 1$</span>。當系統包含 <span class="math inline">$k$</span> 個 Qubit 時，狀態空間的維度將呈指數型成長為 <span class="math inline">$2^k$</span> 維，每個座標軸代表一個特定的位元串（Bit String）。</p>
+<p>**Hadamard 閘（Hadamard Gate）**是量子計算中最基礎且重要的量子閘之一，簡記為 <span class="math inline">$H$</span>。它的線性矩陣表示如下：
+<div class="math inline">$$H = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}$$</div></p>
+<p>當 Hadamard 閘作用於基底向量時，會將確定態轉換為等權重疊加態（Equal Superposition）：
+<div class="math inline">$$H|0\rangle = \frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle$$</div>
+<div class="math inline">$$H|1\rangle = \frac{1}{\sqrt{2}}|0\rangle - \frac{1}{\sqrt{2}}|1\rangle$$</div></p>
+<h3>具體例子</h3>
+<p>假設我們初始輸入一個確定狀態 <span class="math inline">$|\psi_0\rangle = |0\rangle = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$</span>（在幾何上對應於正右方的單位向量）。
+對其套用 Hadamard 閘進行矩陣變換：
+<div class="math inline">$$|\psi_1\rangle = H|0\rangle = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{bmatrix}\begin{bmatrix} 1 \\ 0 \end{bmatrix} = \begin{bmatrix} \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} \end{bmatrix} = \frac{1}{\sqrt{2}}|0\rangle + \frac{1}{\sqrt{2}}|1\rangle$$</div></p>
+<p>在幾何空間中，這個變換將正右方的向量旋轉並翻轉至東北斜向 45 度角的對角線方向。若在此時進行測量，根據 Born 規則（Born Rule），讀出 <span class="math inline">$0$</span> 的機率為 <span class="math inline">$|\frac{1}{\sqrt{2}}|^2 = 0.5$</span>，讀出 <span class="math inline">$1$</span> 的機率亦為 <span class="math inline">$|\frac{1}{\sqrt{2}}|^2 = 0.5$</span>。Hadamard 閘成功地將一個完全確定的狀態轉換成了一個 50-50 均勻機率的量子疊加態。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於 Dirac Ket 記號與 Hadamard 閘（Hadamard Gate）的矩陣變換特性，下列敘述何者正確？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=842" target="_blank">⏱ 14:02</a></small></p><ol type='A'><li>Hadamard 閘會將確定態 <span class="math inline">$|0\rangle$</span> 映射至測量結果永遠為 0 的確定狀態</li><li>Hadamard 閘本質上是對態向量進行旋轉與翻轉，能將確定態 <span class="math inline">$|0\rangle$</span> 轉換為等權重疊加態 <span class="math inline">$\frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$</span></li><li>若系統包含 <span class="math inline">$k$</span> 個 Qubit，狀態空間的維度僅呈線性成長為 <span class="math inline">$2k$</span> 維</li><li>Hadamard 閘作用後會改變態向量的模長，導致總機率分佈不再等於 1</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 1 正確：Hadamard 閘的作用是在空間中對態向量進行幾何變換（旋轉/翻轉），將確定態 <span class="math inline">$|0\rangle$</span> 轉換為各佔 50% 機率的均勻疊加態 <span class="math inline">$\frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$</span>。選項 0 錯誤，因為轉換後測量結果為 0 與 1 的機率各佔半；選項 2 錯誤， <span class="math inline">$k$</span> 個 Qubit 的狀態空間維度為指數成長的 <span class="math inline">$2^k$</span> 維；選項 3 錯誤，量子閘必須維持單位向量的保模性（Unitary），測量總機率始終保持為 1。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

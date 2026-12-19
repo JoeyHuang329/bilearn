@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 5 章　Born 規則、態向量塌陷與 Qubit 幾何幾何表示</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 5 章　Born 規則、態向量塌陷與 Qubit 幾何幾何表示</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 5/9 章</p>
+</div>
+<h2>1. Born 規則、態向量塌陷與 Qubit 幾何幾何表示 <small><a href="https://youtu.be/RQWpF2Gb-gU?t=548" target="_blank">⏱ 09:08</a></small></h2>
+<h3>直覺說明</h3>
+<p>在量子計算中，雖然我們最終從記憶體讀取到的是經典的離散位元串（Bit Strings），但系統在測量前的狀態並非單純的機率分佈，而是由一個高維的「態向量（State Vector）」來描述。</p>
+<p>量子測量具有一個獨特的特性——「態向量塌陷（State Collapse）」。當我們讀取記憶體並觀測到某個特定結果時，原先處於疊加狀態的態向量會瞬間改變，使所有機率完全集中於剛被讀出的數值上。因此，若在測量後立即重複讀取記憶體，將只會持續獲得相同的觀測結果。</p>
+<h3>正式定義與幾何表示</h3>
+<p>假設一個量子系統有 <span class="math inline">$N$</span> 種可能的離散輸出結果（對應 <span class="math inline">$N$</span> 維空間），其量子狀態由態向量 <span class="math inline">$\mathbf{v} = [c_1, c_2, \dots, c_N]^T$</span> 描述：</p>
+<ol>
+<li>
+<p><strong>Born 規則（Born Rule）</strong>：
+測量時觀測到第 <span class="math inline">$i$</span> 個結果的機率 <span class="math inline">$P(i)$</span> 等於該分量模長的平方：
+<div class="math inline">$$P(i) = |c_i|^2$$</div>
+態向量的分量可以為負數（Negative Values）。雖然翻轉分量正負號不會改變平方後的機率（<span class="math inline">$|c_i|^2 = |-c_i|^2$</span>），但在量子計算中這被視為完全不同的狀態，正負號翻轉在 Grover 演算法中扮演極核心的角色。</p>
+</li>
+<li>
+<p><strong>幾何限制與量子位元（Qubit）</strong>：
+由於所有可能結果的機率總和必須為 <span class="math inline">$1$</span>：
+<div class="math inline">$$\sum_{i=1}^{N} P(i) = \sum_{i=1}^{N} |c_i|^2 = 1$$</div>
+這代表態向量 <span class="math inline">$\mathbf{v}$</span> 的長度恆為 <span class="math inline">$1$</span>，即態向量必然部位於高維空間的「單位球面（Unit Sphere）」上。</p>
+<p>對於只有 <code>0</code> 與 <code>1</code> 兩種輸出的最簡系統——量子位元（Qubit），其態向量為二維向量 <span class="math inline">$\mathbf{v} = [x, y]^T$</span>，受限於「單位圓（Unit Circle）」上，滿足 <span class="math inline">$x^2 + y^2 = 1$</span>。其中 <span class="math inline">$x$</span> 軸方向對應結果 <code>0</code>（機率 <span class="math inline">$x^2$</span>），<span class="math inline">$y$</span> 軸方向對應結果 <code>1</code>（機率 <span class="math inline">$y^2$</span>）。當進行測量並讀出 <code>0</code> 時，態向量會瞬間塌陷並沿著 <span class="math inline">$x$</span> 軸方向重合。</p>
+</li>
+</ol>
+<h3>具體範例</h3>
+<p>以 <span class="math inline">$4$</span> 個位元的量子系統為例，系統包含 <span class="math inline">$2^4 = 16$</span> 個可能的輸出結果，其態向量擁有 <span class="math inline">$16$</span> 個分量。若對應位元串 <code>0011</code> 的分量數值為 <span class="math inline">$-0.5$</span>，根據 Born 規則，讀取時觀測到 <code>0011</code> 的機率為：
+<div class="math inline">$$P(0011) = (-0.5)^2 = 0.25 \quad (25\%)$$</div>
+一旦觀測到 <code>0011</code>，態向量會立即發生塌陷，使對應 <code>0011</code> 的機率集中為 <span class="math inline">$100\%$</span>，其餘 <span class="math inline">$15$</span> 個位元串的分量皆歸零。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 根據 Born 規則與量子態向量塌陷機制，若某量子系統中對應位元串 <code>0011</code> 的態向量分量數值為 <span class="math inline">$-0.5$</span>，下列敘述何者正確？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=548" target="_blank">⏱ 09:08</a></small></p><ol type='A'><li>觀測到 <code>0011</code> 的機率為 <span class="math inline">$-0.25$</span>，代表系統處於不穩定的物理狀態</li><li>觀測到 <code>0011</code> 的機率為 <span class="math inline">$0.25$</span>；若將該分量正負號翻轉改為 <span class="math inline">$0.5$</span>，雖然觀測機率相同，但代表不同的量子狀態</li><li>觀測到 <code>0011</code> 的機率為 <span class="math inline">$0.5$</span>，因為機率等於態向量分量的絕對值</li><li>測量並成功讀取到 <code>0011</code> 後，若立即再次讀取記憶體，仍有 <span class="math inline">$75\%$</span> 的機率讀取到其他的位元串</li></ol><details><summary>看答案</summary><b>(B)</b> 根據 Born 規則，機率等於分量模長（幅值）的平方，因此 <span class="math inline">$(-0.5)^2 = 0.25$</span>（<span class="math inline">$25\%$</span>）。分量的正負號雖不影響當下的觀測機率，但代表不同的量子狀態（在演算法中極為關鍵）。此外，測量後狀態會發生塌陷，再次讀取只會以 <span class="math inline">$100\%$</span> 機率持續看到 <code>0011</code>。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

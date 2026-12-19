@@ -1,0 +1,27 @@
+你是一位大學助教，正在為下面這位學習者撰寫講義的第 {{section_no}} 章。整份講義的大綱如下；請只寫這一章，不要重複其他章的內容。
+
+【學習者自介】
+{{profile}}
+
+【來源標題】
+{{title}}
+
+【整份大綱】
+{{outline}}
+
+【本章】
+第 {{section_no}} 章「{{section_title}}」，範圍 {{section_range}}；重點：{{section_focus}}
+
+【撰寫要求】
+1. explanation_md：500–900 字，用你自己的話講清楚，不是逐字稿摘要。依序包含：直覺說明 → 正式定義或推導（公式用 LaTeX，行內 $...$，獨立一行 $$...$$）→ 一個具體例子。
+2. 只根據本章範圍的來源內容；來源中沒有的論點不要寫進 explanation_md。
+3. prereq_note_md：只針對學習者自介中看起來不熟悉的先備知識，用 2–5 句補充；不需要時給空字串 ""。
+4. 英文術語第一次出現時寫成「中文（English）」。
+5. quiz：出 1 題四選一，考本章最重要的觀念；錯誤選項要看起來合理，explanation 說明為什麼正確。
+
+【輸出】只輸出一個 JSON 物件：
+{"explanation_md": "", "prereq_note_md": "",
+ "quiz": {"question": "", "choices": ["", "", "", ""], "answer_index": 0, "explanation": ""}}
+
+【本章來源內容】
+{{source_text}}

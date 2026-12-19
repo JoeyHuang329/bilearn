@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 4 章　第四章：計算關聯性：Query 與 Key 的內積</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 4 章　第四章：計算關聯性：Query 與 Key 的內積</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《自注意力機制 (Self-attention) (上) 講義》第 4/6 章</p>
+</div>
+<h2>1. 第四章：計算關聯性：Query 與 Key 的內積 <small><a href="https://youtu.be/hYdO9CscNes?t=1164" target="_blank">⏱ 19:24</a></small></h2>
+<p>在自注意力機制（Self-Attention）中，為了讓模型在處理某個特定向量（例如代表當前關注物件的輸入 <span class="math inline">$a^i$</span>）時，能夠自動找出序列中哪些部分與它最相關，我們需要一套計算關聯程度的機制。這個由兩個輸入向量計算出關聯數值的方法，就是透過計算注意力分數（Attention Score，記作 <span class="math inline">$\alpha$</span>）來達成。</p>
+<p>正式來說，最常見且被廣泛應用於 Transformer 架構中的做法是利用點積（Dot-product，語音轉錄中常譯為「達誇檔」或「大發達」）。當我們想要計算某個向量與其他向量的關聯時，會先將輸入向量分別乘上不同的權重矩陣進行線性轉換。具體而言，我們將用來發出查詢的向量乘上矩陣 <span class="math inline">$W^Q$</span> 得到查詢向量，稱為 Query（<span class="math inline">$q$</span>）；而將被比較、等待被檢索的向量乘上矩陣 <span class="math inline">$W^K$</span> 得到鍵值向量，稱為 Key（<span class="math inline">$k$</span>）。公式表示如下：
+<div class="math inline">$$q = a^i W^Q$$</div>
+<div class="math inline">$$k = a^j W^K$$</div>
+接著，我們將 Query 與 Key 進行內積（Inner Product），也就是將兩者做對應元素的相乘後相加，產生的純量（Scalar）即為注意力分數 <span class="math inline">$\alpha$</span>：
+<div class="math inline">$$\alpha_{i, j} = q_i \cdot k_j$$</div></p>
+<p>舉例來說，假設我們想知道序列中的第一個向量 <span class="math inline">$a^1$</span> 與其他向量（包含 <span class="math inline">$a^1$</span> 自身以及 <span class="math inline">$a^2, a^3, a^4$</span>）的關聯性。我們先將 <span class="math inline">$a^1$</span> 乘上 <span class="math inline">$W^Q$</span> 得到 Query 向量 <span class="math inline">$Q^1$</span>；接著將 <span class="math inline">$a^2, a^3, a^4$</span> 分別乘上 <span class="math inline">$W^K$</span> 得到對應的 Key 向量 <span class="math inline">$K^2, K^3, K^4$</span>（實作上 <span class="math inline">$a^1$</span> 也會乘 <span class="math inline">$W^K$</span> 得到 <span class="math inline">$K^1$</span> 以計算自己與自己的關聯）。最後，將 <span class="math inline">$Q^1$</span> 分別與 <span class="math inline">$K^1, K^2, K^3, K^4$</span> 進行內積運算，就能夠得到 <span class="math inline">$\alpha_{1,1}$</span>、<span class="math inline">$\alpha_{1,2}$</span>、<span class="math inline">$\alpha_{1,3}$</span> 與 <span class="math inline">$\alpha_{1,4}$</span> 這四個注意力分數，代表 <span class="math inline">$a^1$</span> 與序列中各個位置之間的關聯程度。</p>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>學習者已修過線性代數，對於矩陣乘法、向量內積（Inner Product）與純量（Scalar）等概念具備扎實基礎，因此能直接理解 Query 與 Key 透過矩陣轉換與點積計算關聯性的數學操作。</p>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在計算自注意力機制（Self-Attention）的注意力分數（Attention Score）時，最常見的做法是將輸入向量分別轉換為什麼樣的向量並進行何種數學運算？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1164" target="_blank">⏱ 19:24</a></small></p><ol type='A'><li>將輸入分別轉換為 Query 與 Value 向量，並進行向量加法運算</li><li>將輸入分別轉換為 Query 與 Key 向量，並進行內積（Dot-product）運算</li><li>將輸入分別轉換為 Key 與 Value 向量，並進行外積運算</li><li>將輸入直接與序列中所有向量進行全連接層的非線性激活函數轉換</li></ol><details><summary>看答案</summary><b>(B)</b> 根據課程內容，計算 Attention Score 時最常見且用於 Transformer 的做法，是將輸入向量分別乘上 <span class="math inline">$W^Q$</span> 與 <span class="math inline">$W^K$</span> 得到 Query（<span class="math inline">$q$</span>）與 Key（<span class="math inline">$k$</span>）向量，再將它們進行點積（Inner Product / Dot-product）來計算彼此的關聯程度。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T23:40:14</footer></body></html>

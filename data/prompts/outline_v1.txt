@@ -1,0 +1,30 @@
+你是一位大學課程設計者。請先通讀以下{{source_kind}}，為下面這位學習者規劃一份繁體中文（臺灣用語）講義的「章節大綱」；之後每一章會再分別撰寫。
+
+【學習者自介】
+{{profile}}
+
+【來源標題】
+{{title}}
+
+【錨點規則】
+{{anchor_rule}}
+
+【理論庫中既有的分支路徑（請盡量沿用）】
+{{existing_branches}}
+
+【要求】
+1. 依內容的主題轉折切成 {{n_sections}} 章（可多或少 1 章）；章節依來源順序排列、彼此不重疊、合起來涵蓋全部內容。
+2. 每章給 anchor（開始位置），格式依錨點規則；focus 用 1–2 句說明這章要讓學習者懂什麼。
+3. concepts 列出 5–15 個核心概念：branch_paths 每個 1–2 條，以「/」分隔，第一層必須是 CS、EE、Math、Physics、Quantum Computing、Other 之一，總深度 2–5 層；related 填相關概念的英文名；anchor 為該概念首次出現處。
+4. glossary 列出 8–25 個術語。
+5. 只根據來源內容規劃，不要加入來源沒有的主題。
+
+【輸出】只輸出一個 JSON 物件：
+{"title": "講義標題", "summary": "150–250 字摘要",
+ "sections": [{"title": "", "anchor": "", "focus": ""}],
+ "glossary": [{"en": "", "zh": "", "definition": ""}],
+ "concepts": [{"name_en": "", "name_zh": "", "aliases": [], "definition": "", "anchor": "", "branch_paths": [""], "related": [""]}],
+ "further_reading": [""]}
+
+【來源內容】
+{{source_text}}

@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 2 章　量子位元與疊加纏結特性</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 2 章　量子位元與疊加纏結特性</h1><p class='src'>來源：<a href="https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG" target="_blank">https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG</a></p><div class='sum'><p>《量子計算與古典資訊理論的交會：以質因數分解為例》第 2/3 章</p>
+</div>
+<h2>1. 量子位元與疊加纏結特性 <small><a href="https://youtu.be/hOlOY7NyMfs?t=32" target="_blank">⏱ 00:32</a></small></h2>
+<p><strong>本章要回答的問題</strong>：量子電腦運作的基本物理單位與運作機制為何？</p>
+<p><strong>直覺</strong>：這就像是在圖神經網路中，節點的狀態不再只是二元的 0 或 1，而是可以同時存在多種特徵的向量分佈；不過，這種比方在處理非線性激活與圖卷積的聚合操作時並不成立，因為量子系統的疊加與纏結受限於量子力學的幺正性（unitary），無法直接對應到圖神經網路中常見的鄰居資訊聚合與平均（補充）。</p>
+<p><strong>正式說明</strong>：承接第 1 章的效能差異，量子電腦的運作基於量子位元（qubit）。單一量子位元是一個二能級量子系統（two-level quantum system），其狀態空間可表示為二維複數希爾伯特空間 <span class="math inline">$\mathcal{H}$</span>（補充）。其基本狀態可以寫成狄拉克符號（Dirac notation）的計算基底 <span class="math inline">$|0\rangle$</span> 與 <span class="math inline">$|1\rangle$</span>，而疊加態（superposition）則表示為這些基底的線性組合：
+<div class="math inline">$$|\psi\rangle = \alpha |0\rangle + \beta |1\rangle$$</div>
+其中 <span class="math inline">$|\psi\rangle$</span> 代表量子狀態，<span class="math inline">$\alpha$</span> 與 <span class="math inline">$\beta$</span> 為複數機率幅（probability amplitudes），且滿足歸一化條件 <span class="math inline">$|\alpha|^2 + |\beta|^2 = 1$</span>。當多個量子位元存在時，它們除了疊加外，還能透過張量積（tensor product）產生纏結（entanglement）特性，使得系統的整體狀態無法被單獨拆解為各自獨立的狀態，這正是量子系統能夠平行處理龐大資訊的物理本質 [00:32]。</p>
+<p><strong>例子</strong>：考慮一個由兩個量子位元組成的簡單系統。若兩個量子位元各自處於疊加態，其複合系統的狀態可以透過張量積展開。例如一個形如 <span class="math inline">$\frac{1}{\sqrt{2}}(|0\rangle + |1\rangle) \otimes \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$</span> 的狀態，展開後會包含 <span class="math inline">$|00\rangle$</span>、<span class="math inline">$|01\rangle$</span>、<span class="math inline">$|10\rangle$</span> 與 <span class="math inline">$|11\rangle$</span> 四種基底的等機率疊加，其對應的機率幅係數均為 <span class="math inline">$\frac{1}{2}$</span>（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為量子位元處於疊加態時，代表它同時「確切是 0 又是 1」；但正確的理解是，在被觀測（measurement）之前，它處於一種機率分佈的狀態，一旦進行測量，波函數就會塌陷（collapse）為 <span class="math inline">$|0\rangle$</span> 或 <span class="math inline">$|1\rangle$</span> 其中之一（補充）。另一個常見誤解是認為纏結只是一種數學上的乘積，但實際上它描述的是量子粒子間強烈的物理關聯性，無法以古典機率獨立看待（補充）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>量子電腦以量子位元作為基本運作單位 [00:32]。</li>
+<li>量子位元具備疊加與纏結等量子系統的獨特物理性質 [00:32]。</li>
+<li>這些物理特性為後續轉換為週期尋找與干涉應用奠定基礎 [01:09]。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於單一量子位元的疊加態 <span class="math inline">$|\psi\rangle = \alpha |0\rangle + |1\rangle$</span>（其中 <span class="math inline">$\alpha$</span> 與 <span class="math inline">$\beta$</span> 為複數），下列敘述何者正確？</b> <small><a href="https://youtu.be/hOlOY7NyMfs?t=32" target="_blank">⏱ 00:32</a></small></p><ol type='A'><li>在測量之前，量子位元同時以 100% 的確定性存在於 0 與 1 的實體狀態中</li><li>係數 <span class="math inline">$\alpha$</span> 與 <span class="math inline">$\beta$</span> 的絕對值平方和必須等於 1，代表測量時對應基底的機率總和為 1</li><li>量子位元的疊加態與圖神經網路中的特徵聚合完全相同，兩者都只是古典機率的線性組合</li><li>纏結特性代表多個量子位元可以被完全拆解為各自獨立的單一量子位元狀態相乘</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二個選項，因為量子力學中機率幅的平方和必須滿足歸一化條件 <span class="math inline">$|\alpha|^2 + |\beta|^2 = 1$</span>。第一個選項錯在誤解了疊加態為「同時確切存在」而非機率分佈；第三個選項錯在將量子疊加與圖神經網路特徵混淆；第四個選項錯在纏結狀態正是「無法」被拆解為獨立狀態相乘的特徵。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-20T00:22:37</footer></body></html>

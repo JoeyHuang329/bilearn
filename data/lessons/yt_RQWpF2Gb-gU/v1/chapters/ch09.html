@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 9 章　迭代次數 (π/4)√N 推導與幾何路徑直觀</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 9 章　迭代次數 (π/4)√N 推導與幾何路徑直觀</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 9/9 章</p>
+</div>
+<h2>1. 迭代次數 (π/4)√N 推導與幾何路徑直觀 <small><a href="https://youtu.be/RQWpF2Gb-gU?t=1607" target="_blank">⏱ 26:47</a></small></h2>
+<h3>直覺說明</h3>
+<p>在 Grover 演算法中，態向量的演化可以簡化為在二維平面上的幾何旋轉（Rotation）。每一次迭代（包含對目標態與均勻疊加態的連續兩次幾何反射（Geometric Reflection））所產生的累積效果，等同於將態向量朝向秘密金鑰（Secret Key）的方向旋轉一個固定小角度 <span class="math inline">$2\theta$</span>。演算法的目標是將態向量從接近垂直目標態的位置，旋轉至盡可能貼近目標態的方向。</p>
+<p>此外，對於量子加速（Quantum Speedup）的本質直觀，比起流行科普中常見的「同時對所有可能輸入進行平行運算」，更貼切的幾何比喻是「畢氏定理（Pythagoras）」。在 <span class="math inline">$N$</span> 維空間中，經典電腦若只能沿著純坐標軸（Pure Coordinate Directions）移動，需要走過 <span class="math inline">$N$</span> 個單位的距離；而量子計算則允許直接行走於高維度的斜線捷徑（Diagonal Shortcut），將路徑距離與所需步數縮減至 <span class="math inline">$\sqrt{N}$</span>。</p>
+<hr />
+<h3>正式推導</h3>
+<p>已知每次迭代產生的淨旋轉角為 <span class="math inline">$2\theta$</span>，其中微小角度 <span class="math inline">$\theta \approx \frac{1}{\sqrt{N}}$</span>（<span class="math inline">$N$</span> 為搜尋空間大小）。初始態向量與目標態接近垂直，欲使向量旋轉至目標態方向，總共需要旋轉大約 <span class="math inline">$90^\circ$</span>，即 <span class="math inline">$\frac{\pi}{2}$</span> 弧度（Radians）。</p>
+<p>因此，最佳迭代次數 <span class="math inline">$R$</span> 可以計算為總旋轉角度除以單次旋轉角度：
+<div class="math inline">$$R \approx \frac{\pi / 2}{2\theta} = \frac{\pi}{4\theta}$$</div></p>
+<p>將 <span class="math inline">$\theta \approx \frac{1}{\sqrt{N}}$</span> 代入上式，即可匯出 Grover 演算法的最佳迭代次數：
+<div class="math inline">$$R \approx \frac{\pi}{4} \sqrt{N}$$</div></p>
+<p>在演算法運作過程中，態向量的分量只需用到正負實數，雖然一般量子態向量更廣義地可包含複數（Complex Numbers）以編碼振幅與相位（Amplitude and Phase），但在 Grover 演算法中僅靠正負號翻轉即可完成。完成 <span class="math inline">$R$</span> 次迭代後進行離散測量，態向量已極度接近目標態，因而有極高機率獲得秘密金鑰。</p>
+<hr />
+<h3>具體例子</h3>
+<p>假設我們在包含 <span class="math inline">$N = 2^{20} \approx 1,048,576$</span>（約一百萬）個選項的搜尋空間中尋找秘密金鑰，這需要使用至少 20 個量子位元（Qubits）的量子電腦。</p>
+<ol>
+<li>計算 <span class="math inline">$\sqrt{N} = \sqrt{2^{20}} = 2^{10} = 1024$</span>。</li>
+<li>計算最佳迭代次數：
+<div class="math inline">$$R \approx \frac{\pi}{4} \times 1024 \approx 804$$</div></li>
+<li>我們將演算法的兩步反射操作精確重複執行 804 次。</li>
+<li>執行完畢後對量子態進行測量。雖然測量結果仍有極小機率非目標金鑰，但我們可以在經典電腦上快速驗證。若不巧失敗，僅需重新執行演算法即可，極少需要執行超過幾次。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在 Grover 演算法中，關於最佳迭代次數 <span class="math inline">$\frac{\pi}{4}\sqrt{N}$</span> 的推導與量子加速的幾何直觀，下列敘述何者正確？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=1607" target="_blank">⏱ 26:47</a></small></p><ol type='A'><li>每次迭代包含兩次連續反射，淨效果為將態向量旋轉 <span class="math inline">$2\theta$</span>（其中 <span class="math inline">$\theta \approx \frac{1}{\sqrt{N}}$</span>），旋轉約 <span class="math inline">$\frac{\pi}{2}$</span> 弧度至接近目標態所需次數即為 <span class="math inline">$\frac{\pi}{4}\sqrt{N}$</span>。</li><li>最佳迭代次數是透過將態向量旋轉整整 <span class="math inline">$2\pi$</span> 弧度以回到初始狀態，藉此將所有非目標態的分量完全抵銷。</li><li>量子加速的根本原因在於第一次疊加操作能同時對 <span class="math inline">$N$</span> 個輸入進行經典邏輯平行運算，與狀態空間的幾何旋轉無關。</li><li>執行完 <span class="math inline">$\frac{\pi}{4}\sqrt{N}$</span> 次迭代後測量，保證 100% 絕對能獲得正確答案，無須經典電腦驗證。</li></ol><details><summary>看答案</summary><b>(A)</b> 選項 0 正確：兩次連續反射複合為旋轉角度 <span class="math inline">$2\theta$</span>，從初始位置旋轉約 <span class="math inline">$\frac{\pi}{2}$</span> 弧度至目標態，最佳次數 <span class="math inline">$R \approx \frac{\pi/2}{2\theta} = \frac{\pi}{4\theta} \approx \frac{\pi}{4}\sqrt{N}$</span>。選項 1 錯誤：目標旋轉角為 <span class="math inline">$\frac{\pi}{2}$</span>（約 90 度）而非 <span class="math inline">$2\pi$</span>；選項 2 錯誤：單純疊加並不等於平行算出答案，加速源於高維斜線捷徑（畢氏定理直觀）；選項 3 錯誤：量子測量為機率性，仍有極小機率測得非目標值，但可透過經典驗證並重試。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

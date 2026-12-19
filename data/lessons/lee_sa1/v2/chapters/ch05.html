@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 5 章　自注意力機制的架構與核心概念</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 5 章　自注意力機制的架構與核心概念</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱》第 5/7 章</p>
+</div>
+<h2>1. 自注意力機制的架構與核心概念 <small><a href="https://youtu.be/hYdO9CscNes?t=913" target="_blank">⏱ 15:13</a></small></h2>
+<p><strong>本章要回答的問題</strong>：自注意力機制如何透過全域資訊互動，讓每個輸出的向量都能考慮整個序列？</p>
+<p><strong>直覺</strong>：這就像是在閱讀一篇論文時，如果我們只看當前盯著的那個單字（類似前一章的窗口法），往往會誤解整句意義；相反地，我們會在腦海中同時掃過整篇摘要與前後文，找出哪些段落跟當前的詞彙最相關，再把它們的重點融合成一個全新的理解。不過，這個比方在真實神經網路中不成立的地方在於：人類讀文章時會依據語意自主聚焦，但模型必須透過可微分的數學運算與權重分配，把整段序列的資訊全部線性組合起來，而不是像人腦那樣具有跳躍式的直覺聯想（補充）。</p>
+<p><strong>正式說明</strong>：在自注意力機制（Self-attention）中，我們輸入一串向量序列 <span class="math inline">$\mathbf{a}^1, \mathbf{a}^2, \dots, \mathbf{a}^N$</span>（其中 <span class="math inline">$\mathbf{a}$</span> 可以是網路的原始輸入，也可以是某個隱藏層 [hidden layer] 的輸出），並希望輸出等長的一排向量 <span class="math inline">$\mathbf{b}^1, \mathbf{b}^2, \dots, \mathbf{b}^N$</span> [19:24]。每一個輸出的向量 <span class="math inline">$\mathbf{b}^i$</span> 都是考慮了整個序列的所有 <span class="math inline">$\mathbf{a}$</span> 之後才生成的 [19:24]。為了知道序列中其他向量與目標向量 <span class="math inline">$\mathbf{a}^i$</span> 的關聯程度，模型會計算一個注意力分數（Attention Score），記為 <span class="math inline">$\alpha$</span> [20:57]。以產生 <span class="math inline">$\mathbf{b}^1$</span> 為例，模型會評估 <span class="math inline">$\mathbf{a}^1$</span> 與序列中每一個 <span class="math inline">$\mathbf{a}^j$</span> 的相關性，這透過計算模組來達成 [21:30]。最常見的做法是將輸入的向量分別乘以不同的權重矩陣 [21:30]，其數學形式為：
+<div class="math inline">$$\alpha = f(\mathbf{a}^i, \mathbf{a}^j)$$</div>
+其中 <span class="math inline">$f代表計算 attention 的模組，而$</span>\alpha$ 則代表關聯程度的數值 [20:57]。</p>
+<p><strong>例子</strong>：假設我們輸入了 4 個向量 <span class="math inline">$\mathbf{a}^1, \mathbf{a}^2, \mathbf{a}^3, \mathbf{a}^4$</span> [19:54]。當我們要計算第一個輸出向量 <span class="math inline">$\mathbf{b}^1$</span> 時，模型不會像傳統全連接網路（Fully Connected Network）那樣只侷限在一個固定的小窗口 [16:46]，而是讓 <span class="math inline">$\mathbf{b}^1$</span> 同時看過 <span class="math inline">$\mathbf{a}^1, \mathbf{a}^2, \mathbf{a}^3, \mathbf{a}^4$</span> 的全部資訊 [19:54]，並透過計算出的 <span class="math inline">$\alpha$</span> 值來決定每個向量對 <span class="math inline">$\mathbf{b}^1$</span> 的貢獻比例，最後再將這些資訊交由全連接網路進行後續的類別或數值判斷 [16:46]。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為自注意力機制只能使用一次，做完就結束了。正確的理解是：自注意力機制與全連接網路可以交替使用，你可以先用自注意力機制處理整個序列的資訊，接著用全連接網路專注於處理某個位置的資訊，然後再疊加另一層自注意力機制重新考慮整個序列 [17:48]。另一個誤解是認為 <span class="math inline">$\mathbf{b}$</span> 的數量會跟 <span class="math inline">$\mathbf{a}$</span> 不同，但實際上輸入幾個向量就剛好輸出幾個向量 [16:16]。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>自注意力機制打破了傳統窗口法的限制，讓每個輸出的向量都能夠透過全域互動來考慮整個序列的資訊 [16:46]。</li>
+<li>輸入一串向量序列 <span class="math inline">$\mathbf{a}$</span> 後，模型會輸出等長的向量序列 <span class="math inline">$\mathbf{b}$</span>，且每個 <span class="math inline">$\mathbf{b}$</span> 都融合了全體 <span class="math inline">$\mathbf{a}$</span> 的資訊 [19:24]。</li>
+<li>模型會透過特定的關聯分數 <span class="math inline">$\alpha$</span>，自動決定序列中哪些部分對當前位置是最重要的 [20:57]。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於自注意力機制（Self-attention）的運作方式與架構設計，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=913" target="_blank">⏱ 15:13</a></small></p><ol type='A'><li>自注意力機制的輸出向量數量必須小於輸入向量的數量，以避免過擬合（overfitting）。</li><li>自注意力機制僅能使用一次，無法與全連接網路交替疊加使用。</li><li>每一個輸出的向量 <span class="math inline">$\mathbf{b}^i$</span> 都是在考慮了整個輸入序列的資訊後才被生成出來的。</li><li>計算注意力分數（Attention Score）時，模型不需要對輸入向量進行任何矩陣乘法或線性轉換。</li></ol><details><summary>看答案</summary><b>(C)</b> 正確答案是第三個選項，根據課程內容，self-attention 的運作方式就是吃一整個序列的資訊，輸入幾個向量就輸出幾個向量，且每一個輸出的向量都是考慮了一整個序列以後才得到的 [16:16]。第一個選項錯在輸出與輸入數量相同 [16:16]；第二個選項錯在可以將自注意力機制與全連線網路交替使用、疊加多次 [17:48]；第四個選項錯在常見做法會將輸入向量乘上不同的權重矩陣（如 <span class="math inline">$\mathbf{W}^Q$</span> 等）來計算分數 [21:30]。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:41:07</footer></body></html>

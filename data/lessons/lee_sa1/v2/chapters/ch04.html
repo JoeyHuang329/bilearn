@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 4 章　全連接網路處理序列的侷限與窗口法</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 4 章　全連接網路處理序列的侷限與窗口法</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱》第 4/7 章</p>
+</div>
+<h2>1. 全連接網路處理序列的侷限與窗口法 <small><a href="https://youtu.be/hYdO9CscNes?t=725" target="_blank">⏱ 12:05</a></small></h2>
+<p><strong>本章要回答的問題</strong>：若直接使用全連線網路處理序列標註任務，會遇到什麼樣的上下文對應瓶頸？</p>
+<p><strong>直覺</strong>：想像你在處理社群網路的圖結構分析（例如辨識圖神經網路中具有相同特徵的節點），如果只根據節點自身的區域性鄰居（Local Neighborhood）來判斷其標籤，當兩個節點的特徵向量完全一模一樣時，模型就會陷入困惑；不過，這種「只看區域性」的直覺在圖結構中很常見，但一旦遇到需要全域資訊（Global Information）的任務時就會徹底失效（補充）。</p>
+<p><strong>正式說明</strong>：在處理第 3 章提到的序列標註（Sequence Labeling）任務時，最直覺的想法是使用全連線網路（Fully Connected Network, FCN），將序列中的每個向量獨立輸入 [12:37]。若令輸入向量為 <span class="math inline">$x_t$</span>，輸出為 <span class="math inline">$\hat{y}_t = f(x_t)$</span>，其中 <span class="math inline">$f$</span> 為全連線網路的對應函式。此時若遇到相同的輸入 <span class="math inline">$x_a = x_b$</span>，模型將會給出相同的輸出 <span class="math inline">$\hat{y}_a = \hat{y}_b$</span>。為了克服這個侷限，常見的做法是採用視窗法（Window Method），將當前向量 <span class="math inline">$x_t$</span> 與其前後各 <span class="math inline">$k$</span> 個向量串接（Concatenate）起來，形成一個大小為 <span class="math inline">$2k+1$</span> 的視窗，共同作為全連線網路的輸入 [13:40]：</p>
+<div class="math block">
+$$\tilde{x}_t = [x_{t-k}, \dots, x_t, \dots, x_{t+k}]$$
+</div>
+<p>然而，這種區域性視窗法雖然在語音或簡單任務中表現良好，但當任務需要考慮一整個序列（Entire Sequence）的長距離相依性（Long-range Dependency）時，固定大小的視窗便達到了極限 [14:42]。</p>
+<p><strong>例子</strong>：假設輸入句子為「I saw a saw」，其中包含了兩個一模一樣的詞彙「saw」（此處修正講者口誤的 soul 為實際語境常見的同形字例子 [13:09]）。若直接用單一向量輸入全連線網路，第一個「saw」（當作動詞）與第二個「saw」（當作名詞）會得到完全相同的特徵表達，導致模型無法分辨並給出正確的詞性標註 [13:09]。若改用視窗法，只要視窗範圍夠大涵蓋到前後文，模型便能勉強區分 [13:40]，但若遇到需要跨越整個長篇句子的上下文脈絡，固定視窗法依然無能為力 [14:42]。</p>
+<p><strong>常見誤解</strong>：</p>
+<ol>
+<li>誤以為只要把全連線網路疊得更深，就能自動解決相同輸入卻需要不同輸出的問題。事實上，在沒有額外上下文（Context）輸入的情況下，純粹的對應函式對相同輸入永遠只會產生相同的輸出。</li>
+<li>誤以為視窗法可以無限擴大來涵蓋整條序列。視窗法若將範圍擴大到整個序列，引數量會急劇膨脹，失去區域性特化的優勢，因此傳統視窗法有其結構上的極限 [14:42]。</li>
+</ol>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>傳統全連線網路採用「各個擊破」的方式處理序列，無法處理相同輸入但需要不同輸出的狀況 [12:37]。</li>
+<li>視窗法透過引入前後相鄰的上下文資訊（如前後各五個向量），能解決部分的區域性歧義問題 [14:11]。</li>
+<li>當任務需要考慮一整個序列的全域相依性時，固定視窗法便會遇到無法突破的極限 [14:42]。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在處理序列標註任務時，若句子中出現兩個完全相同的詞彙（例如「I saw a saw」中的兩個 saw），但根據語意它們分別需要被標註為動詞與名詞，此時若使用傳統的單一向量全連接網路會發生什麼事？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=725" target="_blank">⏱ 12:05</a></small></p><ol type='A'><li>模型會因為接收到完全相同的輸入向量，而輸出完全相同的標籤結果，導致無法正確區分詞性。</li><li>模型會自動透過全域注意力機制，瞬間計算出兩個詞彙在整句中的長距離相依性並給出正確標籤。</li><li>模型會自動將輸入的向量轉換為圖神經網路的節點嵌入，藉此避開詞彙重複的問題。</li><li>模型會自動擴大窗口法的大小，將整句話完整納入計算而不會產生任何錯誤。</li></ol><details><summary>看答案</summary><b>(A)</b> 正確答案是第一個選項，因為在沒有上下文資訊的輔助下，全連接網路對相同的輸入向量必然會輸出相同的結果 [13:09]。第二個選項錯誤，因為此時尚未引入自注意力機制。第三個選項錯誤，這是混淆了圖結構與序列標註的處理方式。第四個選項錯誤，傳統窗口法的大小是固定的，不會自動隨任務需求無限擴大 [14:42]。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:41:07</footer></body></html>

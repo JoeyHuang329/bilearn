@@ -1,0 +1,125 @@
+{
+ "slug": "yt_hOlOY7NyMfs",
+ "title": "https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG",
+ "youtube_url": "https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG",
+ "lang": null,
+ "method": "transformers openai/whisper-large-v3-turbo（循序長音訊）",
+ "created_at": "2026-12-20T00:21:01",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 8.62,
+   "text": "One of the things I find fascinating about quantum mechanics is how it completely changes"
+  },
+  {
+   "start": 8.62,
+   "end": 14.64,
+   "text": "the fields of classical information theory and classical computation."
+  },
+  {
+   "start": 14.64,
+   "end": 19.4,
+   "text": "For instance, there are problems that you can solve on a quantum computer in many, many"
+  },
+  {
+   "start": 19.4,
+   "end": 24.04,
+   "text": "fewer steps than you can solve on a classical computer."
+  },
+  {
+   "start": 24.04,
+   "end": 31.66,
+   "text": "One of these is the factoring algorithm, which can be solved in roughly n cubed time on the"
+  },
+  {
+   "start": 31.66,
+   "end": 37.34,
+   "text": "quantum computer, where n is the number of bits of the number you want to factor, but"
+  },
+  {
+   "start": 37.34,
+   "end": 43.38,
+   "text": "it takes an exponentially long time on a classical computer."
+  },
+  {
+   "start": 43.38,
+   "end": 46.8,
+   "text": "So how does a quantum computer work?"
+  },
+  {
+   "start": 46.8,
+   "end": 49.36,
+   "text": "Well it's essentially a physics experiment."
+  },
+  {
+   "start": 49.36,
+   "end": 55.32,
+   "text": "are bits, which can either be 0 or 1 and live in a classical computer."
+  },
+  {
+   "start": 55.32,
+   "end": 60.68,
+   "text": "A quantum computer runs on qubits, which are two-level quantum systems, which can either"
+  },
+  {
+   "start": 60.68,
+   "end": 68.6,
+   "text": "be 0 or 1 or some superposition of 0 or 1, and they also can be entangled and can interfere"
+  },
+  {
+   "start": 68.6,
+   "end": 75.78,
+   "text": "with each other and have all the properties of quantum systems."
+  },
+  {
+   "start": 75.78,
+   "end": 86.12,
+   "text": "So the way the quantum factoring algorithm works is you take the number you want to be"
+  },
+  {
+   "start": 86.12,
+   "end": 91.96,
+   "text": "factored and you can turn, using number theory, the problem into a problem of finding the"
+  },
+  {
+   "start": 91.96,
+   "end": 95.08,
+   "text": "period of a really long sequence."
+  },
+  {
+   "start": 95.08,
+   "end": 101.88,
+   "text": "And then you use the quantum computer as a computational interferometer."
+  },
+  {
+   "start": 101.88,
+   "end": 106.74,
+   "text": "So if you shine light through a diffraction grating, it gives you a pattern which tells"
+  },
+  {
+   "start": 106.74,
+   "end": 109.3,
+   "text": "you the spacing of the grating."
+  },
+  {
+   "start": 109.3,
+   "end": 116.26,
+   "text": "So we have a periodic pattern and we put the information through a computational interferometer"
+  },
+  {
+   "start": 116.26,
+   "end": 118.26,
+   "text": "which gives you the period."
+  },
+  {
+   "start": 118.26,
+   "end": 124.38,
+   "text": "And once you have the period, you can use number 30 on a classical computer to factor"
+  },
+  {
+   "start": 124.38,
+   "end": 125.5,
+   "text": "the number."
+  }
+ ]
+}

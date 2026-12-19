@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>量子計算與古典資訊理論的交會：以質因數分解為例</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>量子計算與古典資訊理論的交會：以質因數分解為例</h1><p class='src'>來源：<a href="https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG" target="_blank">https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG</a></p><div class='sum'><p>本講座探討量子力學如何徹底改變古典資訊理論與計算，透過展示量子計算機能夠以多寡的步驟解決如質因數分解等在古典電腦上需要極長時間的問題。主要方法是利用二能階量子系統的疊加、糾纏與干涉特性，將質因數分解轉化為尋找長序列週期的數論問題，並以量子計算機作為計算干涉儀來找出週期。結論指出，結合量子運算與古典數論能大幅提昇特定問題的求解效率。對這位修過量子計算並具備資工與應數背景的學習者而言，最值得注意的地方在於如何將物理干涉原理與數論中的週期尋找轉化為具體的演算法優勢。</p>
+</div>
+<h2>1. 量子計算與古典計算的根本差異 <small><a href="https://youtu.be/hOlOY7NyMfs?t=0" target="_blank">⏱ 00:00</a></small></h2>
+<p><strong>本章要回答的問題</strong>：量子電腦如何透過更少步驟解決古典電腦耗時的問題？</p>
+<p><strong>直覺</strong>：想像你在處理圖神經網路或異質圖的權重優化時，古典電腦就像是一個只能逐一走訪每個鄰居節點的演算法，而量子系統則像是具備某種全域視角，能夠在極短步驟內穿透複雜的網路結構。不過，這種比方在實際物理實作上並不完全成立，因為量子系統並非直接走訪所有路徑，而是透過物理實驗中的量子特性來改寫資訊處理的本質 [00:00]（補充）。</p>
+<p><strong>正式說明</strong>：在古典資訊理論（Classical Information Theory）中，系統的狀態以位元（Bit）表示，其運算步驟隨問題規模呈指數成長。相對地，量子電腦透過對系統狀態的根本改變，能以較少的步驟完成特定運算 [00:00]。以質因數分解演算法（Factoring Algorithm）為例，若令 <span class="math inline">$n$</span> 代表欲分解數字的位元數（Number of bits of the number you want to factor），則在量子電腦上所需的時間複雜度大約為立方級別，即：
+<div class="math inline">$$\mathcal{O}(n^3)$$</div>
+其中 <span class="math inline">$\mathcal{O}$</span> 表示漸進成長率。這與古典電腦（Classical Computer）處理質因數分解時所需的時間形成強烈對比，後者需要指數級長的時間 [00:32]。</p>
+<p><strong>例子</strong>：假設我們想分解一個位元數 <span class="math inline">$n = 10$</span> 的數字。在古典電腦上，若演算法需要耗費大約 <span class="math inline">$2^n$</span> 個步驟，則計算次數約為 <span class="math inline">$2^{10} = 1024$</span> 次；而在量子電腦上，若以 <span class="math inline">$n^3$</span> 的步驟估算，計算次數則僅需 <span class="math inline">$10^3 = 1000$</span> 次（補充）。當 <span class="math inline">$n$</span> 增加到 100 時，古典電腦的 <span class="math inline">$2^{100}$</span> 次方將是天文數字，而量子電腦的 <span class="math inline">$100^3 = 1,000,000$</span> 卻仍在可掌控範圍內（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為量子電腦只是運算速度比較快的超級古典電腦，只要把頻率拉高就能達到一樣的效果；但正確的理解是，量子計算從根本的資訊理論與物理實作上就與古典計算不同，它是透過減少步驟數來解決問題，而不是靠硬體頻率的暴力破解 [00:00]（補充）。另一個誤解是認為所有問題在量子電腦上都能加速，但實際上只有特定問題（如質因數分解）能展現這種指數級的步驟差異 [00:00]（補充）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>量子計算徹底改變了古典資訊理論與古典計算的架構。</li>
+<li>質因數分解在量子電腦上僅需約 <span class="math inline">$n^3$</span> 時間，遠快於古典電腦的指數時間。</li>
+<li>量子電腦的效能優勢來自於解決問題時所需的步驟數大幅減少。</li>
+</ol>
+
+<h2>2. 量子位元與疊加纏結特性 <small><a href="https://youtu.be/hOlOY7NyMfs?t=32" target="_blank">⏱ 00:32</a></small></h2>
+<p><strong>本章要回答的問題</strong>：量子電腦運作的基本物理單位與運作機制為何？</p>
+<p><strong>直覺</strong>：這就像是在圖神經網路中，節點的狀態不再只是二元的 0 或 1，而是可以同時存在多種特徵的向量分佈；不過，這種比方在處理非線性激活與圖卷積的聚合操作時並不成立，因為量子系統的疊加與纏結受限於量子力學的幺正性（unitary），無法直接對應到圖神經網路中常見的鄰居資訊聚合與平均（補充）。</p>
+<p><strong>正式說明</strong>：承接第 1 章的效能差異，量子電腦的運作基於量子位元（qubit）。單一量子位元是一個二能級量子系統（two-level quantum system），其狀態空間可表示為二維複數希爾伯特空間 <span class="math inline">$\mathcal{H}$</span>（補充）。其基本狀態可以寫成狄拉克符號（Dirac notation）的計算基底 <span class="math inline">$|0\rangle$</span> 與 <span class="math inline">$|1\rangle$</span>，而疊加態（superposition）則表示為這些基底的線性組合：
+<div class="math inline">$$|\psi\rangle = \alpha |0\rangle + \beta |1\rangle$$</div>
+其中 <span class="math inline">$|\psi\rangle$</span> 代表量子狀態，<span class="math inline">$\alpha$</span> 與 <span class="math inline">$\beta$</span> 為複數機率幅（probability amplitudes），且滿足歸一化條件 <span class="math inline">$|\alpha|^2 + |\beta|^2 = 1$</span>。當多個量子位元存在時，它們除了疊加外，還能透過張量積（tensor product）產生纏結（entanglement）特性，使得系統的整體狀態無法被單獨拆解為各自獨立的狀態，這正是量子系統能夠平行處理龐大資訊的物理本質 [00:32]。</p>
+<p><strong>例子</strong>：考慮一個由兩個量子位元組成的簡單系統。若兩個量子位元各自處於疊加態，其複合系統的狀態可以透過張量積展開。例如一個形如 <span class="math inline">$\frac{1}{\sqrt{2}}(|0\rangle + |1\rangle) \otimes \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$</span> 的狀態，展開後會包含 <span class="math inline">$|00\rangle$</span>、<span class="math inline">$|01\rangle$</span>、<span class="math inline">$|10\rangle$</span> 與 <span class="math inline">$|11\rangle$</span> 四種基底的等機率疊加，其對應的機率幅係數均為 <span class="math inline">$\frac{1}{2}$</span>（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為量子位元處於疊加態時，代表它同時「確切是 0 又是 1」；但正確的理解是，在被觀測（measurement）之前，它處於一種機率分佈的狀態，一旦進行測量，波函數就會塌陷（collapse）為 <span class="math inline">$|0\rangle$</span> 或 <span class="math inline">$|1\rangle$</span> 其中之一（補充）。另一個常見誤解是認為纏結只是一種數學上的乘積，但實際上它描述的是量子粒子間強烈的物理關聯性，無法以古典機率獨立看待（補充）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>量子電腦以量子位元作為基本運作單位 [00:32]。</li>
+<li>量子位元具備疊加與纏結等量子系統的獨特物理性質 [00:32]。</li>
+<li>這些物理特性為後續轉換為週期尋找與干涉應用奠定基礎 [01:09]。</li>
+</ol>
+
+<h2>3. 數論轉換與計算干涉儀應用 <small><a href="https://youtu.be/hOlOY7NyMfs?t=69" target="_blank">⏱ 01:09</a></small></h2>
+<p><strong>本章要回答的問題</strong>：如何將質因數分解問題轉化為尋找序列週期，並利用量子干涉儀求解？</p>
+<p><strong>直覺</strong>：這就像你在做圖神經網路（Graph Embedding）時，常常需要透過傅立葉變換將圖的空間特徵轉移到頻域中，以便找出圖的群聚週期或高頻成分；不過不同於圖神經網路處理的是節點特徵與鄰接矩陣的頻譜，這裡的量子干涉儀處理的是數論中的函式週期。（補充）</p>
+<p><strong>正式說明</strong>：量子質因數分解演算法的核心在於將質因數分解問題轉化為尋找函式週期的問題 [01:09]。給定欲分解的合數 <span class="math inline">$N$</span>，我們可以構造一個模冪函式 <span class="math inline">$f(x) = a^x \pmod N$</span>，其中 <span class="math inline">$a$</span> 與 <span class="math inline">$N$</span> 互質。此函式會呈現週期性，即存在一個最小的正整數 <span class="math inline">$r$</span> 使得 <span class="math inline">$f(x + r) = f(x)$</span>，這裡的 <span class="math inline">$r$</span> 即為函式的週期 [01:09]。接著，我們利用量子電腦作為計算干涉儀（computational interferometer），如同光學中的繞射光柵（diffraction grating）原理，透過干涉圖案來解析出這個週期 <span class="math inline">$r$</span> [01:19]。一旦透過量子干涉儀量測得到週期 <span class="math inline">$r$</span>，便能利用古典計算機上的數論方法（如歐幾裡得演算法求最大公因數）來有效率地算出 <span class="math inline">$N$</span> 的質因數 [01:42]。</p>
+<p><strong>例子</strong>：假設我們要分解合數 <span class="math inline">$N = 15$</span>，選擇 <span class="math inline">$a = 2$</span>。我們計算函式 <span class="math inline">$f(x) = 2^x \pmod{15}$</span> 的輸出序列：當 <span class="math inline">$x=0, 1, 2, 3, 4, 5, \dots$</span> 時，對應的值分別為 <span class="math inline">$1, 2, 4, 8, 1, 2, \dots$</span>。我們可以看出這個序列以 <span class="math inline">$r = 4$</span> 為週期重複出現。將此週期資訊送入量子干涉儀得到 <span class="math inline">$r=4$</span> 後，我們在古典電腦上計算 <span class="math inline">$\gcd(2^{4/2} \pm 1, 15) = \gcd(4 \pm 1, 15)$</span>，即可順利得出因數 <span class="math inline">$3$</span> 與 <span class="math inline">$5$</span>。（補充）</p>
+<p><strong>常見誤解</strong>：初學者常誤以為量子電腦是直接對大數字進行盲目的暴力猜測來分解質因數，但實際上它是透過數論將質因數分解轉化為「尋找序列週期」的問題，再由量子系統的波函式疊加與干涉特性一次性平行處理所有狀態，最終萃取出週期 [01:09]（補充）。另一個常見誤解是認為量子電腦能完全取代古典電腦，但本章流程顯示，最後的數論計算仍需交回古典電腦執行 [01:42]。</p>
+<p><strong>小結</strong>：1. 質因數分解透過數論可轉化為尋找函式週期的問題。2. 量子電腦在此步驟中扮演計算干涉儀的角色，用類似光學繞射的方式萃取週期。3. 得到週期後，需回到古典電腦利用數論完成最後的因數求解。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+<tr><td>Classical Information Theory</td><td>古典資訊理論</td><td>基於傳統位元與機率論處理資訊的學問。</td></tr>
+<tr><td>Classical Computation</td><td>古典計算</td><td>以傳統電晶體與邏輯閘為基礎的計算方式。</td></tr>
+<tr><td>Factoring Algorithm</td><td>質因數分解演算法</td><td>將一個合數分解為質數乘積的演算法。</td></tr>
+<tr><td>Qubit</td><td>量子位元</td><td>量子計算的基本單位，可處於疊加態。</td></tr>
+<tr><td>Superposition</td><td>疊加態</td><td>量子系統同時處於多種狀態的物理性質。</td></tr>
+<tr><td>Entanglement</td><td>量子糾纏</td><td>多個粒子之間強烈的量子相關性現象。</td></tr>
+<tr><td>Interference</td><td>量子干涉</td><td>量子幾率幅相長或相消疊加的特性。</td></tr>
+<tr><td>Number Theory</td><td>數論</td><td>研究整數性質的數學分支。</td></tr>
+<tr><td>Computational Interferometer</td><td>計算干涉儀</td><td>利用波的干涉原理來進行運算的量子計算機制。</td></tr>
+<tr><td>Diffraction Grating</td><td>繞射光柵</td><td>光學元件，用於將光波繞射並產生干涉圖樣。</td></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於量子計算與古典計算在處理質因數分解時的根本差異，下列敘述何者正確？</b> <small><a href="https://youtu.be/hOlOY7NyMfs?t=0" target="_blank">⏱ 00:00</a></small></p><ol type='A'><li>量子電腦是靠著極高的硬體時脈頻率，以暴力破解法在短時間內完成古典電腦的所有步驟</li><li>量子電腦透過根本改變資訊處理方式，能以大約 <span class="math inline">$n^3$</span> 的較少步驟解決質因數分解，而古典電腦則需要指數級長的時間</li><li>所有類型的計算問題在量子電腦上都能獲得指數級的步驟縮減</li><li>量子電腦與古典電腦的資訊理論本質完全相同，只是物理載體從電晶體換成了量子位元</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 (B) 正確對應了來源中提到的質因數分解在量子電腦上約需 <span class="math inline">$n^3$</span> 時間、古典電腦則需指數時間的核心論述。選項 (A) 錯在誤解量子優勢來自硬體頻率而非演算法與系統根本差異；選項 (C) 錯在誤以為所有問題都能被量子加速；選項 (D) 忽略了量子計算徹底改變了古典資訊理論的根本事實。</details>
+<p><b>2. 關於單一量子位元的疊加態 <span class="math inline">$|\psi\rangle = \alpha |0\rangle + |1\rangle$</span>（其中 <span class="math inline">$\alpha$</span> 與 <span class="math inline">$\beta$</span> 為複數），下列敘述何者正確？</b> <small><a href="https://youtu.be/hOlOY7NyMfs?t=32" target="_blank">⏱ 00:32</a></small></p><ol type='A'><li>在測量之前，量子位元同時以 100% 的確定性存在於 0 與 1 的實體狀態中</li><li>係數 <span class="math inline">$\alpha$</span> 與 <span class="math inline">$\beta$</span> 的絕對值平方和必須等於 1，代表測量時對應基底的機率總和為 1</li><li>量子位元的疊加態與圖神經網路中的特徵聚合完全相同，兩者都只是古典機率的線性組合</li><li>纏結特性代表多個量子位元可以被完全拆解為各自獨立的單一量子位元狀態相乘</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二個選項，因為量子力學中機率幅的平方和必須滿足歸一化條件 <span class="math inline">$|\alpha|^2 + |\beta|^2 = 1$</span>。第一個選項錯在誤解了疊加態為「同時確切存在」而非機率分佈；第三個選項錯在將量子疊加與圖神經網路特徵混淆；第四個選項錯在纏結狀態正是「無法」被拆解為獨立狀態相乘的特徵。</details>
+<p><b>3. 在量子質因數分解演算法中，量子電腦在此架構下主要被當作什麼來找出序列的週期？</b> <small><a href="https://youtu.be/hOlOY7NyMfs?t=69" target="_blank">⏱ 01:09</a></small></p><ol type='A'><li>一個用來進行暴力窮舉猜測所有可能因數的高速古典運算器</li><li>一個將質因數直接轉換成亂數分佈的雜湊函數產生器</li><li>一個類似光學繞射原理、透過干涉圖案來解析週期資訊的計算干涉儀</li><li>一個專門用來執行最後一步數論最大公因數計算的古典微處理器</li></ol><details><summary>看答案</summary><b>(C)</b> 正確答案是第三個選項。根據來源內容 [01:09, 01:19]，量子電腦在演算法中是被用作計算干涉儀，如同光學中的繞射光柵一樣來萃取函數的週期。第一個選項錯誤，因為量子電腦不是靠暴力窮舉；第二個選項錯誤，因為它處理的是週期性而非亂數；第四個選項錯誤，最後一步的數論計算其實是交由古典電腦處理 [01:42]。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-20T00:22:37</footer></body></html>

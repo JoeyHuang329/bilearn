@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>自注意力機制 (Self-attention) (上) 講義</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>自注意力機制 (Self-attention) (上) 講義</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>本講義依據李宏毅老師機器學習 2021 年課程逐字稿編寫，專為具備基礎機器學習與線性代數背景的學習者設計。內容涵蓋類神經網路在處理可變長度序列輸入（如自然語言、語音訊號與圖結構）時面臨的挑戰，並詳細推導序列標註（Sequence Labeling）問題。核心深入探討自注意力機制（Self-Attention）的運作原理，包含 Query、Key、Value 的矩陣投影、注意力分數（Attention Score）計算，以及 Softmax 正規化與加權求和的完整數學與程式架構。</p>
+<p><strong>目錄</strong></p>
+<ul>
+<li><a href="ch01.html">第 1 章　第一章：序列輸入與各類任務型態</a>（00:00）</li>
+<li><a href="ch02.html">第 2 章　第二章：序列標註與傳統全連接層的極限</a>（12:05）</li>
+<li><a href="ch03.html">第 3 章　第三章：自注意力機制的引入與 Transformer 脈絡</a>（15:13）</li>
+<li><a href="ch04.html">第 4 章　第四章：計算關聯性：Query 與 Key 的內積</a>（19:24）</li>
+<li><a href="ch05.html">第 5 章　第五章：Softmax 正規化與注意力權重</a>（25:38）</li>
+<li><a href="ch06.html">第 6 章　第六章：萃取重要資訊：Value 向量的加權求和</a>（26:40）</li>
+</ul>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+<tr><td>Sequence</td><td>序列</td><td>一組依序排列的向量集合，長度可隨樣本改變，常見於文字、語音與圖結構。</td></tr>
+<tr><td>Sequence Labeling</td><td>序列標註</td><td>輸入與輸出長度相同的任務型態，序列中的每一個向量都需要對應產生一個標籤。</td></tr>
+<tr><td>One-hot Encoding</td><td>獨熱編碼</td><td>用長度等於詞彙總數的向量來表示詞彙，僅在對應索引處為 1，其餘為 0。</td></tr>
+<tr><td>Word Embedding</td><td>詞嵌入</td><td>將詞彙對應到低維度密集向量的方法，能捕捉詞彙之間的語義與相似度資訊。</td></tr>
+<tr><td>Frame</td><td>影格／訊號片段</td><td>語音處理中對一小段時間窗格（如 25ms）內聲音訊號所萃取出的特徵向量。</td></tr>
+<tr><td>Graph</td><td>圖</td><td>由節點與邊組成的資料結構，可用於表示社交網路、分子結構等關聯數據。</td></tr>
+<tr><td>POS Tagging</td><td>詞性標註</td><td>自然語言處理任務，要求機器自動辨識並標註句子中每一個詞彙的詞性（如名詞、動詞）。</td></tr>
+<tr><td>Sentiment Analysis</td><td>情感分析</td><td>給定一整段文字序列，輸出單一標籤以判斷該文字屬於正面或負面情緒的任務。</td></tr>
+<tr><td>Sequence-to-Sequence</td><td>序列對序列</td><td>輸入與輸出長度皆可變且不相等的機器學習任務，常見於機器翻譯與語音辨識。</td></tr>
+<tr><td>Fully Connected Network</td><td>全連接網路</td><td>每一層的每個神經元都與上一層所有神經元相連的神經網路基本架構。</td></tr>
+<tr><td>Self-Attention</td><td>自注意力機制</td><td>允許模型在處理序列時，自動計算序列內部各個元素之間關聯性的神經網路模組。</td></tr>
+<tr><td>Transformer</td><td>變形金剛模型</td><td>以自注意力機制為核心、由 Google 提出並在自然語言處理領域取得巨大成功的深度學習架構。</td></tr>
+<tr><td>Query</td><td>查詢向量</td><td>自注意力機制中用來與其他向量的 Key 進行匹配、尋找相關資訊的向量（由輸入乘上矩陣 <span class="math inline">$W^q$</span> 得到）。</td></tr>
+<tr><td>Key</td><td>鍵向量</td><td>自注意力機制中用來被 Query 匹配、計算相關分數的向量（由輸入乘上矩陣 <span class="math inline">$W^k$</span> 得到）。</td></tr>
+<tr><td>Value</td><td>值向量</td><td>自注意力機制中包含實際內容、將在計算注意力權重後進行加權求和的向量（由輸入乘上矩陣 <span class="math inline">$W^v$</span> 得到）。</td></tr>
+<tr><td>Attention Score</td><td>注意力分數</td><td>衡量兩個向量之間關聯程度的數值，通常透過 Query 與 Key 做點積運算而得。</td></tr>
+<tr><td>Softmax</td><td>指數歸一化函數</td><td>將一組數值轉換為總和為 1 的機率分佈函數，常用於分類與注意力權重的正規化。</td></tr>
+</table><h2>自我測驗</h2>
+<h2>延伸閱讀</h2><ul><li>Attention Is All You Need (Vaswani et al., 2017)</li><li>Deep Learning for NLP and Speech Processing Lecture Notes</li></ul>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T23:40:14</footer></body></html>

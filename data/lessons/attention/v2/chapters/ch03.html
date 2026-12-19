@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 3 章　縮放點積與多頭注意力機制</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 3 章　縮放點積與多頭注意力機制</h1><p class='src'>來源：<a href="https://arxiv.org/pdf/1706.03762" target="_blank">Attention Is All You Need</a></p><div class='sum'><p>《Transformer 模型的架構與自注意力機制解析》第 3/8 章</p>
+</div>
+<h2>1. 縮放點積與多頭注意力機制 <small><a href="https://arxiv.org/pdf/1706.03762#page=4" target="_blank">⏱ p.4</a></small></h2>
+<p><strong>本章要回答的問題</strong>：如何利用矩陣運算同時計算多個表示子空間的注意力權重？</p>
+<p><strong>直覺</strong>：這就像是在處理圖神經網路（Graph Neural Network, GNN）中的多頭注意力機制，我們把每個詞或節點看作圖上的節點，而查詢（Query, <span class="math inline">$Q$</span>）與鍵（Key, <span class="math inline">$K$</span>）的內積就像是計算節點之間的邊權重（也就是鄰接矩陣的元素），值（Value, <span class="math inline">$V$</span>）則是節點的特徵矩陣。不過，這個比方在處理高維特徵時不成立，因為如果特徵維度 <span class="math inline">$d_k$</span> 太大，內積的值會隨之膨脹，導致機率分佈過於極端（即 Softmax 的梯度趨近於零），這在圖神經網路中也常需要透過縮放來解決（補充）。</p>
+<p><strong>正式說明</strong>：注意力函數將查詢、鍵、值和輸出視為向量。對於一組查詢、鍵與維度 <span class="math inline">$d_k$</span>、值維度 <span class="math inline">$d_v$</span>，我們將查詢與所有鍵計算點積，除以 <span class="math inline">$\sqrt{d_k}$</span> 後套用 Softmax 函數來獲得對值的權重（p.4）。為了同時處理一組查詢，我們將其打包成矩陣 <span class="math inline">$Q$</span>、<span class="math inline">$K$</span>、<span class="math inline">$V$</span>，其矩陣輸出公式為：
+<div class="math inline">$$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V \quad (1)$$</div>
+其中 <span class="math inline">$Q \in \mathbb{R}^{n \times d_k}$</span>、<span class="math inline">$K \in \mathbb{R}^{m \times d_k}$</span>、<span class="math inline">$V \in \mathbb{R}^{m \times d_v}$</span>。為了防止當 <span class="math inline">$d_k$</span> 很大時點積過大而把 Softmax 函數推入梯度極小的區域，我們必須除以 <span class="math inline">$\sqrt{d_k}$</span>（p.4）。假設 <span class="math inline">$q$</span> 和 <span class="math inline">$k$</span> 的分量是獨立隨機變數，具有均值 0 和變異數 1，則其點積的變異數為 <span class="math inline">$d_k$</span>（p.4 註 4）。進一步地，多頭注意力機制（Multi-Head Attention）透過 <span class="math inline">$h$</span> 個不同的學習線性投影，將 <span class="math inline">$d_{\text{model}}$</span> 維度的 <span class="math inline">$Q, K, V$</span> 分別投影到 <span class="math inline">$d_k, d_k, d_v$</span> 維度，並平行執行注意力函數（p.4-5）：
+<div class="math inline">$$\text{MultiHead}(Q, K, V) = \text{Concat}(\text{head}_1, \ldots, \text{head}_h)W^O$$</div>
+其中 <span class="math inline">$\text{head}_i = \text{Attention}(QW_i^Q, KW_i^K, VW_i^V)$</span>，且投影參數矩陣為 <span class="math inline">$W_i^Q \in \mathbb{R}^{d_{\text{model}} \times d_k}, W_i^K \in \mathbb{R}^{d_{\text{model}} \times d_k}, W_i^V \in \mathbb{R}^{d_{\text{model}} \times d_v}, W^O \in \mathbb{R}^{hd_v \times d_{\text{model}}}$</span>（p.5）。本文採用 <span class="math inline">$h = 8$</span> 個平行注意力層，且 <span class="math inline">$d_k = d_v = d_{\text{model}}/h = 64$</span>（p.5）。</p>
+<p><strong>例子</strong>：假設我們有 <span class="math inline">$d_k = 4$</span>，矩陣 <span class="math inline">$Q$</span> 與 <span class="math inline">$K$</span> 的某一項點積計算結果為 8。若不進行縮放，直接除以 <span class="math inline">$\sqrt{4} = 2$</span> 後得到 4。假設經過 Softmax 之前的原始值為 4，代入指數運算後數值差異會被放大；若維度 <span class="math inline">$d_k = 100$</span>，未縮放的點積可能達到 10 或更高，導致 Softmax 飽和，而縮放因數 <span class="math inline">$\sqrt{100} = 10$</span> 能有效將數值壓回適當範圍，保持梯度流通（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為多頭注意力機制會大幅增加計算量，但實際上由於每個頭的維度縮減為 <span class="math inline">$d_k = d_v = d_{\text{model}}/h$</span>，其總計算成本與具有完整維度的單頭注意力大致相同（p.5）。另一個誤解是認為 <span class="math inline">$\sqrt{d_k}$</span> 只是隨便選的一個常數，但它其實是基於隨機過程中的變異數縮放推導而來的（p.4 註 4）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>縮放點積注意力透過除以 <span class="math inline">$\sqrt{d_k}$</span> 避免高維度下 Softmax 梯度消失的問題。</li>
+<li>矩陣化運算 <span class="math inline">$QK^T$</span> 能夠同時對整批查詢與鍵進行平行計算。</li>
+<li>多頭注意力允許模型同時從多個不同的表示子空間中聯合萃取資訊（p.5）。</li>
+</ol>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>本章推導縮放點積的縮放因數時會用到隨機過程中的獨立隨機變數相加之變異數疊加性質，即若 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 的分量是均值為 0、變異數為 1 的獨立隨機變數，其點積的變異數會等於維度大小 <span class="math inline">$d_k$</span>。同時，在處理矩陣乘法與線性投影時，需要具備線性代數中矩陣維度相容與子空間投影的基礎概念。</p>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在縮放點積注意力機制（Scaled Dot-Product Attention）中，為什麼當鍵的維度 <span class="math inline">$d_k$</span> 較大時，必須將查詢與鍵的點積除以 <span class="math inline">$\sqrt{d_k}$</span>？</b> <small><a href="https://arxiv.org/pdf/1706.03762#page=4" target="_blank">⏱ p.4</a></small></p><ol type='A'><li>為了把矩陣乘法的輸出維度縮減回與輸入相同的 <span class="math inline">$d_{\text{model}}$</span> 維度大小</li><li>為了防止點積結果過大，導致 Softmax 函數進入梯度極小的飽和區</li><li>為了增加模型在多個表示子空間中的平行化運算能力</li><li>為了確保查詢與鍵的隨機變數均值從 1 調整回 0</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二個選項。根據內文第 4 頁的說明，對於較大的 <span class="math inline">$d_k$</span> 值，點積會在 magnitude 上變得很大，這會將 Softmax 函數推向具有極小梯度的區域，因此必須透過除以 <span class="math inline">$\sqrt{d_k}$</span> 來抵消此影響。第一個選項混淆了維度投影與縮放的目的；第三個選項是多頭注意力（Multi-Head Attention）的作用而非縮放點積本身的主因；第四個選項錯誤，因為點積的均值本來就是 0，調整的是變異數。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:42:20</footer></body></html>

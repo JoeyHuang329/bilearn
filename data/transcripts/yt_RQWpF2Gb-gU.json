@@ -1,0 +1,2455 @@
+{
+ "slug": "yt_RQWpF2Gb-gU",
+ "title": "But what is quantum computing?  (Grover's Algorithm)",
+ "youtube_url": "https://www.youtube.com/watch?v=RQWpF2Gb-gU",
+ "lang": null,
+ "method": "transformers openai/whisper-large-v3-turbo（循序長音訊）",
+ "created_at": "2026-12-19T08:55:36",
+ "segments": [
+  {
+   "start": 0.08,
+   "end": 4.48,
+   "text": "A lot of pop science outlets give a certain summary of quantum computing that I can almost"
+  },
+  {
+   "start": 4.48,
+   "end": 6.48,
+   "text": "guarantee leads to misconceptions."
+  },
+  {
+   "start": 6.48,
+   "end": 8.52,
+   "text": "The summary goes something like this."
+  },
+  {
+   "start": 8.52,
+   "end": 13.12,
+   "text": "In a classical computer, data is stored with bits, some sequence of ones and zeros."
+  },
+  {
+   "start": 13.12,
+   "end": 17.3,
+   "text": "But in a quantum computer, you are able to represent every possible sequence of bits"
+  },
+  {
+   "start": 17.3,
+   "end": 22.36,
+   "text": "of some fixed length all at once in one big thing known as a superposition."
+  },
+  {
+   "start": 22.36,
+   "end": 26.92,
+   "text": "And sometimes the implication of these summaries is that quantum computers can be faster by"
+  },
+  {
+   "start": 26.92,
+   "end": 30.82,
+   "text": "basically doing whatever a classical computer would do, but to all of these"
+  },
+  {
+   "start": 30.82,
+   "end": 35.74,
+   "text": "sequences in parallel. Now, this does gesture at something that's kind of true,"
+  },
+  {
+   "start": 35.74,
+   "end": 39.7,
+   "text": "but let me see if I can prove to you why I think this leads to misconceptions,"
+  },
+  {
+   "start": 39.7,
+   "end": 43.9,
+   "text": "and I'll prove it using a quiz. To set it up, I want you to imagine that I have a"
+  },
+  {
+   "start": 43.9,
+   "end": 47.8,
+   "text": "mystery function, and I tell you that there's a certain secret number among"
+  },
+  {
+   "start": 47.8,
+   "end": 52.16,
+   "text": "all the numbers from 0 up to n-1, where if you plug that value into my"
+  },
+  {
+   "start": 52.16,
+   "end": 56.14,
+   "text": "function it returns true, but if you were to plug in any other value it returns"
+  },
+  {
+   "start": 56.14,
+   "end": 60.14,
+   "text": "false and let's say you can't look at the innards of the function to learn anything about it the"
+  },
+  {
+   "start": 60.14,
+   "end": 64.78,
+   "text": "only thing you're allowed to do with it is just try it out on numbers the warm-up question is how"
+  },
+  {
+   "start": 64.78,
+   "end": 69.9,
+   "text": "many times on average would you have to apply this mystery function in order to find the secret key"
+  },
+  {
+   "start": 71.1,
+   "end": 75.82,
+   "text": "well if the setup was in an ordinary classical computer there's really nothing better that you"
+  },
+  {
+   "start": 75.82,
+   "end": 80.22,
+   "text": "can do than guess and check you go through all the numbers and maybe you're lucky and find it"
+  },
+  {
+   "start": 80.22,
+   "end": 85.1,
+   "text": "early maybe you're unlucky and it doesn't come up until later but on average with a list of n"
+  },
+  {
+   "start": 85.1,
+   "end": 91.02,
+   "text": "possibilities, it takes one half of n attempts to find the key. Now in computer science people care"
+  },
+  {
+   "start": 91.02,
+   "end": 96.3,
+   "text": "about how runtimes scale. If you had a list 10 times as big, how much longer would it take?"
+  },
+  {
+   "start": 96.3,
+   "end": 101.42,
+   "text": "And computer scientists have a way of categorizing runtimes. They would call this one O ,"
+  },
+  {
+   "start": 101.42,
+   "end": 105.66,
+   "text": "where that big O communicates that maybe there's some constants, like the one half,"
+  },
+  {
+   "start": 105.66,
+   "end": 110.3,
+   "text": "or maybe some factors that grow slower than n. But the factor of n is what explains how"
+  },
+  {
+   "start": 110.3,
+   "end": 115.76,
+   "text": "quickly it scales as n grows. If n goes up by a factor of 10, the runtime also goes up by a factor"
+  },
+  {
+   "start": 115.76,
+   "end": 122.08,
+   "text": "of 10. Now, here's your quiz. For the equivalent of this setup, but in a quantum computer, what's"
+  },
+  {
+   "start": 122.08,
+   "end": 126.92,
+   "text": "the best runtime for finding the secret key? I've asked a variant of this quiz many times in a"
+  },
+  {
+   "start": 126.92,
+   "end": 131.5,
+   "text": "certain lecture that I've given over the years, and the options I typically offer are o of square"
+  },
+  {
+   "start": 131.5,
+   "end": 137.96,
+   "text": "root of n, o of log of n, and o of 1, where here o of 1 would mean that the"
+  },
+  {
+   "start": 137.96,
+   "end": 142.98,
+   "text": "runtime is just some constant that doesn't actually grow as n grows. Now, to be fair, I have not"
+  },
+  {
+   "start": 142.98,
+   "end": 147.28,
+   "text": "defined quantum computing. In fact, doing so from the ground up is going to be the goal of this"
+  },
+  {
+   "start": 147.28,
+   "end": 151.68,
+   "text": "video. So without showing you what this mystery function would look like in that setting, it's"
+  },
+  {
+   "start": 151.68,
+   "end": 155.6,
+   "text": "kind of an incoherent question. But it's not really meant as a quiz that I'm grading you on or"
+  },
+  {
+   "start": 155.6,
+   "end": 160.64,
+   "text": "anything. It's just meant to be a gut check of intuition before we dive in. In principle, it's"
+  },
+  {
+   "start": 160.64,
+   "end": 165.42,
+   "text": "the same task. Finding a needle in a haystack where you want to discover which value out of"
+  },
+  {
+   "start": 165.42,
+   "end": 170.52,
+   "text": "many options uniquely trigger some function. I asked this as a YouTube post last month,"
+  },
+  {
+   "start": 170.62,
+   "end": 175.06,
+   "text": "which 100,000 of you kindly answered. The most recent time I gave it live was to a group of"
+  },
+  {
+   "start": 175.06,
+   "end": 178.74,
+   "text": "Stanford students. I also posed it to those attending the International Math Olympiad."
+  },
+  {
+   "start": 179.08,
+   "end": 183.46,
+   "text": "And in all of these and many other instances, the answer distribution looks very similar."
+  },
+  {
+   "start": 183.84,
+   "end": 189.32,
+   "text": "The most common answer is always O of 1. And this is wrong, and I'm pretty sure that it stems from"
+  },
+  {
+   "start": 189.32,
+   "end": 193.88,
+   "text": "that misleading summary. That summary implies that you would put all of the n values that you"
+  },
+  {
+   "start": 193.88,
+   "end": 198.3,
+   "text": "need to search into this mysterious superposition, and then you would process them all in parallel,"
+  },
+  {
+   "start": 198.78,
+   "end": 203.84,
+   "text": "and then somehow the answer would be revealed. The second most common answer is typically O"
+  },
+  {
+   "start": 203.84,
+   "end": 209.12,
+   "text": "of log of n, and this is also wrong. You would call this an exponential speedup. For example,"
+  },
+  {
+   "start": 209.22,
+   "end": 214.92,
+   "text": "if you increase the size of the list by factors of 10, an O of log n runtime would only tick up"
+  },
+  {
+   "start": 214.92,
+   "end": 220.02,
+   "text": "by the same additive increment each time. Now this wrong answer, I suspect, stems from a"
+  },
+  {
+   "start": 220.02,
+   "end": 225.26,
+   "text": "misconception about how much better quantum computers are in general. There are very certain"
+  },
+  {
+   "start": 225.26,
+   "end": 229.18,
+   "text": "special problems where you can achieve an exponential speedup. The most famous case is"
+  },
+  {
+   "start": 229.18,
+   "end": 233.86,
+   "text": "probably Shor's algorithm for factoring large numbers. But most problems are not like that."
+  },
+  {
+   "start": 234.2,
+   "end": 238.54,
+   "text": "In this case, the correct answer is O of square root of n. And this is a lot more representative"
+  },
+  {
+   "start": 238.54,
+   "end": 244.4,
+   "text": "of the typical speedup that you could get with a quantum computer. In 1994, it was proven that a"
+  },
+  {
+   "start": 244.4,
+   "end": 250.1,
+   "text": "quantum computer could not possibly do any better than O of square root of n on this task. And then"
+  },
+  {
+   "start": 250.1,
+   "end": 254.92,
+   "text": "two years later, Lov Grover found a specific procedure that actually achieves that runtime."
+  },
+  {
+   "start": 255.38,
+   "end": 258.8,
+   "text": "So searching through a bag of a million options takes on the order of a thousand steps,"
+  },
+  {
+   "start": 259.1,
+   "end": 263.58,
+   "text": "a bag of a trillion options takes on the order of a million. This big O actually hides something"
+  },
+  {
+   "start": 263.58,
+   "end": 268.84,
+   "text": "that's pretty fun, which is the constant of pi fourths in the precise runtime, and that pi has"
+  },
+  {
+   "start": 268.84,
+   "end": 274.04,
+   "text": "its own whole fun story to tell, which I'll get to later. You might think that this puzzle with a"
+  },
+  {
+   "start": 274.04,
+   "end": 279.8,
+   "text": "mystery function triggered by one specific value is super contrived. But I want you to keep in mind"
+  },
+  {
+   "start": 279.8,
+   "end": 285.5,
+   "text": "this is meant to be a generic stand-in for any problem where you know how to quickly verify a"
+  },
+  {
+   "start": 285.5,
+   "end": 290.6,
+   "text": "solution, even if you don't know how to find that solution in the first place. This describes an"
+  },
+  {
+   "start": 290.6,
+   "end": 296.08,
+   "text": "enormous class of problems in computer science known as NP problems. So while a square root"
+  },
+  {
+   "start": 296.08,
+   "end": 300.78,
+   "text": "speedup is frankly not as earth-shattering as an exponential speedup would be, and while big-o"
+  },
+  {
+   "start": 300.78,
+   "end": 305.94,
+   "text": "runtimes are often a lot less important than other practical considerations, it is thought-provoking"
+  },
+  {
+   "start": 305.94,
+   "end": 310.04,
+   "text": "that something like Grover's algorithm is even possible at all, providing this catch-all"
+  },
+  {
+   "start": 310.04,
+   "end": 314.12,
+   "text": "method for speeding up any NP problem."
+  },
+  {
+   "start": 314.12,
+   "end": 318.48,
+   "text": "My goal with this lesson is to build up to a step-by-step walkthrough of how that algorithm"
+  },
+  {
+   "start": 318.48,
+   "end": 319.48,
+   "text": "works."
+  },
+  {
+   "start": 319.48,
+   "end": 322.96,
+   "text": "It's actually very geometric and very beautiful, but we need to build up a lot of background"
+  },
+  {
+   "start": 322.96,
+   "end": 324.18,
+   "text": "in order to get there."
+  },
+  {
+   "start": 324.18,
+   "end": 328.28,
+   "text": "The first two-thirds or so of the video will be spent building up the fundamentals of quantum"
+  },
+  {
+   "start": 328.28,
+   "end": 333.4,
+   "text": "computing not with a set of analogies which as we've seen can lead to misconceptions but as a"
+  },
+  {
+   "start": 333.4,
+   "end": 338.2,
+   "text": "piece of math which i think offers you a pair of glasses through which you can see a much more honest"
+  },
+  {
+   "start": 338.2,
+   "end": 342.84,
+   "text": "depiction of the whole field this is one of those topics that has a few premises that are just going"
+  },
+  {
+   "start": 342.84,
+   "end": 347.56,
+   "text": "to feel a little bit strange at first and i should warn you they take a little getting used to my"
+  },
+  {
+   "start": 347.56,
+   "end": 352.12,
+   "text": "current plan is to follow this lesson with another one about some of the underlying physics which"
+  },
+  {
+   "start": 352.12,
+   "end": 356.52,
+   "text": "hopefully can help motivate a few of the odd looking rules that you'll see here but today the"
+  },
+  {
+   "start": 356.52,
+   "end": 361.8,
+   "text": "goal is to provide the minimal viable path to seeing a genuine bona fide quantum algorithm."
+  },
+  {
+   "start": 364.92,
+   "end": 368.76,
+   "text": "Let me pull up again that contrast between classical computing and quantum computing,"
+  },
+  {
+   "start": 368.76,
+   "end": 372.04,
+   "text": "and let's see if we can build up something of a more representative mental model."
+  },
+  {
+   "start": 372.04,
+   "end": 376.52,
+   "text": "It is true, of course, that data in a classical computer looks like a series of ones and zeros,"
+  },
+  {
+   "start": 376.52,
+   "end": 380.36,
+   "text": "and at a higher layer of abstraction, that might represent an actual data type,"
+  },
+  {
+   "start": 380.36,
+   "end": 384.28,
+   "text": "like an integer or some text, and at a lower layer of abstraction,"
+  },
+  {
+   "start": 384.28,
+   "end": 388.92,
+   "text": "those ones and zeros represent some actual thing in the physical world like voltages across a"
+  },
+  {
+   "start": 388.92,
+   "end": 394.12,
+   "text": "capacitor or something like that now these same layers of abstraction provide a pretty helpful"
+  },
+  {
+   "start": 394.12,
+   "end": 399.0,
+   "text": "framing when we discuss quantum computing over there's also some underlying physical"
+  },
+  {
+   "start": 399.0,
+   "end": 403.56,
+   "text": "measurement and again you represent the outcome of that measurement with some sequence of ones"
+  },
+  {
+   "start": 403.56,
+   "end": 409.24,
+   "text": "and zeros and again this might implement some actual data type that you care about like a number"
+  },
+  {
+   "start": 409.24,
+   "end": 413.72,
+   "text": "this symbol that i'm showing by the way is called a ket i'll explain it properly in a couple minutes"
+  },
+  {
+   "start": 413.72,
+   "end": 418.76,
+   "text": "but for right now, just think of it as conveying that something is coming from a quantum computer."
+  },
+  {
+   "start": 418.76,
+   "end": 421.48,
+   "text": "Let's start things off with a description of quantum computing"
+  },
+  {
+   "start": 421.48,
+   "end": 424.36,
+   "text": "through the lens of that middle layer of abstraction,"
+  },
+  {
+   "start": 424.36,
+   "end": 427.4,
+   "text": "meaning we're going to postpone all of the underlying physics for now,"
+  },
+  {
+   "start": 427.4,
+   "end": 430.68,
+   "text": "which is a little bit like teaching computer science without discussing hardware."
+  },
+  {
+   "start": 431.48,
+   "end": 435.64,
+   "text": "In a classical computer, there's no need to distinguish between the state of memory"
+  },
+  {
+   "start": 435.64,
+   "end": 439.96,
+   "text": "and what you read out from the memory, both of them just look like the same sequence of bits."
+  },
+  {
+   "start": 439.96,
+   "end": 442.76,
+   "text": "But it's a very different story in a quantum computer."
+  },
+  {
+   "start": 442.76,
+   "end": 447.24,
+   "text": "our main job today is going to be to understand something called the state vector which is"
+  },
+  {
+   "start": 447.24,
+   "end": 451.56,
+   "text": "continuous this is the thing the computer actually operates on but it has a very unusual"
+  },
+  {
+   "start": 451.56,
+   "end": 456.36,
+   "text": "relationship with the values that you actually read out those discrete sequences of bits before"
+  },
+  {
+   "start": 456.36,
+   "end": 460.92,
+   "text": "i can define the state vector you need to know one other key difference from classical computers"
+  },
+  {
+   "start": 460.92,
+   "end": 465.24,
+   "text": "which is that this value that you read out which again just looks like some sequence of ones and"
+  },
+  {
+   "start": 465.24,
+   "end": 470.84,
+   "text": "zeros is random or to be a little more accurate i should say it's typically random the way you can"
+  },
+  {
+   "start": 470.84,
+   "end": 476.04,
+   "text": "think about this is that if you run a program on a quantum computer that program doesn't necessarily"
+  },
+  {
+   "start": 476.04,
+   "end": 481.96,
+   "text": "determine a particular output instead it determines a probability distribution across all possible"
+  },
+  {
+   "start": 481.96,
+   "end": 487.0,
+   "text": "outputs so for the example i'm showing on screen this would be a very small quantum computer where"
+  },
+  {
+   "start": 487.0,
+   "end": 492.44,
+   "text": "the thing that you read out has four bits meaning that there are two to the four or 16 possible"
+  },
+  {
+   "start": 492.44,
+   "end": 497.72,
+   "text": "outputs and the specific program you run determines some kind of distribution across all those"
+  },
+  {
+   "start": 497.72,
+   "end": 502.54,
+   "text": "possible outputs. Some programs might manage to concentrate more probability on just one"
+  },
+  {
+   "start": 502.54,
+   "end": 507.42,
+   "text": "of those outputs, but other programs might give a more even spread across everything."
+  },
+  {
+   "start": 507.42,
+   "end": 511.02,
+   "text": "This example, by the way, where the thing you read out has four bits would be called"
+  },
+  {
+   "start": 511.02,
+   "end": 517.32,
+   "text": "a four-qubit quantum computer, and more generally, if you have a k-qubit quantum computer, that"
+  },
+  {
+   "start": 517.32,
+   "end": 521.96,
+   "text": "means there are two to the k distinct possible outputs, and any program gives a distribution"
+  },
+  {
+   "start": 521.96,
+   "end": 526.68,
+   "text": "across all of those, and the thing that you read out has k distinct bits."
+  },
+  {
+   "start": 526.68,
+   "end": 530.44,
+   "text": "That word qubit, by the way, is another thing I'm going to define more precisely in just"
+  },
+  {
+   "start": 530.44,
+   "end": 531.44,
+   "text": "a minute."
+  },
+  {
+   "start": 531.44,
+   "end": 534.3,
+   "text": "I do want to emphasize that this distribution is implicit."
+  },
+  {
+   "start": 534.3,
+   "end": 538.84,
+   "text": "You never actually see it directly, you instead infer what it must be based on the program"
+  },
+  {
+   "start": 538.84,
+   "end": 539.92,
+   "text": "that you run."
+  },
+  {
+   "start": 539.92,
+   "end": 543.9,
+   "text": "You never see all bit strings coexisting at once in some kind of way."
+  },
+  {
+   "start": 543.9,
+   "end": 548.38,
+   "text": "You just see one of them, drawn at random, according to this distribution."
+  },
+  {
+   "start": 548.38,
+   "end": 552.56,
+   "text": "At a lower layer of abstraction, what I'm describing as reading out from memory looks"
+  },
+  {
+   "start": 552.56,
+   "end": 557.5,
+   "text": "like a physical measurement, and the randomness stems from the laws of quantum mechanics."
+  },
+  {
+   "start": 557.5,
+   "end": 560.94,
+   "text": "If you're curious about the physics, that lower layer of abstraction, that's exactly"
+  },
+  {
+   "start": 560.94,
+   "end": 562.62,
+   "text": "what the next video is for."
+  },
+  {
+   "start": 562.62,
+   "end": 567.68,
+   "text": "Up in this layer, you just think about probability distributions over all possible bit strings."
+  },
+  {
+   "start": 567.68,
+   "end": 571.76,
+   "text": "Now, one more funny rule here, which does bubble up from the underlying quantum mechanics,"
+  },
+  {
+   "start": 571.76,
+   "end": 576.08,
+   "text": "is that after you read out from memory and you see some particular value, the underlying"
+  },
+  {
+   "start": 576.08,
+   "end": 581.26,
+   "text": "state of the computer changes such that now all of the probability is concentrated on"
+  },
+  {
+   "start": 581.26,
+   "end": 585.58,
+   "text": "whatever value you read out. So if you kept reading out from memory over and over, you would"
+  },
+  {
+   "start": 585.58,
+   "end": 589.54,
+   "text": "just keep seeing that same value. You might imagine these programs as creating a very"
+  },
+  {
+   "start": 589.54,
+   "end": 594.46,
+   "text": "delicate and sensitive probability distribution, where the moment you look at it, sampling from"
+  },
+  {
+   "start": 594.46,
+   "end": 599.46,
+   "text": "that distribution, the whole thing collapses to one value. Now you might be wondering, where does"
+  },
+  {
+   "start": 599.46,
+   "end": 604.26,
+   "text": "this distribution come from? This is both the most important and the most confusing part. You think"
+  },
+  {
+   "start": 604.26,
+   "end": 609.32,
+   "text": "of the state of the computer as being described by a big vector. Right now when I say the word"
+  },
+  {
+   "start": 609.32,
+   "end": 613.54,
+   "text": "vector you can just think big list of numbers, although as you'll see later on, it can be helpful"
+  },
+  {
+   "start": 613.54,
+   "end": 619.84,
+   "text": "to think of this as a direction in some super high dimensional space. Each component of this"
+  },
+  {
+   "start": 619.84,
+   "end": 625.02,
+   "text": "vector corresponds to one of the possible values you might read out, one of those distinct bit"
+  },
+  {
+   "start": 625.02,
+   "end": 629.7,
+   "text": "strings. So in this example where what you read out has four bits, the state vector would have"
+  },
+  {
+   "start": 629.7,
+   "end": 634.92,
+   "text": "16 distinct components. The state vector is not the same thing as the probability distribution"
+  },
+  {
+   "start": 634.92,
+   "end": 640.44,
+   "text": "overall possible outputs, but it is very closely related. The fundamental rule, which I admit is"
+  },
+  {
+   "start": 640.44,
+   "end": 645.0,
+   "text": "going to look very strange at first, is that if you take the magnitude of each component in that"
+  },
+  {
+   "start": 645.0,
+   "end": 650.38,
+   "text": "state vector and you square it, that gives you the probability of seeing the corresponding output,"
+  },
+  {
+   "start": 650.74,
+   "end": 655.04,
+   "text": "the corresponding bit string. Let me just say up front, a lot of people learning quantum computing"
+  },
+  {
+   "start": 655.04,
+   "end": 659.84,
+   "text": "find this state vector a bit weird. What is it actually, and why are we squaring things to get"
+  },
+  {
+   "start": 659.84,
+   "end": 664.52,
+   "text": "probability? As it is, for the sake of simplicity, there's a certain important detail that I'm"
+  },
+  {
+   "start": 664.52,
+   "end": 668.76,
+   "text": "neglecting until the end of the video here, I just want to flag that for most people this takes a"
+  },
+  {
+   "start": 668.76,
+   "end": 672.94,
+   "text": "little getting used to. And to be super clear on what I mean with the fundamental rule here,"
+  },
+  {
+   "start": 673.16,
+   "end": 677.94,
+   "text": "let's suppose that after this program processes this vector, maybe the component of it associated"
+  },
+  {
+   "start": 677.94,
+   "end": 685.5,
+   "text": "with some specific bit string like, I don't know, 0011 happened to be 0.5. Then when you square that"
+  },
+  {
+   "start": 685.5,
+   "end": 692.2,
+   "text": "value, 0.5 squared is 0.25, so the observable implication of this is that when you read out"
+  },
+  {
+   "start": 692.2,
+   "end": 698.3,
+   "text": "from memory, you have a 25% chance of seeing that bit string, 0011."
+  },
+  {
+   "start": 698.3,
+   "end": 702.08,
+   "text": "One thing I'll highlight is that it is perfectly valid for the values in this state vector"
+  },
+  {
+   "start": 702.08,
+   "end": 706.78,
+   "text": "to be negative, and at first you might think that has no real impact, since flipping the"
+  },
+  {
+   "start": 706.78,
+   "end": 711.4,
+   "text": "sign doesn't change the square, and therefore all the probabilities stay the same."
+  },
+  {
+   "start": 711.4,
+   "end": 715.04,
+   "text": "It is true that the probabilities stay the same, but we absolutely consider this to be"
+  },
+  {
+   "start": 715.04,
+   "end": 719.56,
+   "text": "a distinct state, and as you'll see, the idea of flipping signs plays a very central"
+  },
+  {
+   "start": 719.56,
+   "end": 722.12,
+   "text": "role in Grover's algorithm."
+  },
+  {
+   "start": 722.12,
+   "end": 726.36,
+   "text": "this example with four qubits has kind of a lot on screen with not a lot of visualization to back"
+  },
+  {
+   "start": 726.36,
+   "end": 731.72,
+   "text": "it up, so let's scale things down to the smallest possible case where the computer has just two"
+  },
+  {
+   "start": 731.72,
+   "end": 738.28,
+   "text": "possible outputs, represented with a zero and a one. In this simplest possible case, the state"
+  },
+  {
+   "start": 738.28,
+   "end": 743.16,
+   "text": "vector would only be two-dimensional, so we can actually represent it geometrically as an arrow"
+  },
+  {
+   "start": 743.16,
+   "end": 749.0,
+   "text": "inside a 2D space. In this case, the x-coordinate corresponds to the outcome zero in the sense that"
+  },
+  {
+   "start": 749.0,
+   "end": 753.08,
+   "text": "the square of that coordinate tells you the probability that when you read out from the"
+  },
+  {
+   "start": 753.08,
+   "end": 757.08,
+   "text": "computer you would read a zero here maybe it's helpful if i add a little bar to show that"
+  },
+  {
+   "start": 757.08,
+   "end": 761.8,
+   "text": "probability and you'll notice that as the vector points more in the horizontal direction more of"
+  },
+  {
+   "start": 761.8,
+   "end": 767.32,
+   "text": "that probability mass is concentrated on the zero and then similarly the y coordinate corresponds to"
+  },
+  {
+   "start": 767.32,
+   "end": 772.44,
+   "text": "a one in the same way a more vertical state vector means you're more likely to see a one when you"
+  },
+  {
+   "start": 772.44,
+   "end": 777.96,
+   "text": "read out from the computer now notice because the two probabilities should add up to one after all"
+  },
+  {
+   "start": 777.96,
+   "end": 783.0,
+   "text": "something is going to happen x squared plus y squared should equal one and geometrically this"
+  },
+  {
+   "start": 783.0,
+   "end": 788.2,
+   "text": "means that the state vector has a length of one so you could think of it as being confined to a unit"
+  },
+  {
+   "start": 788.2,
+   "end": 794.12,
+   "text": "circle more generally the state vector for a quantum computer will always have a length of one"
+  },
+  {
+   "start": 794.12,
+   "end": 799.24,
+   "text": "and you can think of it as living on some very high dimensional unit sphere this two-dimensional"
+  },
+  {
+   "start": 799.24,
+   "end": 803.96,
+   "text": "example has a special name which i've already mentioned it's called a qubit short for quantum"
+  },
+  {
+   "start": 803.96,
+   "end": 808.68,
+   "text": "bit. The analogy with a classical bit is that when you read out from the computer, you see either a"
+  },
+  {
+   "start": 808.68,
+   "end": 814.76,
+   "text": "0 or a 1, but other than that, it is a completely different animal. Mathematically, a qubit is a"
+  },
+  {
+   "start": 814.76,
+   "end": 819.88,
+   "text": "unit vector in a two-dimensional space, together with a coordinate system where these two perpendicular"
+  },
+  {
+   "start": 819.88,
+   "end": 825.54,
+   "text": "x and y directions correspond to the two values that you might read out when you measure. You"
+  },
+  {
+   "start": 825.54,
+   "end": 830.44,
+   "text": "should know there is that added bit of complexity that I'm postponing, but this is 90% of the right"
+  },
+  {
+   "start": 830.44,
+   "end": 836.66,
+   "text": "idea. And again, you have this funny rule where when you measure the qubit, seeing either a 0 or"
+  },
+  {
+   "start": 836.66,
+   "end": 842.28,
+   "text": "a 1, the vector then collapses to fall onto that corresponding direction. So unless something is"
+  },
+  {
+   "start": 842.28,
+   "end": 847.54,
+   "text": "done to prepare that qubit back into a diagonal direction, any follow-on observations that you"
+  },
+  {
+   "start": 847.54,
+   "end": 852.38,
+   "text": "make are always going to show the same outcome. It's very possible that at this point you're"
+  },
+  {
+   "start": 852.38,
+   "end": 856.92,
+   "text": "thinking something like, okay, Grant, this is a super bizarre set of premises you're asking me to"
+  },
+  {
+   "start": 856.92,
+   "end": 861.8,
+   "text": "accept, and if so, you are not alone. What I'm describing, as you can no doubt probably tell,"
+  },
+  {
+   "start": 861.9,
+   "end": 866.16,
+   "text": "are basically the postulates of quantum mechanics. There are many systems throughout physics,"
+  },
+  {
+   "start": 866.34,
+   "end": 871.26,
+   "text": "like the spin of an electron or the polarization of a photon, that have this property, where the"
+  },
+  {
+   "start": 871.26,
+   "end": 876.76,
+   "text": "outcome of a measurement is random, and our best laws of physics have us model the state of that"
+  },
+  {
+   "start": 876.76,
+   "end": 881.82,
+   "text": "system using a vector, just like the one I'm describing here, where squaring the magnitudes"
+  },
+  {
+   "start": 881.82,
+   "end": 886.38,
+   "text": "of that vector's components give you the probabilities for seeing various possible"
+  },
+  {
+   "start": 886.38,
+   "end": 891.42,
+   "text": "outcomes that actually has a special name it's called the born rule this idea of a qubit is"
+  },
+  {
+   "start": 891.42,
+   "end": 896.62,
+   "text": "basically meant to be an abstraction over many possible systems like this in just the same way"
+  },
+  {
+   "start": 896.62,
+   "end": 902.06,
+   "text": "that a bit is meant to be an abstraction over many possible physical systems that can toggle one of"
+  },
+  {
+   "start": 902.06,
+   "end": 907.34,
+   "text": "two directions now the symbol that i've been showing by the way is used throughout any subject"
+  },
+  {
+   "start": 907.34,
+   "end": 913.18,
+   "text": "with the word quantum in its name to refer to a unit vector in this state space and what you put"
+  },
+  {
+   "start": 913.18,
+   "end": 918.3,
+   "text": "inside that ket is often going to give some kind of readable meaning for what that vector represents."
+  },
+  {
+   "start": 918.3,
+   "end": 923.18,
+   "text": "So in our example with a qubit, the unit vector to the right is often shown with a zero inside the"
+  },
+  {
+   "start": 923.18,
+   "end": 928.06,
+   "text": "ket, because if that's the state vector, it means you deterministically read out a zero from the"
+  },
+  {
+   "start": 928.06,
+   "end": 933.5,
+   "text": "computer. Likewise, the unit vector in the vertical direction is represented with a ket that has a one"
+  },
+  {
+   "start": 933.5,
+   "end": 937.9,
+   "text": "inside of it. And if you go on and read more about this, something that you'll very commonly see"
+  },
+  {
+   "start": 937.9,
+   "end": 942.3,
+   "text": "is that instead of writing down a general qubit with a column vector, the way I've been showing"
+  },
+  {
+   "start": 942.3,
+   "end": 947.42,
+   "text": "you, a lot of people like to write it as an explicit weighted sum of these two unit vectors"
+  },
+  {
+   "start": 947.42,
+   "end": 951.1,
+   "text": "in the two coordinate directions. That's a very physicist kind of convention."
+  },
+  {
+   "start": 952.22,
+   "end": 957.5,
+   "text": "Now classical computing has this idea of logic gates, certain basic operations like AND, OR,"
+  },
+  {
+   "start": 957.5,
+   "end": 962.38,
+   "text": "AND NOT, that you can use to process bits and that you can string together to create arbitrarily"
+  },
+  {
+   "start": 962.38,
+   "end": 967.74,
+   "text": "complicated functions. Analogously, we have what are called quantum gates, which are certain"
+  },
+  {
+   "start": 967.74,
+   "end": 973.42,
+   "text": "fundamental operations that you can apply to a qubit, or to a system of multiple qubits,"
+  },
+  {
+   "start": 973.42,
+   "end": 977.26,
+   "text": "and they always look like somehow flipping or rotating the state vector."
+  },
+  {
+   "start": 977.26,
+   "end": 980.94,
+   "text": "Now I'm not going to delve too deeply into the details of all the different quantum gates,"
+  },
+  {
+   "start": 980.94,
+   "end": 984.38,
+   "text": "but if you are curious, I'll show you an example of what one of them looks like."
+  },
+  {
+   "start": 984.38,
+   "end": 989.5,
+   "text": "Here's a very standard one known as a Hadamard gate, and what it does is it maps the unit vector"
+  },
+  {
+   "start": 989.5,
+   "end": 995.42,
+   "text": "in that horizontal 0 direction into the diagonal northeast direction, and it maps the unit vector"
+  },
+  {
+   "start": 995.42,
+   "end": 1000.94,
+   "text": "in the vertical one direction into that kind of diagonal southeast direction. You would very"
+  },
+  {
+   "start": 1000.94,
+   "end": 1005.74,
+   "text": "commonly use this to take a deterministic state, something that's either a zero or a one, and turn"
+  },
+  {
+   "start": 1005.74,
+   "end": 1010.78,
+   "text": "it into something with a 50-50 equal balance. Or vice versa, too. This is just one example,"
+  },
+  {
+   "start": 1010.78,
+   "end": 1014.38,
+   "text": "but there are a number of others forming the building blocks for quantum computing,"
+  },
+  {
+   "start": 1014.38,
+   "end": 1019.42,
+   "text": "and the art of writing an algorithm in this setting is to somehow compose a bunch of different"
+  },
+  {
+   "start": 1019.42,
+   "end": 1024.46,
+   "text": "quantum gates together that will progressively manipulate and flip and massage this vector"
+  },
+  {
+   "start": 1024.46,
+   "end": 1028.86,
+   "text": "until it points almost entirely in one particular coordinate direction,"
+  },
+  {
+   "start": 1028.86,
+   "end": 1031.82,
+   "text": "presumably one that actually answers a question you care about."
+  },
+  {
+   "start": 1032.7,
+   "end": 1037.34,
+   "text": "Now down with the simplest example of a qubit, you only have two coordinate directions to work with,"
+  },
+  {
+   "start": 1037.34,
+   "end": 1040.3,
+   "text": "so you would be constrained to answer simple yes-no questions."
+  },
+  {
+   "start": 1040.3,
+   "end": 1044.3,
+   "text": "And although I can't illustrate a geometric vector with more than three dimensions,"
+  },
+  {
+   "start": 1044.3,
+   "end": 1051.1,
+   "text": "in principle, a system with k qubits is going to have two to the k distinct coordinate directions,"
+  },
+  {
+   "start": 1051.1,
+   "end": 1056.3,
+   "text": "one for each bit string. So if you can somehow manage to coerce this vector to point along"
+  },
+  {
+   "start": 1056.3,
+   "end": 1061.02,
+   "text": "just one of those directions, you could potentially answer some more interesting question,"
+  },
+  {
+   "start": 1061.02,
+   "end": 1065.82,
+   "text": "carrying more information. Maybe one of them represents a prime divisor in a very large number"
+  },
+  {
+   "start": 1065.82,
+   "end": 1070.06,
+   "text": "you're trying to factor, or maybe one of them represents that secret key value from the opening"
+  },
+  {
+   "start": 1070.06,
+   "end": 1074.94,
+   "text": "puzzle of this video. Even though the potential power of quantum computers has a long tradition"
+  },
+  {
+   "start": 1074.94,
+   "end": 1079.98,
+   "text": "now of being greatly exaggerated, insofar as there really is potentially more power there,"
+  },
+  {
+   "start": 1079.98,
+   "end": 1084.94,
+   "text": "One of the key reasons is that the size of the state vector grows exponentially."
+  },
+  {
+   "start": 1084.94,
+   "end": 1090.86,
+   "text": "As few as 100 qubits would already imply a mind-bogglingly massive state vector."
+  },
+  {
+   "start": 1090.86,
+   "end": 1095.42,
+   "text": "But the catch is that you have no direct access to the values inside this vector."
+  },
+  {
+   "start": 1095.42,
+   "end": 1100.86,
+   "text": "It's effectively invisible to you. The only way it can be useful is if you have a way to manipulate"
+  },
+  {
+   "start": 1100.86,
+   "end": 1105.82,
+   "text": "it in such a way that all of the probability, or at least most of it, gets concentrated on"
+  },
+  {
+   "start": 1105.82,
+   "end": 1110.46,
+   "text": "one single component and if that component corresponds to an answer to a question that"
+  },
+  {
+   "start": 1110.46,
+   "end": 1115.42,
+   "text": "you care about. Grover's algorithm offers us a really great example to actually see how this"
+  },
+  {
+   "start": 1115.42,
+   "end": 1123.74,
+   "text": "looks and it's high time that we get there. Let me offer you a very high level preview for how it"
+  },
+  {
+   "start": 1123.74,
+   "end": 1128.78,
+   "text": "looks. I promise I will explain all of this in more detail but here's the bird's eye view. It"
+  },
+  {
+   "start": 1128.78,
+   "end": 1134.14,
+   "text": "initializes this state vector in such a way that there is an equal balance of probability across"
+  },
+  {
+   "start": 1134.14,
+   "end": 1138.44,
+   "text": "all possible outcomes. One of those outcomes is going to be the secret key that you're searching"
+  },
+  {
+   "start": 1138.44,
+   "end": 1143.9,
+   "text": "for, and the tool that you'll have available, which I promise to motivate later, is to flip the"
+  },
+  {
+   "start": 1143.9,
+   "end": 1149.06,
+   "text": "sign of the state vector at that coordinate. Now this doesn't immediately affect the probabilities,"
+  },
+  {
+   "start": 1149.48,
+   "end": 1153.94,
+   "text": "but when you interleave this with a certain other operation, and you kind of go back and forth"
+  },
+  {
+   "start": 1153.94,
+   "end": 1158.4,
+   "text": "between the two of these, what happens is that the probability mass slowly starts to get"
+  },
+  {
+   "start": 1158.4,
+   "end": 1163.9,
+   "text": "concentrated over that secret key value, and at a certain point almost all of it will be there,"
+  },
+  {
+   "start": 1164.14,
+   "end": 1168.8,
+   "text": "So when you read out from the computer, you will almost certainly see the secret key you're looking for."
+  },
+  {
+   "start": 1169.6,
+   "end": 1172.8,
+   "text": "Okay, so that's the high level, but let's unpack it in some more detail."
+  },
+  {
+   "start": 1172.8,
+   "end": 1178.7,
+   "text": "The first thing to address is this idea of flipping the sign of the component associated with the secret key."
+  },
+  {
+   "start": 1179.0,
+   "end": 1183.26,
+   "text": "That might feel a little bit weird. Why would we assume that that operation is available to us?"
+  },
+  {
+   "start": 1183.66,
+   "end": 1189.8,
+   "text": "Backing up, remember that Grover's algorithm is meant to apply to any problem where you can verify a solution quickly,"
+  },
+  {
+   "start": 1190.1,
+   "end": 1192.78,
+   "text": "even if finding a solution in the first place is hard."
+  },
+  {
+   "start": 1199.22,
+   "end": 1199.48,
+   "text": "Examples here would include solving sudokus, finding a valid coloring of a map where no two border regions share a color,"
+  },
+  {
+   "start": 1205.12,
+   "end": 1205.52,
+   "text": "or countless tasks throughout cryptography, where security often depends on a certain value being hard to find,"
+  },
+  {
+   "start": 1208.3,
+   "end": 1208.78,
+   "text": "even though for pragmatism it has to be easily verifiable."
+  },
+  {
+   "start": 1212.14,
+   "end": 1212.46,
+   "text": "We began this video with a generic stand-in for all of these problems,"
+  },
+  {
+   "start": 1219.42,
+   "end": 1224.24,
+   "text": "where you imagine some function that takes in any number from 0 to n-1 and returns true on one and only one of those. In principle, we'll think of such a function as being built out of a bunch of classical logic gates."
+  },
+  {
+   "start": 1224.56,
+   "end": 1227.9,
+   "text": "Those logic gates act on some binary representation of the inputs,"
+  },
+  {
+   "start": 1228.18,
+   "end": 1230.2,
+   "text": "and the final output is either 0 or 1."
+  },
+  {
+   "start": 1230.5,
+   "end": 1231.48,
+   "text": "Now here's the key point."
+  },
+  {
+   "start": 1231.86,
+   "end": 1235.32,
+   "text": "Grover knew that given any ensemble of logic gates like this,"
+  },
+  {
+   "start": 1235.5,
+   "end": 1238.22,
+   "text": "you can translate it into a system of quantum gates,"
+  },
+  {
+   "start": 1238.48,
+   "end": 1243.8,
+   "text": "so that if in the classical case, the function takes in some binary input and returns a 1 for true,"
+  },
+  {
+   "start": 1249.96,
+   "end": 1250.24,
+   "text": "then in the quantum case, the effect of all of these gates is to flip the sign of that state,"
+  },
+  {
+   "start": 1252.1,
+   "end": 1252.44,
+   "text": "the state associated with the same bit string."
+  },
+  {
+   "start": 1257.76,
+   "end": 1258.04,
+   "text": "And then similarly, if in the classical case, the function maps some binary input to 0 for false,"
+  },
+  {
+   "start": 1263.12,
+   "end": 1263.78,
+   "text": "then in this quantum translation, the effect on the corresponding state would be to leave it unchanged."
+  },
+  {
+   "start": 1266.88,
+   "end": 1267.36,
+   "text": "And then more generally, because all of these quantum operations are linear,"
+  },
+  {
+   "start": 1270.36,
+   "end": 1277.36,
+   "text": "if the state is a combination of multiple pure coordinate directions, then the effect is to simply flip the sign for the component associated with whatever bit string triggers that classical function."
+  },
+  {
+   "start": 1277.36,
+   "end": 1282.36,
+   "text": "It means that if you have any NP problem, anything where you can quickly verify solutions,"
+  },
+  {
+   "start": 1282.36,
+   "end": 1291.36,
+   "text": "you're able to create an operation on a quantum computer that flips the sign of a state vector at the position corresponding to a solution of that problem."
+  },
+  {
+   "start": 1291.36,
+   "end": 1297.36,
+   "text": "This might feel kind of useless at first. After all, flipping signs doesn't affect the probabilities."
+  },
+  {
+   "start": 1297.36,
+   "end": 1305.34,
+   "text": "But Grover realized that this could be used in conjunction with another step that slowly amplifies the probability of that key value."
+  },
+  {
+   "start": 1305.82,
+   "end": 1308.34,
+   "text": "And there's actually a really nice way to visualize his algorithm."
+  },
+  {
+   "start": 1308.7,
+   "end": 1311.98,
+   "text": "To set it up, let's imagine that our state vector has only three dimensions."
+  },
+  {
+   "start": 1312.54,
+   "end": 1316.22,
+   "text": "Obviously, in principle, it would be way bigger, but this lets me draw the first picture."
+  },
+  {
+   "start": 1316.58,
+   "end": 1320.38,
+   "text": "The three directions here would correspond to the values 0, 1, and 2."
+  },
+  {
+   "start": 1320.66,
+   "end": 1325.48,
+   "text": "And the whole problem statement here is that one of those values would be a secret key that we're searching for."
+  },
+  {
+   "start": 1330.36,
+   "end": 1335.32,
+   "text": "Many different quantum algorithms will begin by putting that state vector into a kind of equal balance, where all of the components have the same value. And I want to give that equal balance"
+  },
+  {
+   "start": 1335.32,
+   "end": 1340.04,
+   "text": "vector a name. Let's call it B. I hope you don't object too much to me simply declaring that this"
+  },
+  {
+   "start": 1340.04,
+   "end": 1344.04,
+   "text": "is possible without dwelling on the underlying quantum gates that make it happen. In this case,"
+  },
+  {
+   "start": 1344.04,
+   "end": 1348.2,
+   "text": "it essentially looks like a big pile of Hadamard gates, but all you need to know is that this"
+  },
+  {
+   "start": 1348.2,
+   "end": 1354.28,
+   "text": "equal balance direction is abundantly accessible. So, starting from here, the goal is to somehow"
+  },
+  {
+   "start": 1354.28,
+   "end": 1358.78,
+   "text": "coerce this vector to instead point up in that secret key direction and what's"
+  },
+  {
+   "start": 1358.78,
+   "end": 1362.74,
+   "text": "very helpful for the visualization purposes here is that throughout Grover's"
+  },
+  {
+   "start": 1362.74,
+   "end": 1367.96,
+   "text": "algorithm the vector only ever moves inside the 2d plane that's spanned by"
+  },
+  {
+   "start": 1367.96,
+   "end": 1372.64,
+   "text": "these two vectors so what I'm gonna do is draw everything on that two-dimensional"
+  },
+  {
+   "start": 1372.64,
+   "end": 1376.6,
+   "text": "slice and this is going to give us a faithful representation even when the"
+  },
+  {
+   "start": 1376.6,
+   "end": 1380.52,
+   "text": "full dimension is way too big for me to draw literally the convention I'll use"
+  },
+  {
+   "start": 1380.52,
+   "end": 1384.22,
+   "text": "here in drawing that slice will be to put the secret key direction whatever it"
+  },
+  {
+   "start": 1384.22,
+   "end": 1389.98,
+   "text": "is along this y-axis, and then the x-axis is going to represent something that's an equal balance"
+  },
+  {
+   "start": 1389.98,
+   "end": 1394.94,
+   "text": "of all of the other states, the non-key states. So in our very small three-dimensional example,"
+  },
+  {
+   "start": 1394.94,
+   "end": 1400.06,
+   "text": "if that secret key was the 2 state up in the z-direction, that would mean this perpendicular"
+  },
+  {
+   "start": 1400.06,
+   "end": 1406.06,
+   "text": "is an equal balance of 0 and 1, which sits on the xy-plane perpendicular to that z-axis."
+  },
+  {
+   "start": 1406.06,
+   "end": 1412.06,
+   "text": "Notice the fully equally balanced state, b, has some component in that secret key direction,"
+  },
+  {
+   "start": 1412.06,
+   "end": 1415.52,
+   "text": "since by its definition, it has a little bit of that secret key within it."
+  },
+  {
+   "start": 1415.9,
+   "end": 1418.04,
+   "text": "Instead of drawing this slice from three dimensions,"
+  },
+  {
+   "start": 1418.56,
+   "end": 1422.1,
+   "text": "here's what it would look like if it was taken from some larger number of dimensions."
+  },
+  {
+   "start": 1422.6,
+   "end": 1427.16,
+   "text": "It's almost identical, but the main difference is that that equal balance state vector"
+  },
+  {
+   "start": 1427.16,
+   "end": 1431.1,
+   "text": "gets closer and closer to being perpendicular to the secret key direction."
+  },
+  {
+   "start": 1431.54,
+   "end": 1434.7,
+   "text": "Crucially though, this angle is never quite 90 degrees,"
+  },
+  {
+   "start": 1435.0,
+   "end": 1439.24,
+   "text": "since that balance state always has a little bit of that secret key value inside of it."
+  },
+  {
+   "start": 1439.24,
+   "end": 1444.0,
+   "text": "In fact, calculating this angle is going to be essential for understanding the runtime"
+  },
+  {
+   "start": 1444.0,
+   "end": 1445.42,
+   "text": "of Grover's algorithm."
+  },
+  {
+   "start": 1445.42,
+   "end": 1448.0,
+   "text": "This is the main bit of math you actually have to do for it."
+  },
+  {
+   "start": 1448.0,
+   "end": 1453.04,
+   "text": "You can find this angle by taking a dot product between the balanced state and the key direction."
+  },
+  {
+   "start": 1453.04,
+   "end": 1457.28,
+   "text": "The components of that balanced state vector are all going to look like 1 divided by the"
+  },
+  {
+   "start": 1457.28,
+   "end": 1461.68,
+   "text": "square root of n, since remember, it needs to be true that when you add the squares of"
+  },
+  {
+   "start": 1461.68,
+   "end": 1464.24,
+   "text": "all of these, it would give you 1."
+  },
+  {
+   "start": 1464.24,
+   "end": 1468.72,
+   "text": "Since the key vector is 0 almost everywhere but 1 in one of the components, it means that"
+  },
+  {
+   "start": 1468.72,
+   "end": 1473.46,
+   "text": "the dot product between these two is one divided by the square root of n. And if you know a little"
+  },
+  {
+   "start": 1473.46,
+   "end": 1478.6,
+   "text": "about dot products, you'll know that this is also the cosine of the angle between those two vectors."
+  },
+  {
+   "start": 1479.32,
+   "end": 1482.52,
+   "text": "I'm going to translate this fact a little to make it more useful for our purposes later."
+  },
+  {
+   "start": 1482.96,
+   "end": 1487.66,
+   "text": "This is the same as saying the sine of the complementary angle down over here, which I'll"
+  },
+  {
+   "start": 1487.66,
+   "end": 1492.74,
+   "text": "call theta, is one over the square root of n. And for really small angles, the sine of theta and"
+  },
+  {
+   "start": 1492.74,
+   "end": 1497.76,
+   "text": "theta are approximately the same. So if n is very large, we can safely say that this angle"
+  },
+  {
+   "start": 1497.76,
+   "end": 1502.08,
+   "text": "is about 1 divided by the square root of n, as long as it's measured in radians."
+  },
+  {
+   "start": 1502.08,
+   "end": 1506.96,
+   "text": "This value for theta is ultimately where the square root in the runtime is going to come from."
+  },
+  {
+   "start": 1506.96,
+   "end": 1509.6,
+   "text": "So let's remember it. I'll throw it up in the corner here."
+  },
+  {
+   "start": 1510.16,
+   "end": 1514.08,
+   "text": "Okay, having spent a while setting up the actual picture, let me show you the procedure here."
+  },
+  {
+   "start": 1514.08,
+   "end": 1518.24,
+   "text": "It's surprisingly simple. Remember that key operation we were looking at earlier?"
+  },
+  {
+   "start": 1518.24,
+   "end": 1522.72,
+   "text": "The one where you take the verification function for whatever NP problem you're trying to solve,"
+  },
+  {
+   "start": 1522.72,
+   "end": 1527.12,
+   "text": "and you translate it into some quantum gates and the effect is to flip the sign"
+  },
+  {
+   "start": 1527.12,
+   "end": 1531.52,
+   "text": "associated with that key value, well what does that look like inside our diagram?"
+  },
+  {
+   "start": 1532.08,
+   "end": 1536.96,
+   "text": "In this diagram, if you flip the sign for the component associated with the key value,"
+  },
+  {
+   "start": 1536.96,
+   "end": 1542.32,
+   "text": "but all other components stay the same, what it looks like is flipping about the x-axis."
+  },
+  {
+   "start": 1544.48,
+   "end": 1548.16,
+   "text": "And the final ingredient you need to know is that it is also possible"
+  },
+  {
+   "start": 1548.16,
+   "end": 1551.6,
+   "text": "to flip this state vector around this equal balance direction."
+  },
+  {
+   "start": 1556.46,
+   "end": 1561.1,
+   "text": "I realize it might be a little unsatisfying for me to keep declaring that certain operations are available, but one thing to know is that in general, if you can clearly describe and"
+  },
+  {
+   "start": 1561.1,
+   "end": 1566.16,
+   "text": "access one of these state vectors, it's also perfectly possible to reflect around it."
+  },
+  {
+   "start": 1566.16,
+   "end": 1569.64,
+   "text": "There are some quantum gates, they let you flip around this balance direction, but trust"
+  },
+  {
+   "start": 1569.64,
+   "end": 1573.48,
+   "text": "me that dwelling on the details of how those look isn't really going to add much clarity"
+  },
+  {
+   "start": 1573.48,
+   "end": 1575.5,
+   "text": "or intuition to the whole algorithm."
+  },
+  {
+   "start": 1575.5,
+   "end": 1577.72,
+   "text": "The insight really just comes from geometry."
+  },
+  {
+   "start": 1577.72,
+   "end": 1583.14,
+   "text": "Notice how if you first flip around the x-axis, and then flip around this off-diagonal direction,"
+  },
+  {
+   "start": 1583.14,
+   "end": 1586.52,
+   "text": "the state now points slightly more in the vertical direction."
+  },
+  {
+   "start": 1586.52,
+   "end": 1590.82,
+   "text": "If you were to read out from memory now, you would have a slightly larger chance of seeing"
+  },
+  {
+   "start": 1590.82,
+   "end": 1593.12,
+   "text": "the secret key value than all the others."
+  },
+  {
+   "start": 1593.12,
+   "end": 1597.94,
+   "text": "Here, maybe it's helpful if I show the actual coordinates, in this case where n equals 100,"
+  },
+  {
+   "start": 1597.94,
+   "end": 1601.66,
+   "text": "along with some probability bars based on the squares of those coordinates."
+  },
+  {
+   "start": 1601.66,
+   "end": 1606.96,
+   "text": "Notice how each time I flip around the x-axis, and then flip around this off-diagonal axis,"
+  },
+  {
+   "start": 1606.96,
+   "end": 1610.94,
+   "text": "The component associated with that secret key gets a little bit larger."
+  },
+  {
+   "start": 1610.94,
+   "end": 1613.56,
+   "text": "So Grover's algorithm is remarkably simple."
+  },
+  {
+   "start": 1613.56,
+   "end": 1618.32,
+   "text": "All you do is repeat this over and over until the vector points as close as it can get to"
+  },
+  {
+   "start": 1618.32,
+   "end": 1619.98,
+   "text": "the secret key direction."
+  },
+  {
+   "start": 1619.98,
+   "end": 1623.44,
+   "text": "The final bit of reasoning you have to do is to figure out how many repetitions that"
+  },
+  {
+   "start": 1623.44,
+   "end": 1624.58,
+   "text": "should be."
+  },
+  {
+   "start": 1624.58,
+   "end": 1628.94,
+   "text": "A wonderful fact from geometry is that if you successively flip about two different"
+  },
+  {
+   "start": 1628.94,
+   "end": 1633.3,
+   "text": "lines like this, the overall effect is the same as a rotation."
+  },
+  {
+   "start": 1633.3,
+   "end": 1638.96,
+   "text": "More specifically, a rotation by 2 times the angle between those two lines."
+  },
+  {
+   "start": 1638.96,
+   "end": 1643.24,
+   "text": "So in our case, applying the two operations we have available one after the other, the"
+  },
+  {
+   "start": 1643.24,
+   "end": 1648.7,
+   "text": "net effect is to rotate the state vector by 2 times theta, where again, theta is that"
+  },
+  {
+   "start": 1648.7,
+   "end": 1653.36,
+   "text": "little angle that we calculated earlier, approximately 1 over the square root of n."
+  },
+  {
+   "start": 1653.36,
+   "end": 1657.46,
+   "text": "The ultimate goal is to rotate our initial state a little under 90 degrees, or about"
+  },
+  {
+   "start": 1657.46,
+   "end": 1659.44,
+   "text": "pi halves radians."
+  },
+  {
+   "start": 1659.44,
+   "end": 1664.38,
+   "text": "This means the optimal number of repetitions looks like pi halves divided by two theta,"
+  },
+  {
+   "start": 1664.38,
+   "end": 1669.0,
+   "text": "which is pi fourths times one over theta, and critically, because theta is about one"
+  },
+  {
+   "start": 1669.0,
+   "end": 1673.7,
+   "text": "divided by the square root of n, it means the total number of steps looks like pi fourths"
+  },
+  {
+   "start": 1673.7,
+   "end": 1675.72,
+   "text": "times the square root of n."
+  },
+  {
+   "start": 1675.72,
+   "end": 1680.28,
+   "text": "So what Grover's algorithm says is, first, find whatever whole number is closest to this"
+  },
+  {
+   "start": 1680.28,
+   "end": 1685.6,
+   "text": "value, and then repeat your two available flips that specific number of times."
+  },
+  {
+   "start": 1685.6,
+   "end": 1689.32,
+   "text": "As a concrete example, let's say that n was 2 to the power of 20,"
+  },
+  {
+   "start": 1689.32,
+   "end": 1692.8,
+   "text": "meaning you're searching for a secret key out of about a million options."
+  },
+  {
+   "start": 1692.8,
+   "end": 1695.88,
+   "text": "You would be running this on a computer with at least 20 qubits,"
+  },
+  {
+   "start": 1695.88,
+   "end": 1700.22,
+   "text": "and what the algorithm would say is first compute pi fourths times the square root of this number,"
+  },
+  {
+   "start": 1700.22,
+   "end": 1704.92,
+   "text": "which is around 804, meaning you now repeat those two operations you have available,"
+  },
+  {
+   "start": 1704.92,
+   "end": 1709.22,
+   "text": "the one flipping the sign of the key state and the one that's flipping around the balance direction,"
+  },
+  {
+   "start": 1709.22,
+   "end": 1710.88,
+   "text": "804 times."
+  },
+  {
+   "start": 1710.88,
+   "end": 1713.8,
+   "text": "Now remember, this state vector is invisible to you."
+  },
+  {
+   "start": 1713.8,
+   "end": 1717.16,
+   "text": "there's nothing that you can do that will read out the values that it has."
+  },
+  {
+   "start": 1717.16,
+   "end": 1720.26,
+   "text": "You instead have to infer where it must be through reasoning."
+  },
+  {
+   "start": 1720.26,
+   "end": 1722.8,
+   "text": "And in this case, through all the geometric reasoning,"
+  },
+  {
+   "start": 1722.8,
+   "end": 1725.92,
+   "text": "you can conclude that after this specific number of times,"
+  },
+  {
+   "start": 1725.92,
+   "end": 1730.04,
+   "text": "the vector should be pointed almost entirely in that secret key direction."
+  },
+  {
+   "start": 1730.04,
+   "end": 1731.62,
+   "text": "So when you read out from the computer,"
+  },
+  {
+   "start": 1731.62,
+   "end": 1735.22,
+   "text": "you are almost guaranteed to see that secret key value."
+  },
+  {
+   "start": 1735.22,
+   "end": 1737.68,
+   "text": "Now to be clear, you're not guaranteed to see it."
+  },
+  {
+   "start": 1737.68,
+   "end": 1740.02,
+   "text": "There's some small chance that after reading out,"
+  },
+  {
+   "start": 1740.02,
+   "end": 1742.24,
+   "text": "you would see something that's not the secret key."
+  },
+  {
+   "start": 1742.24,
+   "end": 1744.6,
+   "text": "So to be sure, you could always quickly verify the answer,"
+  },
+  {
+   "start": 1745.0,
+   "end": 1747.28,
+   "text": "since after all, the whole premise of this situation"
+  },
+  {
+   "start": 1747.28,
+   "end": 1749.84,
+   "text": "is that you have some quick way of verifying answers."
+  },
+  {
+   "start": 1750.02,
+   "end": 1751.84,
+   "text": "You can just do that on a classical computer."
+  },
+  {
+   "start": 1752.42,
+   "end": 1754.98,
+   "text": "Worst case, if you got unlucky and sampled a different number,"
+  },
+  {
+   "start": 1755.24,
+   "end": 1756.3,
+   "text": "you run the whole thing again,"
+  },
+  {
+   "start": 1756.54,
+   "end": 1758.32,
+   "text": "and it becomes vanishingly unlikely"
+  },
+  {
+   "start": 1758.32,
+   "end": 1761.1,
+   "text": "that you would ever need to run this more than just a couple times."
+  },
+  {
+   "start": 1762.32,
+   "end": 1765.56,
+   "text": "To wrap up, I want to come clean about a lie that I've been telling you,"
+  },
+  {
+   "start": 1765.56,
+   "end": 1768.42,
+   "text": "and also reflect a little bit about where this speedup came from,"
+  },
+  {
+   "start": 1768.62,
+   "end": 1770.32,
+   "text": "and then highlight a surprising analogy."
+  },
+  {
+   "start": 1775.22,
+   "end": 1780.3,
+   "text": "Before I do, now might be as good a time as any to say a thanks to the community of channel supporters on Patreon. Putting together visualized lessons like this takes an enormous amount of time."
+  },
+  {
+   "start": 1780.64,
+   "end": 1784.86,
+   "text": "As you probably know, most YouTubers monetize their content with in-video sponsorships,"
+  },
+  {
+   "start": 1785.14,
+   "end": 1789.16,
+   "text": "but for many years now that's something that I've opted to decline. I think it makes the videos"
+  },
+  {
+   "start": 1789.16,
+   "end": 1794.5,
+   "text": "better, and the only reason it's not a wildly costly decision is that enough viewers who agree"
+  },
+  {
+   "start": 1794.5,
+   "end": 1799.0,
+   "text": "with that directly support the channel through Patreon. In exchange, I offer supporters early"
+  },
+  {
+   "start": 1799.0,
+   "end": 1802.8,
+   "text": "views of new content, which is actually very helpful for developing it, and there's other"
+  },
+  {
+   "start": 1802.8,
+   "end": 1806.74,
+   "text": "perks in there too. In general though, if you like this content, it would mean a lot if you"
+  },
+  {
+   "start": 1806.74,
+   "end": 1810.64,
+   "text": "consider joining. No pressure though, one of the big values is that the content can't be free."
+  },
+  {
+   "start": 1811.86,
+   "end": 1817.36,
+   "text": "Anyway, back to those three finishing points. The lie is a lie by omission. I've been showing"
+  },
+  {
+   "start": 1817.36,
+   "end": 1822.22,
+   "text": "these state vectors with positive and negative real number values, but more generally, these"
+  },
+  {
+   "start": 1822.22,
+   "end": 1827.02,
+   "text": "components can be complex numbers. Now my hope is to motivate why that's the case in the follow-on"
+  },
+  {
+   "start": 1827.02,
+   "end": 1831.56,
+   "text": "video about physics, the general idea is that anytime you're working with waves, you care about"
+  },
+  {
+   "start": 1831.56,
+   "end": 1836.9,
+   "text": "both amplitude and phase, and a complex number is a really elegant way to encode an amplitude and"
+  },
+  {
+   "start": 1836.9,
+   "end": 1842.06,
+   "text": "phase together. So if you look at one of the components inside the state vector, the fuller"
+  },
+  {
+   "start": 1842.06,
+   "end": 1846.78,
+   "text": "picture for how to think about it is that it has some magnitude and some phase. The magnitude is"
+  },
+  {
+   "start": 1846.78,
+   "end": 1851.36,
+   "text": "the thing that you square to get the probability, and the phase is essentially a more general version"
+  },
+  {
+   "start": 1851.36,
+   "end": 1856.04,
+   "text": "of our whole discussion here around positive and negative values. Changing phase doesn't"
+  },
+  {
+   "start": 1856.04,
+   "end": 1860.52,
+   "text": "immediately affect the probabilities, but it does affect the state, which in turn affects"
+  },
+  {
+   "start": 1860.52,
+   "end": 1863.44,
+   "text": "how it gets processed and how it interacts with the world."
+  },
+  {
+   "start": 1863.44,
+   "end": 1867.26,
+   "text": "Now needless to say, throwing in a bunch of complex numbers adds a lot of potential confusion"
+  },
+  {
+   "start": 1867.26,
+   "end": 1870.36,
+   "text": "to an already complicated topic, that's why I avoided it."
+  },
+  {
+   "start": 1870.36,
+   "end": 1874.84,
+   "text": "But we were safe to ignore complex values for the purposes of Grover's algorithm, since"
+  },
+  {
+   "start": 1874.84,
+   "end": 1879.16,
+   "text": "very mercifully during that algorithm you only ever see positive and negative values."
+  },
+  {
+   "start": 1879.16,
+   "end": 1884.14,
+   "text": "I want you to know, though, that this availability of complex values plays a crucial role in"
+  },
+  {
+   "start": 1884.14,
+   "end": 1887.68,
+   "text": "other quantum algorithms, like Shor's for factoring numbers."
+  },
+  {
+   "start": 1887.68,
+   "end": 1892.06,
+   "text": "Next, even if you understood everything that I described with this whole algorithm, it's"
+  },
+  {
+   "start": 1892.06,
+   "end": 1895.68,
+   "text": "not easy to summarize where exactly the speedup came from."
+  },
+  {
+   "start": 1895.68,
+   "end": 1899.82,
+   "text": "The fact that you begin by applying a certain operation to this equal balance state makes"
+  },
+  {
+   "start": 1899.82,
+   "end": 1904.68,
+   "text": "it very tempting to say that the speedup comes from parallelizing the operation over all"
+  },
+  {
+   "start": 1904.68,
+   "end": 1906.14,
+   "text": "possible inputs."
+  },
+  {
+   "start": 1906.14,
+   "end": 1910.26,
+   "text": "But like I mentioned at the start, that summary, at least to me, just really doesn't feel"
+  },
+  {
+   "start": 1910.26,
+   "end": 1913.2,
+   "text": "right, and it definitely leads to misconceptions."
+  },
+  {
+   "start": 1913.2,
+   "end": 1917.58,
+   "text": "As you now know, that step, on its own, does nothing to reveal the key value."
+  },
+  {
+   "start": 1917.58,
+   "end": 1921.46,
+   "text": "I'll leave it up to your interpretation whether it feels apt to describe this first"
+  },
+  {
+   "start": 1921.46,
+   "end": 1925.48,
+   "text": "step as applying a function to many inputs in parallel, or if it feels better to say"
+  },
+  {
+   "start": 1925.48,
+   "end": 1929.92,
+   "text": "that the balanced state is just its own new thing, and the function we have always applies"
+  },
+  {
+   "start": 1929.92,
+   "end": 1933.74,
+   "text": "to individual inputs one at a time, never multiple at once."
+  },
+  {
+   "start": 1933.74,
+   "end": 1936.76,
+   "text": "It's just that those inputs are now a new kind of thing."
+  },
+  {
+   "start": 1936.76,
+   "end": 1940.36,
+   "text": "In my view, for this algorithm, if you want the one-word summary for where the speedup"
+  },
+  {
+   "start": 1940.36,
+   "end": 1945.28,
+   "text": "comes from, I think a better choice would be Pythagoras. As a loose analogy, if you want to"
+  },
+  {
+   "start": 1945.28,
+   "end": 1949.68,
+   "text": "get from one corner of a unit square to the opposite, if you're limited to move only in the"
+  },
+  {
+   "start": 1949.68,
+   "end": 1954.82,
+   "text": "x and y directions, you have to walk two units. But if you're allowed to move diagonally, you can get"
+  },
+  {
+   "start": 1954.82,
+   "end": 1959.56,
+   "text": "there in the square root of 2. And more generally, if you're up in n dimensions, you would have to"
+  },
+  {
+   "start": 1959.56,
+   "end": 1964.4,
+   "text": "walk n units to get from one corner of a cube to the opposite one, if you can only move along the"
+  },
+  {
+   "start": 1964.4,
+   "end": 1969.92,
+   "text": "edges. But if you can go diagonally, you can get there in the square root of n. In the world view"
+  },
+  {
+   "start": 1969.92,
+   "end": 1976.0,
+   "text": "quantum mechanics. Different observable states all represent perpendicular directions in some state"
+  },
+  {
+   "start": 1976.0,
+   "end": 1981.44,
+   "text": "space. So viewed from this framework, what the classical deterministic world looks like is one"
+  },
+  {
+   "start": 1981.44,
+   "end": 1986.4,
+   "text": "where you only have access to these pure coordinate directions. And if you think about it, anytime"
+  },
+  {
+   "start": 1986.4,
+   "end": 1990.56,
+   "text": "that you're doing computation, your computer is somehow walking through a series of different"
+  },
+  {
+   "start": 1990.56,
+   "end": 1995.52,
+   "text": "states that are available to it, and algorithmic runtime is all about understanding how many steps"
+  },
+  {
+   "start": 1995.52,
+   "end": 1998.9,
+   "text": "you have to walk in the space of all possible states."
+  },
+  {
+   "start": 1998.9,
+   "end": 2003.86,
+   "text": "So from this quantum world view, where classical states look like pure coordinate directions,"
+  },
+  {
+   "start": 2003.86,
+   "end": 2007.8,
+   "text": "the key difference with quantum computing is that you now also have available to you"
+  },
+  {
+   "start": 2007.8,
+   "end": 2012.16,
+   "text": "a panoply of additional diagonal directions that you can work with."
+  },
+  {
+   "start": 2012.16,
+   "end": 2015.76,
+   "text": "Now to be clear, the analogy is not too literal, you should take it with a grain of salt."
+  },
+  {
+   "start": 2015.76,
+   "end": 2019.7,
+   "text": "It's not like runtime necessarily looks like a distance traveled through this particular"
+  },
+  {
+   "start": 2019.7,
+   "end": 2024.96,
+   "text": "state space, but it is true that if you follow the state vector throughout Grover's algorithm,"
+  },
+  {
+   "start": 2024.96,
+   "end": 2030.3,
+   "text": "it's doing is slowly walking along a quarter circle arc from an initial condition to the target"
+  },
+  {
+   "start": 2030.3,
+   "end": 2035.96,
+   "text": "condition, tracing a path that would be entirely unavailable if you were limited to move only in"
+  },
+  {
+   "start": 2035.96,
+   "end": 2040.5,
+   "text": "pure coordinate directions. And the effect is to provide this square root-sized shortcut."
+  },
+  {
+   "start": 2041.14,
+   "end": 2045.16,
+   "text": "And as the very last point before I let you go, regular viewers will know that one of my reasons"
+  },
+  {
+   "start": 2045.16,
+   "end": 2049.98,
+   "text": "for covering this topic is because of a promised analogy between this algorithm and something we"
+  },
+  {
+   "start": 2049.98,
+   "end": 2054.86,
+   "text": "covered last video, about two colliding blocks that can compute pi. In that video, we are also"
+  },
+  {
+   "start": 2054.86,
+   "end": 2060.0,
+   "text": "studying a point in a certain two-dimensional state space bouncing around a circle, and in fact,"
+  },
+  {
+   "start": 2060.14,
+   "end": 2065.12,
+   "text": "the series of bounces that it took is essentially identical to what we just saw here with Grover's"
+  },
+  {
+   "start": 2065.12,
+   "end": 2069.6,
+   "text": "algorithm. The story here is that when a physicist friend of mine, Adam Brown, saw the first version"
+  },
+  {
+   "start": 2069.6,
+   "end": 2073.96,
+   "text": "of that video, he had recently been reading up on Grover's algorithm, and immediately realized"
+  },
+  {
+   "start": 2073.96,
+   "end": 2078.86,
+   "text": "that both processes were identical. Now I had this whole cockamamie plan for this video where I was"
+  },
+  {
+   "start": 2078.86,
+   "end": 2083.3,
+   "text": "going to explain quantum computing and Grover's algorithm in the context of that analogy, but it"
+  },
+  {
+   "start": 2083.3,
+   "end": 2087.32,
+   "text": "turned out to be just a terrible idea. The whole thing only really made sense if you already"
+  },
+  {
+   "start": 2087.32,
+   "end": 2091.88,
+   "text": "understood Grover's algorithm. So instead, now that you have seen both topics in isolation,"
+  },
+  {
+   "start": 2092.32,
+   "end": 2096.88,
+   "text": "what I'll do is leave up a rough outline of how the analogy looks. Think of this as an open-ended"
+  },
+  {
+   "start": 2096.88,
+   "end": 2101.48,
+   "text": "homework puzzle, where the task is to draw the connection for yourself. As an answer key of"
+  },
+  {
+   "start": 2101.48,
+   "end": 2106.5,
+   "text": "sorts, I will link to the very delightful paper by Adam Brown outlining precisely what that analogy"
+  },
+  {
+   "start": 2106.5,
+   "end": 2111.66,
+   "text": "looks like. If you want to learn more of the fundamentals of quantum computing, several years"
+  },
+  {
+   "start": 2111.66,
+   "end": 2116.68,
+   "text": "ago, two very smart friends of mine, Andy Matuszczyk and Michael Nielsen, put together a really nice"
+  },
+  {
+   "start": 2116.68,
+   "end": 2120.76,
+   "text": "resource for learning the topic, offering a pretty unique approach to making sure that you actually"
+  },
+  {
+   "start": 2120.76,
+   "end": 2125.72,
+   "text": "remember it in the long term. To learn some of the fundamental quantum mechanics, Mithena Yoganathan"
+  },
+  {
+   "start": 2125.72,
+   "end": 2129.68,
+   "text": "from the channel Looking Glass Universe has been putting together a very beginner-friendly course"
+  },
+  {
+   "start": 2129.68,
+   "end": 2134.14,
+   "text": "on the topic. She was actually the one to teach me how Grover's algorithm works many years ago,"
+  },
+  {
+   "start": 2134.38,
+   "end": 2138.46,
+   "text": "and honestly I owe a lot of the content of this video to many helpful conversations with her."
+  },
+  {
+   "start": 2138.94,
+   "end": 2140.62,
+   "text": "And as a very last note to end on,"
+  },
+  {
+   "start": 2140.78,
+   "end": 2143.0,
+   "text": "one of the conversations I had while making this video"
+  },
+  {
+   "start": 2143.0,
+   "end": 2144.36,
+   "text": "was with Scott Aronson,"
+  },
+  {
+   "start": 2144.5,
+   "end": 2146.24,
+   "text": "a very widely respected researcher"
+  },
+  {
+   "start": 2146.24,
+   "end": 2148.58,
+   "text": "and utterly delightful author on the topic."
+  },
+  {
+   "start": 2148.92,
+   "end": 2150.3,
+   "text": "I recorded the Zoom call for notes"
+  },
+  {
+   "start": 2150.3,
+   "end": 2151.7,
+   "text": "and there's one little piece of it"
+  },
+  {
+   "start": 2151.7,
+   "end": 2153.06,
+   "text": "which I just wanted to share with you."
+  },
+  {
+   "start": 2153.06,
+   "end": 2157.24,
+   "text": "I have this dream of writing a science fiction novel"
+  },
+  {
+   "start": 2157.24,
+   "end": 2160.2,
+   "text": "where I know what's going to be the climactic scene"
+  },
+  {
+   "start": 2160.2,
+   "end": 2164.78,
+   "text": "where the heroes will be running Grover's algorithm"
+  },
+  {
+   "start": 2164.78,
+   "end": 2166.9,
+   "text": "to try to find this cryptographic key,"
+  },
+  {
+   "start": 2172.18,
+   "end": 2177.3,
+   "text": "right the whole fate of the world will depend on whether they can find it okay the bad guys have surrounded their base you know they're bashing down the walls but grover's"
+  },
+  {
+   "start": 2177.3,
+   "end": 2183.46,
+   "text": "algorithm is still running and it has only like a 30 probability of giving you the the solution"
+  },
+  {
+   "start": 2183.46,
+   "end": 2187.7,
+   "text": "if you measure so the question is like do you measure now or do you let it run for another"
+  },
+  {
+   "start": 2187.7,
+   "end": 2192.98,
+   "text": "minute right and if you measure now then you know and you don't get it then you've lost everything"
+  },
+  {
+   "start": 2192.98,
+   "end": 2197.46,
+   "text": "then you have to restart from the beginning right so this is not a plot that you"
+  },
+  {
+   "start": 2197.46,
+   "end": 2200.16,
+   "text": "you could have with any classical algorithm, right?"
+  }
+ ]
+}

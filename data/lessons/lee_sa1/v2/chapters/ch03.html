@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 3 章　序列標註與任務型態的劃分</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 3 章　序列標註與任務型態的劃分</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱》第 3/7 章</p>
+</div>
+<h2>1. 序列標註與任務型態的劃分 <small><a href="https://youtu.be/hYdO9CscNes?t=411" target="_blank">⏱ 06:51</a></small></h2>
+<p><strong>本章要回答的問題</strong>：依據輸入與輸出數量的對應關係，機器學習任務可以被劃分為哪幾種主要型別？</p>
+<p><strong>直覺</strong>：這就像是在分析一整串社群網路（Social Network）中的使用者行為一樣，如果我們把每個人當作圖論（Graph Theory）中的一個節點（Node），第一種情況就像是我們要為圖中的每一個節點都預測它是否會購買某個商品 [09:27]，輸入與輸出是一對一對應的；第二種情況就像是給定整個社群網路或一個分子結構，只需要輸出一個整體的標籤（Label）來判斷它是否有毒 [10:31]；第三種情況則是輸出數量未知，需要由模型自己決定。不過，這個比方在處理需要動態調整長度的機器學習任務時會有些限制，因為真實世界的序列長度往往不固定，無法單純用固定大小的節點集合來概括（補充）。</p>
+<p><strong>正式說明</strong>：在機器學習中，當輸入變為一排向量（Sequence of vectors）時，依據輸入向量數量 <span class="math inline">$n$</span> 與輸出標籤數量 <span class="math inline">$n&#x27;$</span> 的對應關係，主要可分為三種型別。第一型是輸入與輸出長度完全相同，即 <span class="math inline">$n = n&#x27;$</span>，每個輸入向量均對應一個輸出標籤，若標籤為連續值則屬於迴歸（Regression）問題，若為離散類別則屬於分類（Classification）問題 [06:51]；第二型是整個序列僅輸出單一標籤，即輸出數量固定為 <span class="math inline">$1$</span> [09:27]；第三型則是輸入與輸出數量不對等且長度由模型自行決定，即 <span class="math inline">$n \neq n&#x27;$</span> 的序列到序列（Sequence-to-Sequence）任務 [11:03]。</p>
+<p><strong>例子</strong>：以文書處理為例，第一種型別的任務包含詞性標註（Part-of-Speech Tagging，簡稱 POS Tagging），輸入包含 4 個詞彙的句子時，模型必須輸出 4 個對應的詞性標籤（例如動詞或名詞） [07:23]。第二種型別的任務包含情感分析（Sentiment Analysis），給定一整段網友的評論文字，模型只需要輸出一個整體是正面（Positive）或負面（Negative）的標籤 [10:00]。第三種型別的任務則是機器翻譯，輸入一段英文句子，輸出對應長度的中文句子，其詞彙數量不一定相等 [11:33]。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為只要輸入是文字或語音，就一定只能使用 Sequence-to-Sequence 模型來處理所有任務。事實上，若任務只需要判斷整體情感或辨識說話者身份，使用第二型輸出就已足夠，不需要動用複雜的序列對序列架構。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>機器學習任務可依輸入與輸出數量的對應關係劃分為三大主要型別。</li>
+<li>第一型適用於輸入與輸出長度相同的任務，如詞性標註或圖節點特性預測。</li>
+<li>第二型適用於整體序列只需輸出單一標籤的任務，如情感分析或分子毒性預測。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在機器學習處理序列資料的任務中，若今天有一個任務是「給定一則電商產品的用戶評論文字，要求模型判斷該評論屬於正面還是負面」，這最符合本章介紹的三大任務型別中的哪一種？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=411" target="_blank">⏱ 06:51</a></small></p><ol type='A'><li>第一型：輸入與輸出長度相同，每一個輸入向量都要對應一個標籤</li><li>第二型：一整個序列只需要輸出一個整體標籤</li><li>第三型：輸入與輸出長度不同，由模型自行決定輸出多少個標籤的序列到序列（Sequence-to-Sequence）任務</li><li>這屬於不需要任何標籤的非監督式學習聚類任務</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二型，因為情感分析（Sentiment Analysis）是給定一整段話，只需要輸出一個整體是正面或負面的標籤 [10:00]。選項 A 錯在誤以為每個詞都需要有獨立的正面負面標籤，混淆了詞性標註的對應關係；選項 C 錯在將其當成翻譯或語音辨識等輸出長度不固定的 Sequence-to-Sequence 任務；選項 D 則是因為情感分析屬於有監督的分類任務。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:41:07</footer></body></html>

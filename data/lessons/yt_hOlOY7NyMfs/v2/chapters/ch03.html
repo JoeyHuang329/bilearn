@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 3 章　數論轉換與計算干涉儀應用</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 3 章　數論轉換與計算干涉儀應用</h1><p class='src'>來源：<a href="https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG" target="_blank">https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG</a></p><div class='sum'><p>《量子計算與古典資訊理論的交會：以質因數分解為例》第 3/3 章</p>
+</div>
+<h2>1. 數論轉換與計算干涉儀應用 <small><a href="https://youtu.be/hOlOY7NyMfs?t=69" target="_blank">⏱ 01:09</a></small></h2>
+<p><strong>本章要回答的問題</strong>：如何將質因數分解問題轉化為尋找序列週期，並利用量子干涉儀求解？</p>
+<p><strong>直覺</strong>：這就像你在做圖神經網路（Graph Embedding）時，常常需要透過傅立葉變換將圖的空間特徵轉移到頻域中，以便找出圖的群聚週期或高頻成分；不過不同於圖神經網路處理的是節點特徵與鄰接矩陣的頻譜，這裡的量子干涉儀處理的是數論中的函式週期。（補充）</p>
+<p><strong>正式說明</strong>：量子質因數分解演算法的核心在於將質因數分解問題轉化為尋找函式週期的問題 [01:09]。給定欲分解的合數 <span class="math inline">$N$</span>，我們可以構造一個模冪函式 <span class="math inline">$f(x) = a^x \pmod N$</span>，其中 <span class="math inline">$a$</span> 與 <span class="math inline">$N$</span> 互質。此函式會呈現週期性，即存在一個最小的正整數 <span class="math inline">$r$</span> 使得 <span class="math inline">$f(x + r) = f(x)$</span>，這裡的 <span class="math inline">$r$</span> 即為函式的週期 [01:09]。接著，我們利用量子電腦作為計算干涉儀（computational interferometer），如同光學中的繞射光柵（diffraction grating）原理，透過干涉圖案來解析出這個週期 <span class="math inline">$r$</span> [01:19]。一旦透過量子干涉儀量測得到週期 <span class="math inline">$r$</span>，便能利用古典計算機上的數論方法（如歐幾裡得演算法求最大公因數）來有效率地算出 <span class="math inline">$N$</span> 的質因數 [01:42]。</p>
+<p><strong>例子</strong>：假設我們要分解合數 <span class="math inline">$N = 15$</span>，選擇 <span class="math inline">$a = 2$</span>。我們計算函式 <span class="math inline">$f(x) = 2^x \pmod{15}$</span> 的輸出序列：當 <span class="math inline">$x=0, 1, 2, 3, 4, 5, \dots$</span> 時，對應的值分別為 <span class="math inline">$1, 2, 4, 8, 1, 2, \dots$</span>。我們可以看出這個序列以 <span class="math inline">$r = 4$</span> 為週期重複出現。將此週期資訊送入量子干涉儀得到 <span class="math inline">$r=4$</span> 後，我們在古典電腦上計算 <span class="math inline">$\gcd(2^{4/2} \pm 1, 15) = \gcd(4 \pm 1, 15)$</span>，即可順利得出因數 <span class="math inline">$3$</span> 與 <span class="math inline">$5$</span>。（補充）</p>
+<p><strong>常見誤解</strong>：初學者常誤以為量子電腦是直接對大數字進行盲目的暴力猜測來分解質因數，但實際上它是透過數論將質因數分解轉化為「尋找序列週期」的問題，再由量子系統的波函式疊加與干涉特性一次性平行處理所有狀態，最終萃取出週期 [01:09]（補充）。另一個常見誤解是認為量子電腦能完全取代古典電腦，但本章流程顯示，最後的數論計算仍需交回古典電腦執行 [01:42]。</p>
+<p><strong>小結</strong>：1. 質因數分解透過數論可轉化為尋找函式週期的問題。2. 量子電腦在此步驟中扮演計算干涉儀的角色，用類似光學繞射的方式萃取週期。3. 得到週期後，需回到古典電腦利用數論完成最後的因數求解。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在量子質因數分解演算法中，量子電腦在此架構下主要被當作什麼來找出序列的週期？</b> <small><a href="https://youtu.be/hOlOY7NyMfs?t=69" target="_blank">⏱ 01:09</a></small></p><ol type='A'><li>一個用來進行暴力窮舉猜測所有可能因數的高速古典運算器</li><li>一個將質因數直接轉換成亂數分佈的雜湊函數產生器</li><li>一個類似光學繞射原理、透過干涉圖案來解析週期資訊的計算干涉儀</li><li>一個專門用來執行最後一步數論最大公因數計算的古典微處理器</li></ol><details><summary>看答案</summary><b>(C)</b> 正確答案是第三個選項。根據來源內容 [01:09, 01:19]，量子電腦在演算法中是被用作計算干涉儀，如同光學中的繞射光柵一樣來萃取函數的週期。第一個選項錯誤，因為量子電腦不是靠暴力窮舉；第二個選項錯誤，因為它處理的是週期性而非亂數；第四個選項錯誤，最後一步的數論計算其實是交由古典電腦處理 [01:42]。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-20T00:22:37</footer></body></html>

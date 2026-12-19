@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 4 章　位置編碼與前饋網路</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 4 章　位置編碼與前饋網路</h1><p class='src'>來源：<a href="https://arxiv.org/pdf/1706.03762" target="_blank">Attention Is All You Need</a></p><div class='sum'><p>《Transformer 模型的架構與自注意力機制解析》第 4/8 章</p>
+</div>
+<h2>1. 位置編碼與前饋網路 <small><a href="https://arxiv.org/pdf/1706.03762#page=5" target="_blank">⏱ p.5</a></small></h2>
+<p><strong>本章要回答的問題</strong>：在沒有迴圈與卷積的情況下如何注入序列中的位置資訊？</p>
+<p><strong>直覺</strong>：想像你在處理圖神經網路（Graph Neural Networks, GNN）時，若要把節點的空間座標或鄰接特徵加進去，但如果不加，GNN 就只剩下一堆無序的袋裝節點（Bag of Nodes），無法區分誰和誰相鄰。同樣地，Transformer 透過自我注意力機制（Self-Attention）平行看完全部的詞彙，這賦予了它強大的全域視野，但也帶來了一個致命弱點：它對詞序完全「失明」——把一句話倒過來看，它算出來的注意力分佈和原本一模一樣。這個比方不完全成立的地方在於，GNN 的圖結構是透過明確的邊（Edges）與鄰接矩陣來定義拓樸，而 Transformer 的注意力則是全連線的，因此必須額外手動「注入」位置訊號，才能讓模型知道哪個詞在前面、哪個在後面（p.6）。</p>
+<p><strong>正式說明</strong>：由於 Transformer 模型既不包含迴圈（Recurrence）也沒有卷積（Convolution），為了讓模型能利用序列的順序，必須在編碼器（Encoder）與解碼器（Decoder）底部的輸入嵌入（Input Embeddings）加上「位置編碼（Positional Encoding）」（p.6）。這些位置編碼具有與嵌入相同的維度 <span class="math inline">$d_{\text{model}}$</span>（模型維度），使得兩者可以相加（p.6）。作者使用不同頻率的正弦（Sine）與餘弦（Cosine）函式來定義：
+<div class="math inline">$$\text{PE}_{(pos, 2i)} = \sin\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)$$</div>
+<div class="math inline">$$\text{PE}_{(pos, 2i+1)} = \cos\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)$$</div>
+其中 <span class="math inline">$pos$</span>（位置）是字詞在序列中的絕對位置，<span class="math inline">$i$</span>（維度）是維度索引，波長形成從 <span class="math inline">$2\pi$</span> 到 <span class="math inline">$10000 \cdot 2\pi$</span> 的幾何級數（p.6）。此外，除了注意力子層外，每個層還包含一個位置前饋網路（Position-wise Feed-Forward Networks），對每個位置分別且相同地應用兩個線性轉換與一個 ReLU 啟動函式（p.5）：
+<div class="math inline">$$\text{FFN}(x) = \max(0, xW_1 + b_1)W_2 + b_2$$</div>
+其中 <span class="math inline">$x$</span> 是輸入，<span class="math inline">$W_1, W_2$</span> 是權重矩陣，<span class="math inline">$b_1, b_2$</span> 是偏差向量，輸入與輸出維度為 <span class="math inline">$d_{\text{model}} = 512$</span>，內層維度為 <span class="math inline">$d_{ff} = 2048$</span>（p.5）。</p>
+<p><strong>例子</strong>：假設我們有一個長度為 <span class="math inline">$pos = 1$</span> 的字詞，其維度 <span class="math inline">$i = 0$</span>，且模型維度 <span class="math inline">$d_{\text{model}} = 512$</span>。根據公式，該位置的第一個偶數維度分量會是 <span class="math inline">$\sin(1 / 10000^0) = \sin(1) \approx 0.841$</span>。這個數值會直接與該詞的詞嵌入（Word Embedding）對應維度相加，形成一個帶有位置特徵的混合向量，再送入後續的 Transformer 層中（p.6）。</p>
+<p><strong>常見誤解</strong>：初學者常以為位置編碼是用乘法直接乘在詞嵌入上，或者認為位置編碼是透過模型訓練自動學出來的引數。正確的理解是：原始論文中採用的是固定且基於三角函式的數學公式直接相加，這樣設計的好處在於波長的幾何級數特性允許模型更容易透過相對位置來學習，甚至可能外推到比訓練時更長的序列（p.6）。</p>
+<p><strong>小結</strong>：1. Transformer 因缺乏迴圈與卷積結構，必須藉由位置編碼來補足序列順序感知能力。2. 位置編碼利用不同頻率的正弦與餘弦函式產生，並直接與輸入嵌入相加。3. 位置前饋網路則透過全連線層對各個位置進行獨立的非線性特徵轉換。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 如果在 Transformer 的輸入端完全不加入位置編碼（Positional Encoding），會對模型的運作與輸出造成什麼影響？</b> <small><a href="https://arxiv.org/pdf/1706.03762#page=5" target="_blank">⏱ p.5</a></small></p><ol type='A'><li>模型將無法區分詞彙的先後順序，導致「我打你」和「你打我」在自我注意力計算中産生完全相同的表徵與結果。</li><li>模型的訓練速度會大幅加快，因為減少了矩陣相加的計算量，且不影響最終的翻譯準確率。</li><li>模型會自動將詞嵌入矩陣視為序列順序，完全不會影響句法結構的解析。</li><li>前饋網路（FFN）會自動補償遺失的順序資訊，因此模型依然能完美學習長距離依賴。</li></ol><details><summary>看答案</summary><b>(A)</b> 正確答案是第一個選項。因為 Transformer 的自我注意力機制是全域且對稱地對所有位置進行對稱計算，本身不包含序列順序的歸納偏置（Inductive Bias）；如果不注入位置編碼，對調詞序後算出的注意力權重與結果會完全相同。第二個選項錯誤，因為拿掉位置編碼雖省去相加，但無法帶來正確的序列理解能力，且會嚴重傷害翻譯品質。第三個選項錯誤，詞嵌入本身只代表語義，不包含絕對或相對位置。第四個選項錯誤，前饋網路是獨立且分別作用於每個位置的（position-wise），無法恢復序列的前後順序關係。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:42:20</footer></body></html>

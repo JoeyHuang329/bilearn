@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 7 章　Query、Key、Value 與加權總和輸出</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 7 章　Query、Key、Value 與加權總和輸出</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱》第 7/7 章</p>
+</div>
+<h2>1. Query、Key、Value 與加權總和輸出 <small><a href="https://youtu.be/hYdO9CscNes?t=1385" target="_blank">⏱ 23:05</a></small></h2>
+<p><strong>本章要回答的問題</strong>：如何透過 Query、Key 與 Value 的矩陣投影與 Softmax 正規化，最終萃取出序列中的重要資訊？</p>
+<p><strong>直覺</strong>：這就像是在圖神經網路（Graph Neural Network）中進行節點特徵聚合（Aggregation），每一個節點（對應序列中的向量）需要決定它要關注鄰居節點的哪些資訊。我們可以用圖論中計算鄰居權重的 Attention 機制來比喻：Query 就像是目標節點發出的查詢請求，Key 像是各個候選鄰居節點的特徵標籤，兩者匹配算出重要程度。然而，這個比方在處理異質圖（Heterogeneous Graph）時會有侷限，因為在真實的詐騙異質圖操作中，不同類型的邊與節點需要乘上不同的權重矩陣來投影到共同的特徵空間，而本章所述的自注意力機制則是透過全連接的矩陣變換讓每個向量都能與全部向量互動（（補充））。</p>
+<p><strong>正式說明</strong>：在自注意力機制中，輸入序列的每一個向量 <span class="math inline">$A_i$</span> 會透過權重矩陣進行線性投影。首先，將向量 <span class="math inline">$A_1$</span> 乘上查詢權重矩陣 <span class="math inline">$W^Q$</span> 得到查詢向量（Query）<span class="math inline">$Q_1 = A^1 W^Q$</span> [23:35]。同時，將所有的向量 <span class="math inline">$A_j$</span> 乘上鍵值權重矩陣 <span class="math inline">$W^K$</span> 得到鍵向量（Key）<span class="math inline">$K_j = A^j W^K$</span> [23:35, 24:36]。接著，透過計算 <span class="math inline">$Q_1$</span> 與 <span class="math inline">$K_j$</span> 的內積（Inner Product）來評估彼此的關聯性，得到注意力分數（Attention Score） <span class="math inline">$\alpha_{1,j} = Q_1 \cdot K_j$</span> [24:06]。取得原始分數後，透過 Softmax 函數進行正規化，將分數轉化為總和為 1 的權重 <span class="math inline">$\alpha&#x27;_{1,j}$</span> [25:38]：
+<div class="math inline">$$\alpha&#x27;_{1,j} = \frac{\exp(\alpha_{1,j})}{\sum_k \exp(\alpha_{1,k})}$$</div>（已更正）
+最後，將輸入向量乘上價值權重矩陣 <span class="math inline">$W^V$</span> 得到價值向量（Value）<span class="math inline">$V_j = A^j W^V$</span>，並利用正規化後的權重 <span class="math inline">$\alpha&#x27;_{1,j}$</span> 對所有 <span class="math inline">$V_j$</span> 進行加權總和（Weighted Sum），藉此萃取出最終的輸出向量 <span class="math inline">$B_1$</span> [27:12]：
+<div class="math inline">$$B_1 = \sum_j \alpha&#x27;_{1,j} V_j$$</div></p>
+<p><strong>例子</strong>：假設我們有一個包含 3 個元素的序列，向量維度經過投影後計算。若 <span class="math inline">$Q_1$</span> 與 <span class="math inline">$K_1, K_2, K_3$</span> 計算出的原始 Attention Score 分別為 <span class="math inline">$[2.0, 1.0, 0.0]$</span>，經過 Softmax 計算後，得到的 <span class="math inline">$\alpha&#x27;$</span> 大約為 <span class="math inline">$[0.67, 0.24, 0.09]$</span>。這代表 <span class="math inline">$A_1$</span> 在萃取資訊時，有 67% 的注意力放在第一個元素對應的 Value 上。接著將此權重與對應的 <span class="math inline">$V_1, V_2, V_3$</span> 做內積加總，即可得到最終融合了全域上下文的輸出向量 <span class="math inline">$B_1$</span>（（補充））。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為 Softmax 是自注意力機制中不可或缺且唯一的選擇，但實際上講者指出，雖然 Softmax 最常見，但並非絕對必要，也有研究嘗試過使用 ReLU 等其他激活函數（Activation Function）甚至能得到更好的結果 [26:09]。另一個誤解是認為 Query 和 Key 是同一種東西，但它們分別來自不同的矩陣投影（<span class="math inline">$W^Q$</span> 與 <span class="math inline">$W^K$</span>），用以實現非對稱的相似度匹配。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>藉由將輸入向量分別投影為 Query、Key 與 Value，能有效計算序列中各元素間的相互關聯性。</li>
+<li>透過內積計算 Attention Score 並經由正規化（如 Softmax）轉換成機率分佈般的權重。</li>
+<li>最終利用加權總和（Weighted Sum）機制，由權重最高者主導（Dominate）萃取出對應的特徵輸出向量。</li>
+</ol>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>本章需要運用線性代數中的矩陣乘法與向量內積概念，來理解輸入向量如何透過權重矩陣投影為 Query、Key 與 Value，並計算彼此之間的相似度分數。</p>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於自注意力機制中運算過程的敘述，下列何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1385" target="_blank">⏱ 23:05</a></small></p><ol type='A'><li>Softmax 正規化是自注意力機制中絕對不可替代的唯一數學元件，若換成 ReLU 等激活函數將導致模型完全失效。</li><li>Query、Key 與 Value 是完全相同的向量，只是在不同計算步驟中被賦予了不同的名稱。</li><li>模型會將 Query 與各個 Key 進行內積計算來取得 Attention Score，再以此權重對 Value 進行加權總和。</li><li>計算 Attention Score 時，向量只能與序列中的其他不同向量計算，不能與自己計算關聯性。</li></ol><details><summary>看答案</summary><b>(C)</b> 選項 C 正確，這精準描述了利用 Query 與 Key 計算內積得到 Attention Score，再對 Value 進行加權總和的核心流程。選項 A 錯誤，因為講者明確指出不一定要用 Softmax，用 ReLU 也可行 [26:09]。選項 B 錯誤，因為它們分別是由不同的投影矩陣 <span class="math inline">$W^Q$</span>、<span class="math inline">$W^K$</span> 與 <span class="math inline">$W^V$</span> 所轉換而來的。選項 D 錯誤，因為實作上向量（例如 <span class="math inline">$A_1$</span>）也會與自己計算關聯性 [25:07]。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:41:07</footer></body></html>

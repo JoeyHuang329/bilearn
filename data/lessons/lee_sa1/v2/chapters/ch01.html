@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 1 章　變長序列輸入與機器學習任務類型</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 1 章　變長序列輸入與機器學習任務類型</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱》第 1/7 章</p>
+</div>
+<h2>1. 變長序列輸入與機器學習任務類型 <small><a href="https://youtu.be/hYdO9CscNes?t=0" target="_blank">⏱ 00:00</a></small></h2>
+<p><strong>本章要回答的問題</strong>：當模型的輸入變成數量與長度可變的一排向量時，應如何分類與處理不同的機器學習任務？</p>
+<p><strong>直覺</strong>：這就像你在處理社群網路分析或圖神經網路（Graph Neural Network, GNN）時，每一個圖（Graph）所包含的節點數量與邊的結構都是完全動態且不固定的（補充）。傳統的機器學習模型就像是固定大小的矩陣乘法，一但輸入的節點數或維度改變就無法運作（補充）。然而，這個比方在處理純粹的序列順序時有些許不成立，因為社群網路的圖結構通常強調拓樸鄰居關係，而文字序列則更強調前後相依的動態長度（補充）。</p>
+<p><strong>正式說明</strong>：在傳統的機器學習任務中，模型的輸入通常被假設為一個固定維度的特徵向量 <span class="math inline">$\mathbf{x} \in \mathbb{R}^d$</span>，其中 <span class="math inline">$d$</span> 代表特徵維度。然而，當我們面對序列資料（Sequence Data）時，輸入不再是單一向量，而是一個長度可變的向量序列（Vector Sequence） <span class="math inline">$\mathbf{X} = (\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_T)$</span>，其中 <span class="math inline">$T$</span> 表示序列的長度（例如句子中的單字數量），且 <span class="math inline">$T$</span> 在不同的樣本中會隨之改變 [00:33]。數學上，我們希望尋找一個能夠對映任意長度序列的函式 <span class="math inline">$f(\mathbf{X}) \to \mathbf{Y}$</span>，其中輸出 <span class="math inline">$\mathbf{Y}$</span> 可以是單一類別或同樣長度的序列。</p>
+<p><strong>例子</strong>：想像我們正在處理自然語言處理（Natural Language Processing, NLP）中的句子輸入 [01:05]。若第一句話是「Machine learning」，其長度 <span class="math inline">$T = 2$</span>，可表示為兩個向量的序列 <span class="math inline">$(\mathbf{x}_1, \mathbf{x}_2)$</span>；若第二句話是「Self-attention is powerful」，其長度 <span class="math inline">$T = 4$</span>，可表示為 <span class="math inline">$(\mathbf{x}_1, \mathbf{x}_2, \mathbf{x}_3, \mathbf{x}_4)$</span>。模型必須具備能夠彈性接受不同 <span class="math inline">$T$</span> 值的計算能力（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為只要把不同長度的向量用零填充（Zero-padding）補到一樣長，傳統固定輸入的模型就能完美處理。但實際上，過多的零填充會干擾模型的特徵學習，且無法真正適應無限變長的動態需求 [00:33]。正確的理解是我們需要設計如自注意力機制（Self-attention）這類能夠動態處理全域變長輸入的架構（補充）。</p>
+<p><strong>小結</strong>：1. 傳統機器學習與卷積神經網路（Convolutional Neural Network, CNN）多假設輸入為固定大小的向量或矩陣 [00:00]。2. 真實世界的許多工（如文書處理）其輸入是長度可變的一排向量 [00:33]。3. 建立變長序列輸入的問題背景，正是引進自注意力機制的核心動機。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於變長序列輸入與傳統機器學習模型的差異，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=0" target="_blank">⏱ 00:00</a></small></p><ol type='A'><li>傳統模型假設輸入的向量數目與長度皆可隨意改變，因此不需特別處理</li><li>真實世界的文字或語音資料常具備可變動的序列長度，這正是傳統固定大小輸入無法直接應付的問題</li><li>只要透過無限度的零填充，傳統全連接網路就能完全解決長度可變帶來的資訊不對稱問題</li><li>序列資料的長度改變只會影響輸出的維度，完全不會影響輸入端模型的矩陣運算結構</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二個選項，因為講者在來源中明確指出傳統模型假設輸入大小固定，而真實世界的文書處理等任務其序列長度會改變，這正是本章要解決的核心痛點 [00:33]。第一個選項錯在傳統模型無法隨意改變輸入；第三個選項錯在零填充無法根本解決動態長度的架構限制；第四個選項錯在輸入長度改變會直接影響模型的輸入維度與運算設計。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:41:07</footer></body></html>

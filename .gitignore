@@ -1,0 +1,19 @@
+# 金鑰與環境
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.gradio/
+
+# 大檔與暫存（影音檔、API 紀錄、斷點檔、Drive 下載暫存）
+data/inputs/media/
+data/logs/
+data/lessons/**/parts/
+data/inputs/profile_user_*.txt
+_drive_download/
+*.m4a
+*.mp3
+*.mp4
+*.mkv
+*.wav
+*.webm

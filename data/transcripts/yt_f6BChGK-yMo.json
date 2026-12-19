@@ -1,0 +1,2885 @@
+{
+ "slug": "yt_f6BChGK-yMo",
+ "title": "A Digitally Controlled Silicon Quantum Processing Unit",
+ "youtube_url": "https://www.youtube.com/watch?v=f6BChGK-yMo",
+ "lang": null,
+ "method": "transformers openai/whisper-large-v3-turbo（循序長音訊）",
+ "created_at": "2026-12-20T00:29:58",
+ "segments": [
+  {
+   "start": 0.36,
+   "end": 4.92,
+   "text": "The recent acquisition of HRL by IBM."
+  },
+  {
+   "start": 4.92,
+   "end": 12.8,
+   "text": "So Thaddeus has been working on semiconductor-based quantum"
+  },
+  {
+   "start": 12.8,
+   "end": 16.68,
+   "text": "computing for around the quarter century"
+  },
+  {
+   "start": 16.68,
+   "end": 24.2,
+   "text": "and has played a leading role in developing silicon spin"
+  },
+  {
+   "start": 24.2,
+   "end": 27.4,
+   "text": "qubits at HRL."
+  },
+  {
+   "start": 27.4,
+   "end": 34.24,
+   "text": "I'm looking forward to hearing him talk about why this technology might be coming into its own"
+  },
+  {
+   "start": 34.24,
+   "end": 46.16,
+   "text": "and might be a reasonable platform for long-term, very highly scalable quantum computing."
+  },
+  {
+   "start": 46.42,
+   "end": 48.6,
+   "text": "Thank you, Umesh."
+  },
+  {
+   "start": 48.82,
+   "end": 50.14,
+   "text": "Thank you for the invite to talk."
+  },
+  {
+   "start": 51.76,
+   "end": 55.16,
+   "text": "Your invite said why this might be a reasonable platform."
+  },
+  {
+   "start": 72.2,
+   "end": 72.48,
+   "text": "I have been working on silicon quantum computing for a long time, since I started as a grad student across the bay at the horse farm in 1998, and I'm convinced it's far more than a reasonable platform."
+  },
+  {
+   "start": 81.34,
+   "end": 82.9,
+   "text": "I'm convinced this is the way, and my goal in this talk is to convince you of that as well."
+  },
+  {
+   "start": 81.34,
+   "end": 91.02,
+   "text": "and the reason ultimately it's the way to build quantum computers now isn't that different than"
+  },
+  {
+   "start": 91.02,
+   "end": 96.68,
+   "text": "what it was when it was imagined 20 some years ago it's because it's silicon and because silicon"
+  },
+  {
+   "start": 96.68,
+   "end": 103.48,
+   "text": "is magic as a material it is where you want to manufacture information technology there's a"
+  },
+  {
+   "start": 103.48,
+   "end": 108.36,
+   "text": "reason you have your cell phones and your smart watches and your gpus and your cpus and all that"
+  },
+  {
+   "start": 108.36,
+   "end": 110.7,
+   "text": "sort of thing, and it comes down to the ability"
+  },
+  {
+   "start": 110.7,
+   "end": 114.0,
+   "text": "to yield devices cheaply on 300 millimeter wafers"
+  },
+  {
+   "start": 114.0,
+   "end": 117.38,
+   "text": "in microprocess manufacture."
+  },
+  {
+   "start": 117.38,
+   "end": 119.26,
+   "text": "It's that simple."
+  },
+  {
+   "start": 119.26,
+   "end": 122.76,
+   "text": "Jeff mentioned the Death Star problem with quantum computers."
+  },
+  {
+   "start": 122.76,
+   "end": 123.78,
+   "text": "It's a real problem."
+  },
+  {
+   "start": 123.78,
+   "end": 127.38,
+   "text": "So the real promise of silicon is"
+  },
+  {
+   "start": 127.38,
+   "end": 130.44,
+   "text": "you get to build something large and scalable that's"
+  },
+  {
+   "start": 130.44,
+   "end": 132.86,
+   "text": "not a Death Star."
+  },
+  {
+   "start": 132.86,
+   "end": 135.26,
+   "text": "But I'm especially excited to talk today"
+  },
+  {
+   "start": 135.26,
+   "end": 137.76,
+   "text": "because, frankly, you would not have heard this talk a year"
+  },
+  {
+   "start": 137.76,
+   "end": 140.52,
+   "text": "ago, or two years ago, or three years ago."
+  },
+  {
+   "start": 140.52,
+   "end": 142.92,
+   "text": "Although I and my colleagues have been working"
+  },
+  {
+   "start": 142.92,
+   "end": 145.4,
+   "text": "on this technology for quite some time,"
+  },
+  {
+   "start": 145.4,
+   "end": 150.58,
+   "text": "we've been doing so pretty quietly under pretty healthy"
+  },
+  {
+   "start": 150.58,
+   "end": 154.0,
+   "text": "support from the US government, which"
+  },
+  {
+   "start": 154.0,
+   "end": 156.18,
+   "text": "didn't want us particularly to advertise it"
+  },
+  {
+   "start": 156.18,
+   "end": 161.1,
+   "text": "or commercialize it or point out how awesome it is."
+  },
+  {
+   "start": 161.1,
+   "end": 166.42,
+   "text": "But things changed in the year 2026, which we're still in,"
+  },
+  {
+   "start": 166.42,
+   "end": 167.96,
+   "text": "about 11 months ago."
+  },
+  {
+   "start": 167.96,
+   "end": 170.74,
+   "text": "It's been a very rocky year."
+  },
+  {
+   "start": 170.74,
+   "end": 173.12,
+   "text": "What I'm about to show you almost disappeared"
+  },
+  {
+   "start": 173.12,
+   "end": 174.7,
+   "text": "from the face of the earth and got"
+  },
+  {
+   "start": 174.7,
+   "end": 177.18,
+   "text": "put into a filing cabinet next to the Ark of the Covenant."
+  },
+  {
+   "start": 180.26,
+   "end": 181.16,
+   "text": "And it was rough."
+  },
+  {
+   "start": 181.16,
+   "end": 182.58,
+   "text": "But very good news."
+  },
+  {
+   "start": 182.58,
+   "end": 188.06,
+   "text": "As Umesh mentioned, we were acquired by IBM this past"
+  },
+  {
+   "start": 188.06,
+   "end": 188.94,
+   "text": "summer."
+  },
+  {
+   "start": 188.94,
+   "end": 190.96,
+   "text": "It was announced at the end of August"
+  },
+  {
+   "start": 190.96,
+   "end": 192.52,
+   "text": "that that acquisition was completed."
+  },
+  {
+   "start": 192.52,
+   "end": 194.3,
+   "text": "And frankly, for this technology,"
+  },
+  {
+   "start": 194.3,
+   "end": 198.24,
+   "text": "it's such a fantastic outcome relative to where we are."
+  },
+  {
+   "start": 198.24,
+   "end": 202.36,
+   "text": "Because IBM as a company has really pioneered"
+  },
+  {
+   "start": 202.36,
+   "end": 204.32,
+   "text": "another important aspect of quantum computing,"
+  },
+  {
+   "start": 204.32,
+   "end": 206.42,
+   "text": "and that is commercializing it, right?"
+  },
+  {
+   "start": 206.42,
+   "end": 210.56,
+   "text": "They have, as a company, really led the way"
+  },
+  {
+   "start": 210.56,
+   "end": 213.42,
+   "text": "in deploying quantum computers."
+  },
+  {
+   "start": 213.42,
+   "end": 215.86,
+   "text": "You know, small ones, prototypes, research units,"
+  },
+  {
+   "start": 215.86,
+   "end": 216.74,
+   "text": "whatever you want to call them,"
+  },
+  {
+   "start": 216.74,
+   "end": 219.06,
+   "text": "but they've deployed over 60 quantum computers"
+  },
+  {
+   "start": 219.06,
+   "end": 219.9,
+   "text": "around the world."
+  },
+  {
+   "start": 219.9,
+   "end": 223.38,
+   "text": "There's pictures of 10 of them around here."
+  },
+  {
+   "start": 223.38,
+   "end": 227.96,
+   "text": "And around each one of these, you know, one of them's at a hospital, some of them are in universities, right?"
+  },
+  {
+   "start": 228.0,
+   "end": 232.06,
+   "text": "Around each one of these systems that IBM has deployed, a little, you know, ecosystem develops."
+  },
+  {
+   "start": 232.42,
+   "end": 240.38,
+   "text": "There's, you know, software developers, there's other startups, et cetera, that are, you know, excited about the prospect of this being a truly commercial technology."
+  },
+  {
+   "start": 241.1,
+   "end": 249.5,
+   "text": "So with this acquisition of IBM, I get to not only continue to pursue this technology, which I believe is, you know,"
+  },
+  {
+   "start": 249.5,
+   "end": 254.92,
+   "text": "hits the market in a final way, the way silicon microprocessors have for classical computers."
+  },
+  {
+   "start": 255.6,
+   "end": 263.24,
+   "text": "But I also am reasonably well assured that I have a, you know, fantastic corporate partner"
+  },
+  {
+   "start": 263.24,
+   "end": 267.0,
+   "text": "to make sure there's a market and an ecosystem and a way to deploy them."
+  },
+  {
+   "start": 267.26,
+   "end": 269.88,
+   "text": "So very excited about IBM."
+  },
+  {
+   "start": 270.66,
+   "end": 273.7,
+   "text": "Okay, but let's get into what silicon spin qubits are."
+  },
+  {
+   "start": 273.7,
+   "end": 279.08,
+   "text": "And I gave this talk a couple weeks ago here at Berkeley."
+  },
+  {
+   "start": 279.56,
+   "end": 281.3,
+   "text": "There are some repeat viewers."
+  },
+  {
+   "start": 282.3,
+   "end": 285.5,
+   "text": "Sorry, but I think it's exciting enough to see twice."
+  },
+  {
+   "start": 287.08,
+   "end": 295.24,
+   "text": "But, you know, one thing that I can't not mention when talking about this technology is that it started here at Berkeley."
+  },
+  {
+   "start": 295.86,
+   "end": 301.94,
+   "text": "This paper from the year 2000, which was, you know, when I was just starting as a grad student, like I said,"
+  },
+  {
+   "start": 301.94,
+   "end": 306.86,
+   "text": "across the Bay showed that you can get universal quantum"
+  },
+  {
+   "start": 306.86,
+   "end": 311.96,
+   "text": "computing using a very simple and natural interaction"
+  },
+  {
+   "start": 311.96,
+   "end": 317.2,
+   "text": "that lives in spins coupled in semiconductors,"
+  },
+  {
+   "start": 317.2,
+   "end": 319.58,
+   "text": "the exchange interaction."
+  },
+  {
+   "start": 319.58,
+   "end": 323.72,
+   "text": "And the lead author was notably from IBM, David DiVincenzo."
+  },
+  {
+   "start": 323.72,
+   "end": 328.88,
+   "text": "And the senior author is Brigitta Whaley, who is not here,"
+  },
+  {
+   "start": 328.88,
+   "end": 331.42,
+   "text": "But she's been known to be here."
+  },
+  {
+   "start": 334.66,
+   "end": 337.74,
+   "text": "And yeah, this is figure one from that paper 20 years ago."
+  },
+  {
+   "start": 338.16,
+   "end": 343.02,
+   "text": "And we published this work in Nature at the end of July."
+  },
+  {
+   "start": 343.92,
+   "end": 347.16,
+   "text": "And you can see that it's basically the same paper."
+  },
+  {
+   "start": 347.46,
+   "end": 349.5,
+   "text": "25 years later, we just added some wires."
+  },
+  {
+   "start": 351.38,
+   "end": 356.34,
+   "text": "This is coming amidst a lot of other things happening with silicon spin qubits around the world."
+  },
+  {
+   "start": 362.98,
+   "end": 363.2,
+   "text": "This is our nature cover here, but this is one that came four years ago roughly,"
+  },
+  {
+   "start": 369.52,
+   "end": 372.42,
+   "text": "which was on the cover because four different silicon spin technologies had gotten two-qubit fidelities above 99%."
+  },
+  {
+   "start": 372.42,
+   "end": 379.64,
+   "text": "And since that time four years ago, in addition to HRL coming out"
+  },
+  {
+   "start": 379.64,
+   "end": 383.82,
+   "text": "and talking about what we're doing, there's been a tremendous amount of work"
+  },
+  {
+   "start": 383.82,
+   "end": 387.12,
+   "text": "of seeing these sort of high-fidelity operations"
+  },
+  {
+   "start": 387.12,
+   "end": 389.8,
+   "text": "coming out of Foundry Qubits, out of IMEC in Belgium,"
+  },
+  {
+   "start": 389.96,
+   "end": 392.1,
+   "text": "out of Intel in Oregon."
+  },
+  {
+   "start": 393.18,
+   "end": 397.52,
+   "text": "Tremendous work in showing that you can shuttle charges around,"
+  },
+  {
+   "start": 397.6,
+   "end": 400.94,
+   "text": "like in CCDs, and that they can preserve their spin when you do so."
+  },
+  {
+   "start": 401.76,
+   "end": 406.6,
+   "text": "RIKIN in Tokyo has shown five nines of gate infidelity"
+  },
+  {
+   "start": 406.6,
+   "end": 407.5,
+   "text": "by a certain metric."
+  },
+  {
+   "start": 407.62,
+   "end": 409.56,
+   "text": "So there's a ton of exciting things happening."
+  },
+  {
+   "start": 421.0,
+   "end": 429.38,
+   "text": "All right. So what are silicon spin exchange qubits? I will go over what they are and argue fiercely for why I believe they're extraordinarily scalable. I will show you some performance metrics"
+  },
+  {
+   "start": 429.38,
+   "end": 435.38,
+   "text": "that we have taken really just this last couple of years with this technology that we're calling,"
+  },
+  {
+   "start": 435.38,
+   "end": 440.56,
+   "text": "this technology node that we're calling TechNode 3, and then I'll conclude with just some thoughts"
+  },
+  {
+   "start": 440.56,
+   "end": 447.54,
+   "text": "on where we go from here. So what is an exchange-only qubit? It's still sufficiently unfamiliar"
+  },
+  {
+   "start": 447.54,
+   "end": 452.06,
+   "text": "to most of the world that it takes some, it's worth at least a couple slides going over what"
+  },
+  {
+   "start": 452.06,
+   "end": 465.28,
+   "text": "they are and why they're so silicon friendly. So this picture here is three electrons in a"
+  },
+  {
+   "start": 465.28,
+   "end": 474.68,
+   "text": "quantum well with the potential defined by electrostatic gates, which is what these boxes"
+  },
+  {
+   "start": 474.68,
+   "end": 480.4,
+   "text": "are supposed to represent up here. And the exchange interaction occurs when you lower"
+  },
+  {
+   "start": 480.4,
+   "end": 486.5,
+   "text": "the barrier between two of these quantum dot potentials, and the electrons try to smoosh"
+  },
+  {
+   "start": 486.5,
+   "end": 490.94,
+   "text": "together. And they try to form one single dot, but they're fermions, so whether they"
+  },
+  {
+   "start": 490.94,
+   "end": 495.72,
+   "text": "can form that single dot and both go into the ground state depends on whether they're"
+  },
+  {
+   "start": 495.72,
+   "end": 500.76,
+   "text": "in a symmetric or anti-symmetric state. And ultimately, the physics of what occurs as"
+  },
+  {
+   "start": 500.76,
+   "end": 507.4,
+   "text": "a combination of Pauli exclusion and Coulomb is that they undergo what looks like a spin"
+  },
+  {
+   "start": 507.4,
+   "end": 508.4,
+   "text": "swap."
+  },
+  {
+   "start": 508.4,
+   "end": 514.14,
+   "text": "Now, if the barrier is lowered for exactly the right time for which this"
+  },
+  {
+   "start": 514.14,
+   "end": 519.4,
+   "text": "integral of the so-called exchange interaction is exactly pi, then it's a swap."
+  },
+  {
+   "start": 519.4,
+   "end": 523.14,
+   "text": "And the information of a spin moves from one dot to the next."
+  },
+  {
+   "start": 523.14,
+   "end": 527.74,
+   "text": "But you can easily tune the timing of that pulse to be square root of swap, which is"
+  },
+  {
+   "start": 527.74,
+   "end": 533.34,
+   "text": "a maximally entangling gate, or arc tangent square root of 8 power swap, anything you"
+  },
+  {
+   "start": 533.34,
+   "end": 534.34,
+   "text": "want."
+  },
+  {
+   "start": 534.34,
+   "end": 539.42,
+   "text": "That paper from 2000 showed that you can not only just control over a block sphere, as"
+  },
+  {
+   "start": 539.42,
+   "end": 546.58,
+   "text": "is shown in this claw-generated animation, but for a large number of spins, you have"
+  },
+  {
+   "start": 546.58,
+   "end": 551.86,
+   "text": "arbitrary control over large silbert spaces in universal computing with just that interaction."
+  },
+  {
+   "start": 552.46,
+   "end": 559.36,
+   "text": "Now, what's really exciting about this is kind of the math, but it's really its simplicity."
+  },
+  {
+   "start": 573.5,
+   "end": 573.76,
+   "text": "We get this interaction without needing to delicately engineer the magnetic environment of the spins, without engineering the semiconductor to have weird G-factor spin orbit plus superconductor effects or anything like that."
+  },
+  {
+   "start": 574.84,
+   "end": 575.14,
+   "text": "There's no microwaves."
+  },
+  {
+   "start": 576.48,
+   "end": 576.96,
+   "text": "It's not even a resonant phenomenon."
+  },
+  {
+   "start": 582.18,
+   "end": 582.22,
+   "text": "We're not dumping energy in as those voltage pulses reflect off."
+  },
+  {
+   "start": 586.3,
+   "end": 589.98,
+   "text": "It's just static voltages pulsed on those gates. And that is what is, that's what silicon is good at, right?"
+  },
+  {
+   "start": 590.06,
+   "end": 592.66,
+   "text": "That's what is happening inside a CMOS processor."
+  },
+  {
+   "start": 593.14,
+   "end": 604.14,
+   "text": "So the really big deal result in that nature paper that we are finally talking about is really the classical part."
+  },
+  {
+   "start": 604.3,
+   "end": 610.42,
+   "text": "It's the cryo CMOS controller that makes those pulses happen, right?"
+  },
+  {
+   "start": 610.42,
+   "end": 618.26,
+   "text": "So this lives in the Dill fridge, just a few inches away from where the qubits are, and it's a rather large cryo-SIMOS chip."
+  },
+  {
+   "start": 618.36,
+   "end": 622.96,
+   "text": "It's got 70 million transistors on it, not nearly as large as what you're all carrying in your pocket, of course."
+  },
+  {
+   "start": 624.0,
+   "end": 628.58,
+   "text": "But it does operate at 4 Kelvin, and it only dissipates about 3 watts of heat."
+  },
+  {
+   "start": 630.32,
+   "end": 636.24,
+   "text": "With all of that, it has a digital back end with healthy instruction and pattern memory."
+  },
+  {
+   "start": 636.5,
+   "end": 638.58,
+   "text": "Sadly, not infinite, but still quite large."
+  },
+  {
+   "start": 638.58,
+   "end": 646.98,
+   "text": "It's got a pseudo-random number generator allowing for protocols such as benchmarking to be done autonomously and in situ."
+  },
+  {
+   "start": 647.78,
+   "end": 654.96,
+   "text": "And that's a digital back end that, of course, controls an analog front end, which generates those pulses for exchange only with picosecond resolution."
+  },
+  {
+   "start": 656.74,
+   "end": 666.08,
+   "text": "We call the qubit chip plus this cryo-CMOS controller plus the interconnect between them a digitally controlled quantum processing unit in the title of that paper"
+  },
+  {
+   "start": 666.08,
+   "end": 669.62,
+   "text": "because ultimately it's inside the cryostat"
+  },
+  {
+   "start": 669.62,
+   "end": 672.44,
+   "text": "that we're sending in and receiving only digital signals."
+  },
+  {
+   "start": 672.92,
+   "end": 676.9,
+   "text": "And all that analog thing is sort of all hardwired"
+  },
+  {
+   "start": 676.9,
+   "end": 677.92,
+   "text": "in the cold part of it."
+  },
+  {
+   "start": 678.68,
+   "end": 680.98,
+   "text": "I do think it is worthwhile to see how that works."
+  },
+  {
+   "start": 681.44,
+   "end": 683.8,
+   "text": "It all comes down to one of these pulse drivers"
+  },
+  {
+   "start": 683.8,
+   "end": 687.86,
+   "text": "that lives in this cryo-CMOS controller, right?"
+  },
+  {
+   "start": 688.4,
+   "end": 691.78,
+   "text": "That circuit, of course, highly simplified,"
+  },
+  {
+   "start": 692.78,
+   "end": 694.78,
+   "text": "turns a digital signal into an analog signal"
+  },
+  {
+   "start": 694.78,
+   "end": 695.62,
+   "text": "in the following way."
+  },
+  {
+   "start": 701.34,
+   "end": 707.36,
+   "text": "You have a digital signal that affects the so-called timing circuit, which throws a fairly uncontrolled voltage pulse up above a threshold voltage, and then it decays with an RC time"
+  },
+  {
+   "start": 707.36,
+   "end": 710.42,
+   "text": "constant that depends on that digital signal past that voltage."
+  },
+  {
+   "start": 711.06,
+   "end": 715.96,
+   "text": "And a comparator asks how that compares to some threshold voltage, and then that just"
+  },
+  {
+   "start": 715.96,
+   "end": 716.66,
+   "text": "flips a switch."
+  },
+  {
+   "start": 717.32,
+   "end": 718.08,
+   "text": "It's just a switch."
+  },
+  {
+   "start": 718.8,
+   "end": 723.76,
+   "text": "That switch is going between two precisely calibrated voltages out of DACs, and at the"
+  },
+  {
+   "start": 723.76,
+   "end": 729.44,
+   "text": "of the day you have a pulse between those calibrated voltages with a time calibrated by that initial"
+  },
+  {
+   "start": 729.44,
+   "end": 736.24,
+   "text": "timer circuit. Now if you send a different digital signal in, then what that changes is the RC time"
+  },
+  {
+   "start": 736.24,
+   "end": 740.88,
+   "text": "constant at which that decay happens. So now passing that threshold voltage happens later,"
+  },
+  {
+   "start": 740.88,
+   "end": 744.88,
+   "text": "the pulse is longer, and you get a longer pulse. And this happens over and over again,"
+  },
+  {
+   "start": 744.88,
+   "end": 749.68,
+   "text": "and for each different digital code that goes into this network you get a differently length circuit,"
+  },
+  {
+   "start": 755.78,
+   "end": 761.58,
+   "text": "it, and that's all you need for universal control. So the qubits, the exchange-only qubits, and what's fairly standard CMOS circuitry are"
+  },
+  {
+   "start": 761.58,
+   "end": 763.48,
+   "text": "really speaking the same language here."
+  },
+  {
+   "start": 763.48,
+   "end": 768.56,
+   "text": "It's all voltages, you know, less than on the order of volts, on the orders of 100 millivolts,"
+  },
+  {
+   "start": 768.56,
+   "end": 769.92,
+   "text": "just going through a bunch of switches."
+  },
+  {
+   "start": 769.92,
+   "end": 774.62,
+   "text": "I've heard classical microprocessors being described at a kindergarten level as, oh,"
+  },
+  {
+   "start": 774.62,
+   "end": 776.26,
+   "text": "what's inside that hunk of silicon?"
+  },
+  {
+   "start": 776.26,
+   "end": 777.92,
+   "text": "It's just a bunch of switches."
+  },
+  {
+   "start": 777.92,
+   "end": 782.1,
+   "text": "So it is for this quantum computer."
+  },
+  {
+   "start": 782.1,
+   "end": 787.56,
+   "text": "So putting that together, you've got these digital signals coming in, going through this"
+  },
+  {
+   "start": 787.56,
+   "end": 793.48,
+   "text": "driver circuit, making some prescribed compiled pulse sequence, driving all of these CMOS"
+  },
+  {
+   "start": 793.48,
+   "end": 796.62,
+   "text": "switches, moving down these barriers, moving electrons around."
+  },
+  {
+   "start": 796.62,
+   "end": 800.68,
+   "text": "Now there is one hardware complication that is also just as important as the qubits on"
+  },
+  {
+   "start": 800.68,
+   "end": 807.6,
+   "text": "the cryocontroller, and that's the fact that these qubits, unlike neutral atoms, are not"
+  },
+  {
+   "start": 807.6,
+   "end": 811.6,
+   "text": "Hot room temperature, those potentials for which we need to move those barriers really"
+  },
+  {
+   "start": 811.6,
+   "end": 818.46,
+   "text": "quickly aren't that deep, and so we need to keep the temperature of the qubits at less"
+  },
+  {
+   "start": 818.46,
+   "end": 822.16,
+   "text": "than a kelvin, a few hundred millikelvin."
+  },
+  {
+   "start": 822.16,
+   "end": 824.36,
+   "text": "But that cryo-CMOS doesn't like a few hundred millikelvin."
+  },
+  {
+   "start": 824.36,
+   "end": 826.46,
+   "text": "It really wants to be at four kelvin."
+  },
+  {
+   "start": 826.46,
+   "end": 829.64,
+   "text": "It would overheat the Dillfridge stage if we put it down there."
+  },
+  {
+   "start": 829.64,
+   "end": 835.52,
+   "text": "So we need a lot of wires to go between the cryo-CMOS and the qubits, but we know how"
+  },
+  {
+   "start": 835.52,
+   "end": 839.92,
+   "text": "to make those kinds of wires compactly between those two temperature stages of 4 Kelvin and"
+  },
+  {
+   "start": 839.92,
+   "end": 844.16,
+   "text": "100 millikelvin. We use superconductors, superconducting niobium and polyamide in a ribbon cable."
+  },
+  {
+   "start": 846.16,
+   "end": 851.84,
+   "text": "And this particular ribbon cable has a few hundred lines. If we want it to be a few thousand,"
+  },
+  {
+   "start": 851.84,
+   "end": 858.32,
+   "text": "we just use more ribbon cables without building a Death Star. So this is the picture that ended up"
+  },
+  {
+   "start": 860.0,
+   "end": 865.12,
+   "text": "on that cover. Very grateful to the editors of Nature for giving us a chance to draw this thing."
+  },
+  {
+   "start": 865.12,
+   "end": 869.02,
+   "text": "I think it's it's gorgeous. We had our in-house artists make this thing without AI"
+  },
+  {
+   "start": 870.52,
+   "end": 875.64,
+   "text": "This is where the cubit chip lives at the bottom of the Dill fridge, and it's kind of blue because that's the cold side"
+  },
+  {
+   "start": 875.92,
+   "end": 879.68,
+   "text": "This is the cryo CMOS which is kind of red because it's the hot side"
+  },
+  {
+   "start": 880.12,
+   "end": 885.88,
+   "text": "4 Kelvin super hot and then this ribbon cable connects those two two circuit boards"
+  },
+  {
+   "start": 886.54,
+   "end": 889.04,
+   "text": "And this all sits at the bottom of a Dill fridge"
+  },
+  {
+   "start": 896.0,
+   "end": 899.42,
+   "text": "Now, I haven't really talked about the qubits yet, so let me show you this other animation that goes into the qubit chip a little bit more."
+  },
+  {
+   "start": 899.42,
+   "end": 904.86,
+   "text": "A key thing to notice, so again, this is this potential that's trapping three electrons."
+  },
+  {
+   "start": 904.86,
+   "end": 907.48,
+   "text": "The potential is defined by these gates."
+  },
+  {
+   "start": 907.48,
+   "end": 911.48,
+   "text": "The pitch from this P gate to this X gate is about 70 nanometers, right?"
+  },
+  {
+   "start": 911.48,
+   "end": 913.06,
+   "text": "These are really small things."
+  },
+  {
+   "start": 913.06,
+   "end": 916.0,
+   "text": "These are, in fact, the smallest qubits that are out there."
+  },
+  {
+   "start": 916.0,
+   "end": 921.4,
+   "text": "Maybe the phosphorous doped in silicon is even smaller, but for the most part this is"
+  },
+  {
+   "start": 921.4,
+   "end": 928.18,
+   "text": "as small as it gets, which means you can pack a lot of these into a very small space."
+  },
+  {
+   "start": 928.18,
+   "end": 933.4,
+   "text": "So the signals coming from that cryo controller just lower those potentials, move those spins"
+  },
+  {
+   "start": 933.4,
+   "end": 935.12,
+   "text": "around."
+  },
+  {
+   "start": 935.12,
+   "end": 940.68,
+   "text": "The math of this is that you want perhaps three spins per qubit, so the TN3 technology"
+  },
+  {
+   "start": 940.68,
+   "end": 949.36,
+   "text": "has 54 dots. If you divide that by three, you get a potential of 18 qubits. It's approximate"
+  },
+  {
+   "start": 949.36,
+   "end": 954.6,
+   "text": "because you can do things with only two spins. You can do things with four. There's a variety"
+  },
+  {
+   "start": 954.6,
+   "end": 958.78,
+   "text": "of ways you can manipulate the algebra, but it's approximately 18 qubits in this particular"
+  },
+  {
+   "start": 958.78,
+   "end": 966.26,
+   "text": "generation. Those small pitch wires, of course, need to fan out, and we know how to do that."
+  },
+  {
+   "start": 966.26,
+   "end": 970.84,
+   "text": "using back-end-of-line CMOS, standard ways of doing fabrication of back-end-of-line CMOS."
+  },
+  {
+   "start": 971.14,
+   "end": 978.96,
+   "text": "It is hard to yield that, but with EUV technology, which we now have ready access to, we know"
+  },
+  {
+   "start": 978.96,
+   "end": 981.66,
+   "text": "that we can get that yield very, very high."
+  },
+  {
+   "start": 982.5,
+   "end": 987.3,
+   "text": "And of course, the far back-end-of-line takes that fan out to something that's the size"
+  },
+  {
+   "start": 987.3,
+   "end": 993.48,
+   "text": "of a few-centimeter chip loaded with bond pads so that it can be mounted at the bottom"
+  },
+  {
+   "start": 993.48,
+   "end": 999.9,
+   "text": "of the dill fridge on one of these printed circuit boards and connected to"
+  },
+  {
+   "start": 999.9,
+   "end": 1004.34,
+   "text": "that cryo CMOS controller and the only wires that are coming up and down from"
+  },
+  {
+   "start": 1004.34,
+   "end": 1007.64,
+   "text": "the fridge are containing just those digital signals which is why we don't"
+  },
+  {
+   "start": 1007.64,
+   "end": 1012.62,
+   "text": "have one of these crazy you know giant copper gold chandeliers that you see"
+  },
+  {
+   "start": 1012.62,
+   "end": 1018.28,
+   "text": "from the likes of Google and and IBM superconducting and yeah that all goes"
+  },
+  {
+   "start": 1018.28,
+   "end": 1022.94,
+   "text": "in a commercial dill fridge which is about this big and this actually is a"
+  },
+  {
+   "start": 1022.94,
+   "end": 1030.78,
+   "text": "a picture of one of those systems in a lab in Agorahills, California, which a year ago"
+  },
+  {
+   "start": 1030.78,
+   "end": 1035.46,
+   "text": "we would not have shown you this picture, but that's what it looks like."
+  },
+  {
+   "start": 1035.46,
+   "end": 1041.7,
+   "text": "Now we believe that we can scale up all the way to utility scale, to the scale at which"
+  },
+  {
+   "start": 1041.7,
+   "end": 1047.16,
+   "text": "you have fault-tolerant quantum computers running real algorithms in a total size of"
+  },
+  {
+   "start": 1047.16,
+   "end": 1049.7,
+   "text": "the Death Star, no larger than what you see in this picture."
+  },
+  {
+   "start": 1049.7,
+   "end": 1052.82,
+   "text": "Sorry, Jeff, for using your Death Star theme so much."
+  },
+  {
+   "start": 1052.82,
+   "end": 1055.62,
+   "text": "I love it so much because I'll tell you what is a Death Star."
+  },
+  {
+   "start": 1055.62,
+   "end": 1060.62,
+   "text": "It's the high NA EUV machine that makes these circuits"
+  },
+  {
+   "start": 1060.62,
+   "end": 1061.76,
+   "text": "in the first place."
+  },
+  {
+   "start": 1061.76,
+   "end": 1063.08,
+   "text": "That thing, if you see one of those,"
+  },
+  {
+   "start": 1063.08,
+   "end": 1067.46,
+   "text": "is the closest thing mankind has made to an actual Death Star."
+  },
+  {
+   "start": 1067.46,
+   "end": 1069.88,
+   "text": "And given TSMC and other things, it"
+  },
+  {
+   "start": 1069.88,
+   "end": 1071.82,
+   "text": "is going after galactic domination."
+  },
+  {
+   "start": 1071.82,
+   "end": 1077.6,
+   "text": "So but yeah, the actual quantum computer"
+  },
+  {
+   "start": 1077.6,
+   "end": 1079.14,
+   "text": "is much smaller than the EUV machine"
+  },
+  {
+   "start": 1079.14,
+   "end": 1083.38,
+   "text": "that is used to make it and ends up being about this big."
+  },
+  {
+   "start": 1083.38,
+   "end": 1085.9,
+   "text": "Okay, so look, all of the scaling stuff is super cool."
+  },
+  {
+   "start": 1085.9,
+   "end": 1087.72,
+   "text": "It's why I'm super excited about the technology."
+  },
+  {
+   "start": 1087.72,
+   "end": 1090.5,
+   "text": "Of course, it means nothing if the qubits don't perform."
+  },
+  {
+   "start": 1090.5,
+   "end": 1093.28,
+   "text": "So let me talk about some performance metrics."
+  },
+  {
+   "start": 1094.92,
+   "end": 1098.0,
+   "text": "In addition to just showing that the qubits work,"
+  },
+  {
+   "start": 1098.0,
+   "end": 1100.78,
+   "text": "you know, we have, a thing I really enjoy"
+  },
+  {
+   "start": 1100.78,
+   "end": 1105.78,
+   "text": "is the compilation and circuit design and programming."
+  },
+  {
+   "start": 1105.94,
+   "end": 1108.06,
+   "text": "You know, it's still fun with AI,"
+  },
+  {
+   "start": 1108.06,
+   "end": 1111.3,
+   "text": "although it takes away some of the problem-solving joy."
+  },
+  {
+   "start": 1111.3,
+   "end": 1115.08,
+   "text": "But we do have a constrained geometry"
+  },
+  {
+   "start": 1115.08,
+   "end": 1117.56,
+   "text": "based on how that fan out of circuitry works."
+  },
+  {
+   "start": 1117.56,
+   "end": 1119.4,
+   "text": "And so we need to do things like figure out"
+  },
+  {
+   "start": 1119.4,
+   "end": 1123.02,
+   "text": "how to initialize a whole bunch of dimer singlet states"
+  },
+  {
+   "start": 1123.02,
+   "end": 1126.78,
+   "text": "into a constrained geometry that may include missing qubits."
+  },
+  {
+   "start": 1126.78,
+   "end": 1129.42,
+   "text": "This particular TN3 device, these three dots,"
+  },
+  {
+   "start": 1129.42,
+   "end": 1130.86,
+   "text": "eh, they didn't work so well."
+  },
+  {
+   "start": 1130.86,
+   "end": 1132.72,
+   "text": "These three dots, eh, they didn't work so well."
+  },
+  {
+   "start": 1132.72,
+   "end": 1135.3,
+   "text": "But the other 48 worked great."
+  },
+  {
+   "start": 1135.3,
+   "end": 1137.52,
+   "text": "And in a series of benchmarking experiments,"
+  },
+  {
+   "start": 1137.52,
+   "end": 1141.66,
+   "text": "What we wanted to do was load 48 spins all into a total angular"
+  },
+  {
+   "start": 1141.66,
+   "end": 1144.72,
+   "text": "momentum zero state, which is the largest Hilbert space"
+  },
+  {
+   "start": 1144.72,
+   "end": 1145.92,
+   "text": "we have available to us."
+  },
+  {
+   "start": 1145.92,
+   "end": 1149.7,
+   "text": "It corresponds to about 40 qubits."
+  },
+  {
+   "start": 1149.7,
+   "end": 1151.86,
+   "text": "And then do benchmarking on those 40 qubits"
+  },
+  {
+   "start": 1151.86,
+   "end": 1155.22,
+   "text": "and show that we have highly coherent entanglement."
+  },
+  {
+   "start": 1155.22,
+   "end": 1159.76,
+   "text": "We wanted to do this with very dense brickwork of exchange"
+  },
+  {
+   "start": 1159.76,
+   "end": 1162.6,
+   "text": "pulses to ask, look, when we put the whole system together,"
+  },
+  {
+   "start": 1162.6,
+   "end": 1164.02,
+   "text": "including all of the integration,"
+  },
+  {
+   "start": 1164.02,
+   "end": 1166.14,
+   "text": "all of the interconnect, all of the errors that"
+  },
+  {
+   "start": 1166.14,
+   "end": 1168.08,
+   "text": "occur to crosstalk and that sort of thing."
+  },
+  {
+   "start": 1168.08,
+   "end": 1171.08,
+   "text": "What error do we get per that fundamental interaction"
+  },
+  {
+   "start": 1171.08,
+   "end": 1172.98,
+   "text": "of an exchange gate?"
+  },
+  {
+   "start": 1172.98,
+   "end": 1176.26,
+   "text": "And of course, that is a programming challenge"
+  },
+  {
+   "start": 1176.26,
+   "end": 1178.58,
+   "text": "because there is only finite memory on the device."
+  },
+  {
+   "start": 1178.58,
+   "end": 1180.7,
+   "text": "So you have to make these instruction words"
+  },
+  {
+   "start": 1180.7,
+   "end": 1182.46,
+   "text": "and compile them together."
+  },
+  {
+   "start": 1182.46,
+   "end": 1185.64,
+   "text": "But we are getting better and better at doing that,"
+  },
+  {
+   "start": 1185.64,
+   "end": 1190.4,
+   "text": "thanks to a lot of important software developments."
+  },
+  {
+   "start": 1190.4,
+   "end": 1192.28,
+   "text": "So it's now fairly routine to make"
+  },
+  {
+   "start": 1192.28,
+   "end": 1195.7,
+   "text": "a circuit of this level of complexity in which, yeah,"
+  },
+  {
+   "start": 1195.7,
+   "end": 1200.02,
+   "text": "The way this diagram should be read is each one of these ticks."
+  },
+  {
+   "start": 1200.02,
+   "end": 1201.96,
+   "text": "I know this looks kind of like a punch card, right?"
+  },
+  {
+   "start": 1201.96,
+   "end": 1205.72,
+   "text": "Because it's IBM, right?"
+  },
+  {
+   "start": 1205.72,
+   "end": 1206.9,
+   "text": "It's not really a punch card."
+  },
+  {
+   "start": 1206.9,
+   "end": 1208.92,
+   "text": "Each one of these ticks corresponds to an exchange"
+  },
+  {
+   "start": 1208.92,
+   "end": 1211.42,
+   "text": "pulse, which we remember is a fractional swap."
+  },
+  {
+   "start": 1211.42,
+   "end": 1213.4,
+   "text": "And a black tick corresponds to pi,"
+  },
+  {
+   "start": 1213.4,
+   "end": 1214.54,
+   "text": "so that's an actual swap."
+  },
+  {
+   "start": 1214.54,
+   "end": 1217.56,
+   "text": "So this is this shuttling of initial spins,"
+  },
+  {
+   "start": 1217.56,
+   "end": 1219.06,
+   "text": "like this animation I showed, which"
+  },
+  {
+   "start": 1219.06,
+   "end": 1221.48,
+   "text": "is just a puzzle for how to get your initial states"
+  },
+  {
+   "start": 1221.48,
+   "end": 1224.24,
+   "text": "from measurement sites down at the bottom of the device"
+  },
+  {
+   "start": 1224.24,
+   "end": 1227.96,
+   "text": "to everywhere in the array."
+  },
+  {
+   "start": 1227.96,
+   "end": 1229.62,
+   "text": "These little green bands are places"
+  },
+  {
+   "start": 1229.62,
+   "end": 1232.3,
+   "text": "where we're doing initialization as a function"
+  },
+  {
+   "start": 1232.3,
+   "end": 1234.5,
+   "text": "of the different exchange gates."
+  },
+  {
+   "start": 1234.5,
+   "end": 1236.5,
+   "text": "And so yeah, there's an initialization procedure."
+  },
+  {
+   "start": 1236.5,
+   "end": 1237.84,
+   "text": "And then these colored ticks, which"
+  },
+  {
+   "start": 1237.84,
+   "end": 1241.02,
+   "text": "don't come out great on this screen, are fractional swaps."
+  },
+  {
+   "start": 1241.02,
+   "end": 1243.8,
+   "text": "And this is some random unitary that we're doing."
+  },
+  {
+   "start": 1243.8,
+   "end": 1245.6,
+   "text": "And then we invert that random unitary."
+  },
+  {
+   "start": 1245.6,
+   "end": 1247.1,
+   "text": "And then we invert the initialization"
+  },
+  {
+   "start": 1247.1,
+   "end": 1249.0,
+   "text": "to then measure singlets."
+  },
+  {
+   "start": 1249.0,
+   "end": 1252.6,
+   "text": "And as a result, we have 10,000 some pulses that amount"
+  },
+  {
+   "start": 1252.6,
+   "end": 1254.6,
+   "text": "to doing absolutely nothing, right?"
+  },
+  {
+   "start": 1254.6,
+   "end": 1256.1,
+   "text": "They do the identity, but the whole point"
+  },
+  {
+   "start": 1256.1,
+   "end": 1259.0,
+   "text": "of doing the identity is to see"
+  },
+  {
+   "start": 1259.0,
+   "end": 1260.7,
+   "text": "how well we can do the identity."
+  },
+  {
+   "start": 1260.7,
+   "end": 1261.74,
+   "text": "It's a benchmarking."
+  },
+  {
+   "start": 1263.06,
+   "end": 1265.9,
+   "text": "And so if we do this for a certain number of rounds"
+  },
+  {
+   "start": 1265.9,
+   "end": 1269.4,
+   "text": "of layers of entanglement gates"
+  },
+  {
+   "start": 1269.4,
+   "end": 1270.96,
+   "text": "and count the number of exchange gates"
+  },
+  {
+   "start": 1270.96,
+   "end": 1272.84,
+   "text": "that led to that number of rounds"
+  },
+  {
+   "start": 1272.84,
+   "end": 1274.4,
+   "text": "and divide one by the other,"
+  },
+  {
+   "start": 1274.4,
+   "end": 1277.14,
+   "text": "you see an exponential decay."
+  },
+  {
+   "start": 1277.14,
+   "end": 1281.64,
+   "text": "It's exponential because we've randomized over unitaries."
+  },
+  {
+   "start": 1287.32,
+   "end": 1292.44,
+   "text": "And we get an error per exchange gate of about 10 to the minus 4. Now, if we do an isolated experiment on a single qubit and try to get the best per exchange"
+  },
+  {
+   "start": 1292.44,
+   "end": 1295.82,
+   "text": "gate we can, we get more like 10 to the minus 5."
+  },
+  {
+   "start": 1295.82,
+   "end": 1300.2,
+   "text": "But we get a slightly higher error than that because our dominant error is a system one."
+  },
+  {
+   "start": 1300.2,
+   "end": 1305.98,
+   "text": "It's a contextual miscalibration that occurs when pulses can interfere in time."
+  },
+  {
+   "start": 1305.98,
+   "end": 1311.0,
+   "text": "And it's one that we know we can improve with appropriate scheduling as well as some"
+  },
+  {
+   "start": 1311.0,
+   "end": 1316.18,
+   "text": "signal fidelity, and that is amongst the ongoing work."
+  },
+  {
+   "start": 1316.18,
+   "end": 1320.38,
+   "text": "This was published very recently, last month, in an archive paper."
+  },
+  {
+   "start": 1320.38,
+   "end": 1321.86,
+   "text": "There's the resource there."
+  },
+  {
+   "start": 1321.86,
+   "end": 1326.28,
+   "text": "We did other things in that paper, such as studies of out-of-time order correlators,"
+  },
+  {
+   "start": 1326.28,
+   "end": 1328.28,
+   "text": "which are related to chaos theory."
+  },
+  {
+   "start": 1328.28,
+   "end": 1334.56,
+   "text": "It's basically the same as mirror randomized benchmarking, except in the middle of that"
+  },
+  {
+   "start": 1334.56,
+   "end": 1339.02,
+   "text": "sequence where entanglement is maximal across the array, you put in a perturbation, a so-called"
+  },
+  {
+   "start": 1339.02,
+   "end": 1346.56,
+   "text": "butterfly gate. And then you ask about the variance for the measurement statistics when you try to"
+  },
+  {
+   "start": 1346.56,
+   "end": 1352.26,
+   "text": "restore that entanglement at the end. And you can do interesting simulations of physical systems in"
+  },
+  {
+   "start": 1352.26,
+   "end": 1357.88,
+   "text": "this OTOC framework. You can, of course, compare to theoretical models that find error. I think"
+  },
+  {
+   "start": 1357.88,
+   "end": 1362.06,
+   "text": "these are super interesting experiments and encourage you to read that paper if you'd like"
+  },
+  {
+   "start": 1362.06,
+   "end": 1366.7,
+   "text": "to learn more. But, of course, we're not targeting benchmarking this thing. We're targeting error"
+  },
+  {
+   "start": 1366.7,
+   "end": 1370.92,
+   "text": "correction. 10 to the minus 4 is a pretty good error, but obviously not good enough for any"
+  },
+  {
+   "start": 1370.92,
+   "end": 1378.24,
+   "text": "algorithm of note, so we have to get the fault tolerance. So a lot of what the current work is"
+  },
+  {
+   "start": 1378.24,
+   "end": 1386.24,
+   "text": "is making error correction work in this and larger architectures. In the paper that was published in"
+  },
+  {
+   "start": 1386.24,
+   "end": 1392.38,
+   "text": "July, we did some small error correcting codes. We did small classical repetition codes through and"
+  },
+  {
+   "start": 1392.38,
+   "end": 1398.38,
+   "text": "through in 515, and a quantum error detecting code in 422."
+  },
+  {
+   "start": 1398.38,
+   "end": 1401.14,
+   "text": "You know, the actual results, which I'll show,"
+  },
+  {
+   "start": 1401.14,
+   "end": 1404.38,
+   "text": "are reasonably interesting, especially for those of us"
+  },
+  {
+   "start": 1404.38,
+   "end": 1405.82,
+   "text": "who like modeling errors and figuring out"
+  },
+  {
+   "start": 1405.82,
+   "end": 1407.26,
+   "text": "what's going on under the hood."
+  },
+  {
+   "start": 1407.26,
+   "end": 1409.66,
+   "text": "But from a technology point of view,"
+  },
+  {
+   "start": 1409.66,
+   "end": 1413.36,
+   "text": "a cool thing about this, this is a diagram of a 515,"
+  },
+  {
+   "start": 1413.36,
+   "end": 1415.36,
+   "text": "which might be recognizable."
+  },
+  {
+   "start": 1415.36,
+   "end": 1416.5,
+   "text": "Of course, everything is happening"
+  },
+  {
+   "start": 1416.5,
+   "end": 1419.12,
+   "text": "out of this integrated cryocontrol system, which"
+  },
+  {
+   "start": 1419.12,
+   "end": 1421.62,
+   "text": "is a novelty."
+  },
+  {
+   "start": 1421.62,
+   "end": 1432.48,
+   "text": "The actual code that's happening here is whatever your traditional small error-correcting code is concatenated with this so-called decoherence-free subsystem, as invented here at Berkeley,"
+  },
+  {
+   "start": 1432.82,
+   "end": 1442.8,
+   "text": "which is itself a bit of a demonstration novelty and has some very interesting opportunities for new error-correcting design."
+  },
+  {
+   "start": 1444.42,
+   "end": 1446.46,
+   "text": "We have what's called a reset if leaked."
+  },
+  {
+   "start": 1447.06,
+   "end": 1448.6,
+   "text": "I didn't invent that name."
+  },
+  {
+   "start": 1448.68,
+   "end": 1450.64,
+   "text": "That comes, again, from 20-some years ago."
+  },
+  {
+   "start": 1451.62,
+   "end": 1455.62,
+   "text": "Leakage for us isn't the same as leakage for, say, a neutral atom, right?"
+  },
+  {
+   "start": 1455.62,
+   "end": 1457.62,
+   "text": "It doesn't mean we've lost the electrons."
+  },
+  {
+   "start": 1457.62,
+   "end": 1459.62,
+   "text": "We haven't lost the atom."
+  },
+  {
+   "start": 1459.62,
+   "end": 1461.62,
+   "text": "They haven't leaked out of the system per se."
+  },
+  {
+   "start": 1461.62,
+   "end": 1465.62,
+   "text": "What it really means is that there's an error on that inner code,"
+  },
+  {
+   "start": 1465.62,
+   "end": 1469.62,
+   "text": "that decoherence-free subsystem code."
+  },
+  {
+   "start": 1469.62,
+   "end": 1472.62,
+   "text": "And that error is not corrected by the outer code,"
+  },
+  {
+   "start": 1472.62,
+   "end": 1474.62,
+   "text": "but a reset if leaked resets that error,"
+  },
+  {
+   "start": 1474.62,
+   "end": 1477.62,
+   "text": "and we even have a detecting reset if leaked not used here"
+  },
+  {
+   "start": 1477.62,
+   "end": 1485.78,
+   "text": "that can mark an erasure and be used in similar kinds of erasure-based coding that we heard about in the last talk."
+  },
+  {
+   "start": 1486.8,
+   "end": 1492.74,
+   "text": "But in this case, we only reset that error in an unheralded way with what's called a reset of leak sequence."
+  },
+  {
+   "start": 1492.74,
+   "end": 1498.16,
+   "text": "And of course, there's dynamical decoupling throughout to leverage the excellent memory that spins in silicon are known to have."
+  },
+  {
+   "start": 1500.18,
+   "end": 1506.14,
+   "text": "Each one of these gates looks innocuous, the CNOT gates, very familiar to anybody who has studied quantum information."
+  },
+  {
+   "start": 1513.34,
+   "end": 1514.18,
+   "text": "But, of course, each one of these CNOT gates corresponds to 45 different exchange pulses to enact this encoded universality."
+  },
+  {
+   "start": 1522.64,
+   "end": 1523.82,
+   "text": "So this is, again, a lot of pulses going through that cryocontroller, repeated and over again to do a quantum error correction memory experiment."
+  },
+  {
+   "start": 1531.92,
+   "end": 1533.1,
+   "text": "So in that paper published in the summer, we, again, we only used about 7 qubits, and we only went to distance 5."
+  },
+  {
+   "start": 1531.92,
+   "end": 1539.12,
+   "text": "Since then, we've compiled as high as distance 13."
+  },
+  {
+   "start": 1539.12,
+   "end": 1541.48,
+   "text": "That's with a lot of ancilla reuse."
+  },
+  {
+   "start": 1541.48,
+   "end": 1545.7,
+   "text": "But here's a result where we go at least up to distance 9, which allows you to ask how"
+  },
+  {
+   "start": 1545.7,
+   "end": 1551.42,
+   "text": "much your error correction, in this case your repetition code error correction, is helping."
+  },
+  {
+   "start": 1551.42,
+   "end": 1554.46,
+   "text": "You get a lambda factor, which is about 6."
+  },
+  {
+   "start": 1554.46,
+   "end": 1559.86,
+   "text": "I think when we publish this, hopefully next month, you'll see that lambda factor higher"
+  },
+  {
+   "start": 1559.86,
+   "end": 1560.86,
+   "text": "than that."
+  },
+  {
+   "start": 1560.86,
+   "end": 1563.14,
+   "text": "It was from August."
+  },
+  {
+   "start": 1563.14,
+   "end": 1566.86,
+   "text": "But where I want to close with this error correction thing"
+  },
+  {
+   "start": 1566.86,
+   "end": 1569.44,
+   "text": "is to show you one last animation."
+  },
+  {
+   "start": 1569.44,
+   "end": 1573.86,
+   "text": "Because this animation really, I think,"
+  },
+  {
+   "start": 1573.86,
+   "end": 1578.44,
+   "text": "explains a lot about what makes me very excited"
+  },
+  {
+   "start": 1578.44,
+   "end": 1579.38,
+   "text": "about this architecture."
+  },
+  {
+   "start": 1579.38,
+   "end": 1581.26,
+   "text": "I mean, one thing that is, I think,"
+  },
+  {
+   "start": 1581.26,
+   "end": 1584.74,
+   "text": "really cool about the neutrals, amongst many things"
+  },
+  {
+   "start": 1584.74,
+   "end": 1586.72,
+   "text": "that you heard about from Jeff, is"
+  },
+  {
+   "start": 1586.72,
+   "end": 1591.04,
+   "text": "that because you're moving atoms with optical tweezers,"
+  },
+  {
+   "start": 1591.04,
+   "end": 1597.04,
+   "text": "you have a very flexible architecture, right?"
+  },
+  {
+   "start": 1597.04,
+   "end": 1599.8,
+   "text": "When somebody invents some new QLDPC code,"
+  },
+  {
+   "start": 1599.8,
+   "end": 1602.74,
+   "text": "you just reprogram your beam displacement modulators"
+  },
+  {
+   "start": 1602.74,
+   "end": 1605.38,
+   "text": "or whatever, and you're able to enact it without completely"
+  },
+  {
+   "start": 1605.38,
+   "end": 1607.66,
+   "text": "changing your hardware."
+  },
+  {
+   "start": 1607.66,
+   "end": 1610.16,
+   "text": "Especially in this age of AI where"
+  },
+  {
+   "start": 1610.16,
+   "end": 1612.22,
+   "text": "we're discovering new codes and new ways"
+  },
+  {
+   "start": 1612.22,
+   "end": 1614.86,
+   "text": "of doing scalable post-selection and other things,"
+  },
+  {
+   "start": 1614.86,
+   "end": 1617.48,
+   "text": "That flexibility is, I think, so important"
+  },
+  {
+   "start": 1617.48,
+   "end": 1620.34,
+   "text": "because I don't know what error correction"
+  },
+  {
+   "start": 1620.34,
+   "end": 1622.86,
+   "text": "is gonna look like in the next few generations."
+  },
+  {
+   "start": 1622.86,
+   "end": 1626.4,
+   "text": "I think we're going to make some amazing new discoveries"
+  },
+  {
+   "start": 1626.4,
+   "end": 1627.48,
+   "text": "even in the next few months,"
+  },
+  {
+   "start": 1627.48,
+   "end": 1628.94,
+   "text": "in addition to the ones we've made"
+  },
+  {
+   "start": 1628.94,
+   "end": 1631.5,
+   "text": "as a community in the last few months."
+  },
+  {
+   "start": 1631.5,
+   "end": 1633.54,
+   "text": "And in this exchange-only architecture,"
+  },
+  {
+   "start": 1633.54,
+   "end": 1635.44,
+   "text": "our native gate is SWAP."
+  },
+  {
+   "start": 1635.44,
+   "end": 1638.24,
+   "text": "It is fast, it takes place in a few nanoseconds,"
+  },
+  {
+   "start": 1638.24,
+   "end": 1641.54,
+   "text": "it is very high fidelity, four to five nines,"
+  },
+  {
+   "start": 1641.54,
+   "end": 1644.1,
+   "text": "and we can really move the information of qubits"
+  },
+  {
+   "start": 1644.1,
+   "end": 1647.86,
+   "text": "around this array really quickly and really efficiently."
+  },
+  {
+   "start": 1647.86,
+   "end": 1653.04,
+   "text": "And even in this constrained device with only 48 spins,"
+  },
+  {
+   "start": 1653.04,
+   "end": 1658.44,
+   "text": "we're able to, and we're not even using 12 of them here,"
+  },
+  {
+   "start": 1658.44,
+   "end": 1661.14,
+   "text": "we're able to schedule at least the smallest surface code"
+  },
+  {
+   "start": 1661.14,
+   "end": 1663.64,
+   "text": "of 913."
+  },
+  {
+   "start": 1663.64,
+   "end": 1668.88,
+   "text": "And you can see in the animation that that involves moving"
+  },
+  {
+   "start": 1668.88,
+   "end": 1671.1,
+   "text": "ancillas around quite a bit."
+  },
+  {
+   "start": 1671.1,
+   "end": 1672.92,
+   "text": "The electrons aren't actually moving that much."
+  },
+  {
+   "start": 1672.92,
+   "end": 1673.66,
+   "text": "This isn't shuttling."
+  },
+  {
+   "start": 1673.66,
+   "end": 1681.4,
+   "text": "They're only moving a little bit, right, because, again, it's the exchange interaction where the charges move a little close to one another, and then the swap occurs."
+  },
+  {
+   "start": 1681.4,
+   "end": 1694.18,
+   "text": "And that keeps the charge situation stable, keeps the information moving quickly, but still gives you a flexible architecture similar to neutrals at, you know, at least three orders, if not six orders of magnitude higher speed."
+  },
+  {
+   "start": 1696.0,
+   "end": 1697.94,
+   "text": "Okay, so this was TN3."
+  },
+  {
+   "start": 1698.26,
+   "end": 1699.58,
+   "text": "This is my last slide."
+  },
+  {
+   "start": 1699.96,
+   "end": 1703.26,
+   "text": "I just want to have some closing thoughts on scaling here, right?"
+  },
+  {
+   "start": 1703.66,
+   "end": 1707.08,
+   "text": "The big deal aren't really the fidelity numbers yet."
+  },
+  {
+   "start": 1707.56,
+   "end": 1711.42,
+   "text": "The big deal is silicon, as I started with, right?"
+  },
+  {
+   "start": 1711.52,
+   "end": 1722.84,
+   "text": "What silicon processing gives you is a system that is reliable in the sense that you, you know, once you get your fab set up, you have, you know, ability to yield devices."
+  },
+  {
+   "start": 1723.04,
+   "end": 1729.16,
+   "text": "It's available through commercial foundries around the world."
+  },
+  {
+   "start": 1729.16,
+   "end": 1730.52,
+   "text": "It's going to be maintainable."
+  },
+  {
+   "start": 1737.0,
+   "end": 1737.26,
+   "text": "And most importantly, once you start spitting out silicon chips, you spit them out quickly."
+  },
+  {
+   "start": 1742.06,
+   "end": 1742.64,
+   "text": "Those EUV Death Stars spit out wafers, 300-millimeter wafers, really fast."
+  },
+  {
+   "start": 1750.96,
+   "end": 1752.02,
+   "text": "And so you're able to deploy a lot of systems at very low cost, as we have seen for CPUs, GPUs, and so forth in our lifetimes."
+  },
+  {
+   "start": 1753.76,
+   "end": 1753.94,
+   "text": "So it's simple. It's manufacturable."
+  },
+  {
+   "start": 1756.54,
+   "end": 1756.62,
+   "text": "We're iteratively prototyping it."
+  },
+  {
+   "start": 1760.02,
+   "end": 1760.2,
+   "text": "The next generation device, this one was called TN3."
+  },
+  {
+   "start": 1760.02,
+   "end": 1767.64,
+   "text": "the next one I think we're going to call TN4. Maybe we'll rebrand it, but we haven't actually"
+  },
+  {
+   "start": 1767.64,
+   "end": 1771.82,
+   "text": "released a roadmap yet. Hopefully that'll come out soon. But that fab is happening at this new"
+  },
+  {
+   "start": 1771.82,
+   "end": 1779.44,
+   "text": "company called Anderon, which is using the New York Creates or Albany Nanotech Complex in upstate"
+  },
+  {
+   "start": 1779.44,
+   "end": 1788.32,
+   "text": "New York. It has that high NA EUV Death Star actually working, and I'm super excited about"
+  },
+  {
+   "start": 1788.32,
+   "end": 1790.22,
+   "text": "that future, and I thank you"
+  },
+  {
+   "start": 1790.22,
+   "end": 1791.08,
+   "text": "for your attention."
+  },
+  {
+   "start": 1798.4,
+   "end": 1798.88,
+   "text": "Yeah."
+  },
+  {
+   "start": 1801.38,
+   "end": 1802.74,
+   "text": "Thanks, that is, for a great talk"
+  },
+  {
+   "start": 1802.74,
+   "end": 1803.64,
+   "text": "and beautiful results."
+  },
+  {
+   "start": 1804.32,
+   "end": 1806.04,
+   "text": "I have a couple questions, actually, but"
+  },
+  {
+   "start": 1806.04,
+   "end": 1808.38,
+   "text": "first, with the"
+  },
+  {
+   "start": 1808.38,
+   "end": 1810.42,
+   "text": "I presume you also have to apply"
+  },
+  {
+   "start": 1810.42,
+   "end": 1812.54,
+   "text": "analog bias gate voltages"
+  },
+  {
+   "start": 1812.54,
+   "end": 1814.14,
+   "text": "for all these"
+  },
+  {
+   "start": 1814.14,
+   "end": 1816.46,
+   "text": "qubits, or how"
+  },
+  {
+   "start": 1816.46,
+   "end": 1818.24,
+   "text": "should I think about that, in addition to these digital pulses"
+  },
+  {
+   "start": 1818.24,
+   "end": 1818.86,
+   "text": "that you're applying?"
+  },
+  {
+   "start": 1819.44,
+   "end": 1819.72,
+   "text": "Right."
+  },
+  {
+   "start": 1819.84,
+   "end": 1827.86,
+   "text": "Well, so the digital pulses, if I go back to this monster animation, not this one, but"
+  },
+  {
+   "start": 1827.86,
+   "end": 1833.84,
+   "text": "the one that came before that, the analog part, remember, there's a DAC in that driver,"
+  },
+  {
+   "start": 1834.2,
+   "end": 1834.42,
+   "text": "right?"
+  },
+  {
+   "start": 1834.42,
+   "end": 1837.86,
+   "text": "And so we have to get the voltage in that DAC tuned correctly."
+  },
+  {
+   "start": 1839.06,
+   "end": 1840.62,
+   "text": "And that's sort of an analog thing."
+  },
+  {
+   "start": 1840.66,
+   "end": 1845.64,
+   "text": "And of course, the pulse width itself is analog, although it's discretized, because we have"
+  },
+  {
+   "start": 1845.64,
+   "end": 1848.24,
+   "text": "a certain number of bits, eight bits, I don't know,"
+  },
+  {
+   "start": 1848.24,
+   "end": 1851.54,
+   "text": "some number of bits that's choosing this timing."
+  },
+  {
+   "start": 1851.54,
+   "end": 1853.72,
+   "text": "And of course, the DAC ultimately is digitized as well."
+  },
+  {
+   "start": 1853.72,
+   "end": 1856.8,
+   "text": "But they're finally digitized as any digital to analog"
+  },
+  {
+   "start": 1856.8,
+   "end": 1858.34,
+   "text": "converter would be."
+  },
+  {
+   "start": 1858.34,
+   "end": 1860.4,
+   "text": "And so that's where the analog components live."
+  },
+  {
+   "start": 1860.4,
+   "end": 1865.7,
+   "text": "It is still in the CMOS controller."
+  },
+  {
+   "start": 1865.7,
+   "end": 1868.0,
+   "text": "Those analog components are tuned."
+  },
+  {
+   "start": 1868.0,
+   "end": 1870.54,
+   "text": "They're fixed into memory early on."
+  },
+  {
+   "start": 1870.54,
+   "end": 1872.2,
+   "text": "And then the actual sequence of things"
+  },
+  {
+   "start": 1872.2,
+   "end": 1874.88,
+   "text": "is all through this switching procedure."
+  },
+  {
+   "start": 1874.88,
+   "end": 1876.34,
+   "text": "But we still have a calibration issue"
+  },
+  {
+   "start": 1876.34,
+   "end": 1879.06,
+   "text": "where we need to get those analog voltages and timings"
+  },
+  {
+   "start": 1879.06,
+   "end": 1880.6,
+   "text": "correctly tuned for each device."
+  },
+  {
+   "start": 1880.6,
+   "end": 1884.9,
+   "text": "And there is still some disorder to tune out"
+  },
+  {
+   "start": 1884.9,
+   "end": 1887.0,
+   "text": "with those timings."
+  },
+  {
+   "start": 1887.0,
+   "end": 1888.78,
+   "text": "Thanks."
+  },
+  {
+   "start": 1888.78,
+   "end": 1889.88,
+   "text": "There's the picture."
+  },
+  {
+   "start": 1889.88,
+   "end": 1893.16,
+   "text": "So yeah, also beautiful results and presentation."
+  },
+  {
+   "start": 1893.16,
+   "end": 1895.76,
+   "text": "You showed this mirror benchmarking circuit"
+  },
+  {
+   "start": 1895.76,
+   "end": 1900.12,
+   "text": "and had this kind of like 3 times minus 4 something."
+  },
+  {
+   "start": 1900.12,
+   "end": 1900.82,
+   "text": "PER exchange."
+  },
+  {
+   "start": 1900.82,
+   "end": 1901.32,
+   "text": "Yeah."
+  },
+  {
+   "start": 1901.32,
+   "end": 1904.86,
+   "text": "And then I think I heard later that a CNOT is 45 exchanges."
+  },
+  {
+   "start": 1904.86,
+   "end": 1905.7,
+   "text": "Yep."
+  },
+  {
+   "start": 1905.7,
+   "end": 1907.84,
+   "text": "So can I do that math?"
+  },
+  {
+   "start": 1907.84,
+   "end": 1909.98,
+   "text": "You can approximate that math."
+  },
+  {
+   "start": 1909.98,
+   "end": 1917.1,
+   "text": "You can approximate the CNOT error as being about,"
+  },
+  {
+   "start": 1917.1,
+   "end": 1919.5,
+   "text": "I don't know, 45 here."
+  },
+  {
+   "start": 1919.5,
+   "end": 1922.68,
+   "text": "But let me show you some actual law statistics for that."
+  },
+  {
+   "start": 1922.68,
+   "end": 1923.78,
+   "text": "And another conclusion slide."
+  },
+  {
+   "start": 1923.78,
+   "end": 1926.9,
+   "text": "Oh, no, wait, this isn't it."
+  },
+  {
+   "start": 1926.9,
+   "end": 1929.7,
+   "text": "I have backup slides for a reason."
+  },
+  {
+   "start": 1929.7,
+   "end": 1930.78,
+   "text": "Here we go."
+  },
+  {
+   "start": 1930.78,
+   "end": 1936.18,
+   "text": "This is an empirical cumulative distribution function"
+  },
+  {
+   "start": 1936.18,
+   "end": 1938.2,
+   "text": "for CNOT errors across one of these devices."
+  },
+  {
+   "start": 1938.2,
+   "end": 1942.06,
+   "text": "And this was the distribution that we published in April."
+  },
+  {
+   "start": 1942.06,
+   "end": 1943.92,
+   "text": "As I said, our dominant error, it"
+  },
+  {
+   "start": 1943.92,
+   "end": 1947.3,
+   "text": "doesn't scale exactly the way to make that math easy"
+  },
+  {
+   "start": 1947.3,
+   "end": 1948.64,
+   "text": "to do in your head, because it has"
+  },
+  {
+   "start": 1948.64,
+   "end": 1951.24,
+   "text": "to do with scheduling and miscalibration and things"
+  },
+  {
+   "start": 1951.24,
+   "end": 1953.16,
+   "text": "that are just complicated."
+  },
+  {
+   "start": 1953.16,
+   "end": 1955.72,
+   "text": "So it's best to look empirically."
+  },
+  {
+   "start": 1955.72,
+   "end": 1959.68,
+   "text": "But we're looking at something times 10 to the minus 3,"
+  },
+  {
+   "start": 1959.68,
+   "end": 1963.3,
+   "text": "which isn't far off from taking a number like 45 times 10 to the minus 4."
+  },
+  {
+   "start": 1964.62,
+   "end": 1966.72,
+   "text": "It's approximate."
+  },
+  {
+   "start": 1968.16,
+   "end": 1972.4,
+   "text": "The thing is, we know that we're not limited by charge noise."
+  },
+  {
+   "start": 1972.72,
+   "end": 1975.98,
+   "text": "We're not limited by T2 star."
+  },
+  {
+   "start": 1976.12,
+   "end": 1978.16,
+   "text": "We're not limited by valley effects."
+  },
+  {
+   "start": 1978.16,
+   "end": 1982.86,
+   "text": "We know that we're limited by signal fidelity and scheduling issues"
+  },
+  {
+   "start": 1982.86,
+   "end": 1985.42,
+   "text": "due to this intersymbol interference effect."
+  },
+  {
+   "start": 1986.44,
+   "end": 1989.32,
+   "text": "And it's just kind of hard EE work."
+  },
+  {
+   "start": 1989.68,
+   "end": 1994.78,
+   "text": "solve that problem. So we know from physical modeling that we can keep"
+  },
+  {
+   "start": 1994.78,
+   "end": 1999.88,
+   "text": "pushing to the left a bit with with later generations of devices, but right"
+  },
+  {
+   "start": 1999.88,
+   "end": 2003.84,
+   "text": "now we're at this level of about 10 to the minus 3 for a total C naught of 45 pulses."
+  },
+  {
+   "start": 2003.84,
+   "end": 2011.76,
+   "text": "Do you mean crosstalk? It's temporal crosstalk. So one pulse gets sent down and because"
+  },
+  {
+   "start": 2011.76,
+   "end": 2015.36,
+   "text": "maybe there's an impedance mismatch and there's a reflection or maybe it has a"
+  },
+  {
+   "start": 2015.36,
+   "end": 2019.5,
+   "text": "distortion that leads to a long tail, that pulse miscalibrates the next pulse."
+  },
+  {
+   "start": 2019.5,
+   "end": 2023.64,
+   "text": "that you throw right now if you're calibrating one pulse at a time"
+  },
+  {
+   "start": 2023.64,
+   "end": 2027.06,
+   "text": "you don't see it but when you're then putting all these ten thousands of"
+  },
+  {
+   "start": 2027.06,
+   "end": 2031.98,
+   "text": "pulses into an experiment then suddenly that miscalibration starts"
+  },
+  {
+   "start": 2031.98,
+   "end": 2037.32,
+   "text": "to appear and we can tell that it's that from a variety of modeling things I"
+  },
+  {
+   "start": 2037.32,
+   "end": 2040.12,
+   "text": "recommend reading the paper if you want to learn more but one experiment we do"
+  },
+  {
+   "start": 2040.12,
+   "end": 2045.9,
+   "text": "is purity RV right which tells us that the core error hitting us is is coherent"
+  },
+  {
+   "start": 2045.9,
+   "end": 2051.0,
+   "text": "And it's the same error every single time."
+  },
+  {
+   "start": 2051.0,
+   "end": 2054.26,
+   "text": "But of course, to just remove it in calibration means"
+  },
+  {
+   "start": 2054.26,
+   "end": 2057.02,
+   "text": "calibrating not just each individual pulse at the time,"
+  },
+  {
+   "start": 2057.02,
+   "end": 2059.28,
+   "text": "but a pulse in context."
+  },
+  {
+   "start": 2059.28,
+   "end": 2062.54,
+   "text": "Use this signal when the pulse follows this other pulse,"
+  },
+  {
+   "start": 2062.54,
+   "end": 2063.32,
+   "text": "and this other pulse."
+  },
+  {
+   "start": 2063.32,
+   "end": 2064.66,
+   "text": "And for a complicated experiment,"
+  },
+  {
+   "start": 2064.66,
+   "end": 2066.9,
+   "text": "especially a benchmarking experiment,"
+  },
+  {
+   "start": 2066.9,
+   "end": 2070.74,
+   "text": "calibrating every possible context is not practical."
+  },
+  {
+   "start": 2070.74,
+   "end": 2072.18,
+   "text": "It will be much better to just fix"
+  },
+  {
+   "start": 2072.18,
+   "end": 2075.4,
+   "text": "the signal integrity issues."
+  },
+  {
+   "start": 2075.4,
+   "end": 2076.46,
+   "text": "Thank you for the great talk."
+  },
+  {
+   "start": 2077.16,
+   "end": 2086.36,
+   "text": "So your geometry in TN3 is quasi-1D, and looking ahead, is that what you plan to continue?"
+  },
+  {
+   "start": 2086.58,
+   "end": 2086.74,
+   "text": "Yes."
+  },
+  {
+   "start": 2086.74,
+   "end": 2088.74,
+   "text": "What limits going to 2D?"
+  },
+  {
+   "start": 2088.94,
+   "end": 2091.32,
+   "text": "What are the considerations that make you prefer?"
+  },
+  {
+   "start": 2091.32,
+   "end": 2096.04,
+   "text": "Oh, well, what limits going to 2D, let's see where's the closest picture in my backup here."
+  },
+  {
+   "start": 2097.76,
+   "end": 2099.92,
+   "text": "Man, I really need to get better at navigating slides."
+  },
+  {
+   "start": 2100.48,
+   "end": 2105.24,
+   "text": "What limits going to 2D is that fan out, is that back end of line CMOS."
+  },
+  {
+   "start": 2105.4,
+   "end": 2107.92,
+   "text": "For all of those fine pitch gates,"
+  },
+  {
+   "start": 2107.92,
+   "end": 2109.9,
+   "text": "we need to go up with stacked vias"
+  },
+  {
+   "start": 2109.9,
+   "end": 2111.62,
+   "text": "and then out with that fan out, as you"
+  },
+  {
+   "start": 2111.62,
+   "end": 2114.02,
+   "text": "saw in that big animation."
+  },
+  {
+   "start": 2114.02,
+   "end": 2122.14,
+   "text": "And basically, for every rail, every new extension"
+  },
+  {
+   "start": 2122.14,
+   "end": 2125.22,
+   "text": "of size in the vertical dimension in this picture,"
+  },
+  {
+   "start": 2125.22,
+   "end": 2128.08,
+   "text": "you need to add extra metal layers on your device."
+  },
+  {
+   "start": 2128.08,
+   "end": 2129.6,
+   "text": "And eventually, it gets hard."
+  },
+  {
+   "start": 2129.6,
+   "end": 2131.06,
+   "text": "It just gets hard on the fab."
+  },
+  {
+   "start": 2131.06,
+   "end": 2132.8,
+   "text": "You eventually get a yield hit."
+  },
+  {
+   "start": 2132.8,
+   "end": 2139.62,
+   "text": "You know, the best CMOS circuits, it's probably flash memory at this point."
+  },
+  {
+   "start": 2139.68,
+   "end": 2142.7,
+   "text": "You know, they can have 20, 30 metal layers or something like that."
+  },
+  {
+   "start": 2143.14,
+   "end": 2147.8,
+   "text": "So, you know, if we were really heroic and we used the best possible fab techniques"
+  },
+  {
+   "start": 2147.8,
+   "end": 2152.74,
+   "text": "to which we don't necessarily have access because they're highly proprietary to the company developing them,"
+  },
+  {
+   "start": 2153.16,
+   "end": 2157.82,
+   "text": "maybe you could have a 20 by infinity array."
+  },
+  {
+   "start": 2158.46,
+   "end": 2159.94,
+   "text": "We're not going to get to 20 by infinity."
+  },
+  {
+   "start": 2160.26,
+   "end": 2162.4,
+   "text": "We might go higher than 3 by infinity."
+  },
+  {
+   "start": 2162.8,
+   "end": 2167.56,
+   "text": "Maybe it'll be four, but it's not going to be a whole lot because of just the constraints"
+  },
+  {
+   "start": 2167.56,
+   "end": 2170.7,
+   "text": "of back-end line wiring."
+  },
+  {
+   "start": 2170.7,
+   "end": 2176.86,
+   "text": "But again, the swap and the easy motion means that we can close an architecture even with"
+  },
+  {
+   "start": 2176.86,
+   "end": 2177.86,
+   "text": "that constrained geometry."
+  },
+  {
+   "start": 2177.86,
+   "end": 2180.86,
+   "text": "I think that's a really important add-on to that answer."
+  },
+  {
+   "start": 2180.86,
+   "end": 2182.86,
+   "text": "Great talk that is."
+  },
+  {
+   "start": 2182.86,
+   "end": 2191.86,
+   "text": "Very quickly before we end the session, do you feel comfortable sort of sharing what"
+  },
+  {
+   "start": 2191.86,
+   "end": 2199.4,
+   "text": "What do you think the timeline is towards scaling up the utility scale for this?"
+  },
+  {
+   "start": 2199.4,
+   "end": 2204.44,
+   "text": "I will only make a very fuzzy comment because we have not actually released the roadmap."
+  },
+  {
+   "start": 2204.44,
+   "end": 2209.62,
+   "text": "And I will say that IBM takes its roadmaps very seriously."
+  },
+  {
+   "start": 2209.62,
+   "end": 2213.4,
+   "text": "It doesn't just, you know, idly throw out, oh, it would be nice if we had this in three"
+  },
+  {
+   "start": 2213.4,
+   "end": 2214.4,
+   "text": "years."
+  },
+  {
+   "start": 2214.4,
+   "end": 2216.4,
+   "text": "Therefore, I'm going to publish a roadmap that says we have this in three years."
+  },
+  {
+   "start": 2216.4,
+   "end": 2219.84,
+   "text": "When they publish a roadmap, it's because they've done a careful engineering, budget,"
+  },
+  {
+   "start": 2219.84,
+   "end": 2221.58,
+   "text": "et cetera, analysis."
+  },
+  {
+   "start": 2221.58,
+   "end": 2225.4,
+   "text": "We are in the midst of doing the same for this technology."
+  },
+  {
+   "start": 2225.4,
+   "end": 2228.1,
+   "text": "We have a very good impression of how much it will cost."
+  },
+  {
+   "start": 2228.1,
+   "end": 2229.92,
+   "text": "But of course, we are transferring the process"
+  },
+  {
+   "start": 2229.92,
+   "end": 2231.98,
+   "text": "to a brand new company with Andoron."
+  },
+  {
+   "start": 2231.98,
+   "end": 2234.82,
+   "text": "So it's going to take some time to figure it out more concretely."
+  },
+  {
+   "start": 2234.82,
+   "end": 2238.5,
+   "text": "What we're targeting, though, is to be well aligned"
+  },
+  {
+   "start": 2238.5,
+   "end": 2242.34,
+   "text": "with the IBM superconducting roadmap."
+  },
+  {
+   "start": 2242.34,
+   "end": 2245.84,
+   "text": "So if you look at that one online and its path to Starling"
+  },
+  {
+   "start": 2245.84,
+   "end": 2249.92,
+   "text": "and then to Blue Jay by the year 2032 or something like that,"
+  },
+  {
+   "start": 2249.92,
+   "end": 2255.44,
+   "text": "The idea is to have comparable technology node levels for spin qubits at roughly that"
+  },
+  {
+   "start": 2255.44,
+   "end": 2260.26,
+   "text": "size, at roughly that time scale, roughly."
+  },
+  {
+   "start": 2260.26,
+   "end": 2267.1,
+   "text": "So if you're hoping to have a monster system that solves giant proteins or whatever by"
+  },
+  {
+   "start": 2267.1,
+   "end": 2270.3,
+   "text": "the year 2028, no, not going to happen."
+  },
+  {
+   "start": 2270.3,
+   "end": 2279.52,
+   "text": "But by the year 2030, 2024, 2025, somewhere around there, I think there's a good chance."
+  },
+  {
+   "start": 2279.52,
+   "end": 2281.16,
+   "text": "Great. Thanks a lot."
+  },
+  {
+   "start": 2287.5,
+   "end": 2294.16,
+   "text": "So we are breaking for coffee now, and we can meet at 11."
+  }
+ ]
+}

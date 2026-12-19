@@ -1,0 +1,91 @@
+# 我的理論庫索引
+
+- **CS**
+  - **Artificial Intelligence**
+    - **Deep Learning**
+      - [變形金剛（Transformer）](concepts/transformer.md)
+    - **Machine Learning**
+      - [注意力分數（Attention Score）](concepts/attention-score.md)
+      - [全連接網路（Fully Connected Network）](concepts/fully-connected-network.md)
+      - [鍵值向量（Key）](concepts/key.md)
+      - [查詢向量（Query）](concepts/query.md)
+      - [自注意力機制（Self-attention）](concepts/self-attention.md)
+      - [序列標註（Sequence Labeling）](concepts/sequence-labeling.md)
+      - [歸一化指數函數（Softmax）](concepts/softmax.md)
+      - [值向量（Value）](concepts/value.md)
+    - **Natural Language Processing**
+      - [解碼器（Decoder）](concepts/decoder.md)
+      - [編碼器（Encoder）](concepts/encoder.md)
+      - [多頭注意力（Multi-Head Attention）](concepts/multi-head-attention.md)
+      - [獨熱編碼（One-hot Encoding）](concepts/one-hot-encoding.md)
+      - [位置編碼（Positional Encoding）](concepts/positional-encoding.md)
+      - [縮放點積注意力（Scaled Dot-Product Attention）](concepts/scaled-dot-product-attention.md)
+      - [自注意力機制（Self-attention）](concepts/self-attention.md)
+      - [變形金剛（Transformer）](concepts/transformer.md)
+      - [詞嵌入（Word Embedding）](concepts/word-embedding.md)
+    - **Neural Networks**
+      - [位置前饋網路（Position-wise Feed-Forward Networks）](concepts/position-wise-feed-forward-networks.md)
+  - **Computation Theory**
+    - [古典計算（Classical Computation）](concepts/classical-computation.md)
+    - [古典資訊理論（Classical Information Theory）](concepts/classical-information-theory.md)
+    - [核心願景（Core Vision）](concepts/core-vision.md)
+    - [哥羅佛演算法（Grover's Algorithm）](concepts/grover-s-algorithm.md)
+    - [領導者風險承受度（Leadership Risk Tolerance）](concepts/leadership-risk-tolerance.md)
+    - [傳統組織競爭（Legacy Organization Competition）](concepts/legacy-organization-competition.md)
+    - [起源故事與目的（Origin Story Purpose）](concepts/origin-story-purpose.md)
+    - [量子電腦（Quantum Computer）](concepts/quantum-computer.md)
+    - [量子預言機（Quantum Oracle）](concepts/quantum-oracle.md)
+- **EE**
+  - **Hardware**
+    - [量子位元（Qubit）](concepts/qubit.md)
+  - **Photonics**
+    - [繞射光柵（Diffraction Grating）](concepts/diffraction-grating.md)
+- **Math**
+  - **Algebra**
+    - [注意力分數（Attention Score）](concepts/attention-score.md)
+    - [狄拉克右矢記號（Ket Notation）](concepts/ket-notation.md)
+    - [鍵值向量（Key）](concepts/key.md)
+    - [週期（Period）](concepts/period.md)
+    - [查詢向量（Query）](concepts/query.md)
+    - [縮放點積注意力（Scaled Dot-Product Attention）](concepts/scaled-dot-product-attention.md)
+    - [歸一化指數函數（Softmax）](concepts/softmax.md)
+    - [值向量（Value）](concepts/value.md)
+  - **Number Theory**
+    - [質因數分解演演算法（Factoring Algorithm）](concepts/factoring-algorithm.md)
+    - [數論（Number Theory）](concepts/number-theory.md)
+    - [週期（Period）](concepts/period.md)
+- **Physics**
+  - **Optics**
+    - [計算干涉儀（Computational Interferometer）](concepts/computational-interferometer.md)
+    - [繞射光柵（Diffraction Grating）](concepts/diffraction-grating.md)
+  - **Quantum Mechanics**
+    - [波恩規則（Born Rule）](concepts/born-rule.md)
+    - [量子糾纏（Entanglement）](concepts/entanglement.md)
+    - [量子干涉（Interference）](concepts/interference.md)
+    - [狄拉克右矢記號（Ket Notation）](concepts/ket-notation.md)
+    - [量子位元（Qubit）](concepts/qubit.md)
+    - [態向量（State Vector）](concepts/state-vector.md)
+    - [超疊加（Superposition）](concepts/superposition.md)
+- **Quantum Computing**
+  - **Algorithms**
+    - [振幅放大（Amplitude Amplification）](concepts/amplitude-amplification.md)
+    - [計算干涉儀（Computational Interferometer）](concepts/computational-interferometer.md)
+    - [質因數分解演演算法（Factoring Algorithm）](concepts/factoring-algorithm.md)
+    - [哥羅佛演算法（Grover's Algorithm）](concepts/grover-s-algorithm.md)
+    - [哈達瑪閘（Hadamard Gate）](concepts/hadamard-gate.md)
+    - [量子預言機（Quantum Oracle）](concepts/quantum-oracle.md)
+    - [量子位元（Qubit）](concepts/qubit.md)
+    - [態向量（State Vector）](concepts/state-vector.md)
+  - **Architecture**
+    - [計算干涉儀（Computational Interferometer）](concepts/computational-interferometer.md)
+    - [哈達瑪閘（Hadamard Gate）](concepts/hadamard-gate.md)
+    - [量子位元（Qubit）](concepts/qubit.md)
+  - **Hardware**
+    - [量子電腦（Quantum Computer）](concepts/quantum-computer.md)
+    - [量子位元（Qubit）](concepts/qubit.md)
+  - **Physics**
+    - [波恩規則（Born Rule）](concepts/born-rule.md)
+    - [量子糾纏（Entanglement）](concepts/entanglement.md)
+    - [量子干涉（Interference）](concepts/interference.md)
+    - [量子位元（Qubit）](concepts/qubit.md)
+    - [超疊加（Superposition）](concepts/superposition.md)

@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>這份講座探討深度學習中處理變長向量序列（如文字、語音、圖結構）時的侷限，並引入自注意力機制（Self-Attention）來捕捉全域上下文資訊。主要方法包含將序列元素透過線性轉換投影為 Query、Key 與 Value，藉由點積計算關聯分數並經由 Softmax 取得權重，最後進行加權總和輸出。對這位具備資工與機器學習背景的學習者而言，最值得注意的是如何將圖神經網路中節點鄰居聚合的概念，對應並推廣至序列處理的注意力權重計算中。</p>
+</div>
+<h2>1. 變長序列輸入與機器學習任務類型 <small><a href="https://youtu.be/hYdO9CscNes?t=0" target="_blank">⏱ 00:00</a></small></h2>
+<p><strong>本章要回答的問題</strong>：當模型的輸入變成數量與長度可變的一排向量時，應如何分類與處理不同的機器學習任務？</p>
+<p><strong>直覺</strong>：這就像你在處理社群網路分析或圖神經網路（Graph Neural Network, GNN）時，每一個圖（Graph）所包含的節點數量與邊的結構都是完全動態且不固定的（補充）。傳統的機器學習模型就像是固定大小的矩陣乘法，一但輸入的節點數或維度改變就無法運作（補充）。然而，這個比方在處理純粹的序列順序時有些許不成立，因為社群網路的圖結構通常強調拓樸鄰居關係，而文字序列則更強調前後相依的動態長度（補充）。</p>
+<p><strong>正式說明</strong>：在傳統的機器學習任務中，模型的輸入通常被假設為一個固定維度的特徵向量 <span class="math inline">$\mathbf{x} \in \mathbb{R}^d$</span>，其中 <span class="math inline">$d$</span> 代表特徵維度。然而，當我們面對序列資料（Sequence Data）時，輸入不再是單一向量，而是一個長度可變的向量序列（Vector Sequence） <span class="math inline">$\mathbf{X} = (\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_T)$</span>，其中 <span class="math inline">$T$</span> 表示序列的長度（例如句子中的單字數量），且 <span class="math inline">$T$</span> 在不同的樣本中會隨之改變 [00:33]。數學上，我們希望尋找一個能夠對映任意長度序列的函式 <span class="math inline">$f(\mathbf{X}) \to \mathbf{Y}$</span>，其中輸出 <span class="math inline">$\mathbf{Y}$</span> 可以是單一類別或同樣長度的序列。</p>
+<p><strong>例子</strong>：想像我們正在處理自然語言處理（Natural Language Processing, NLP）中的句子輸入 [01:05]。若第一句話是「Machine learning」，其長度 <span class="math inline">$T = 2$</span>，可表示為兩個向量的序列 <span class="math inline">$(\mathbf{x}_1, \mathbf{x}_2)$</span>；若第二句話是「Self-attention is powerful」，其長度 <span class="math inline">$T = 4$</span>，可表示為 <span class="math inline">$(\mathbf{x}_1, \mathbf{x}_2, \mathbf{x}_3, \mathbf{x}_4)$</span>。模型必須具備能夠彈性接受不同 <span class="math inline">$T$</span> 值的計算能力（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為只要把不同長度的向量用零填充（Zero-padding）補到一樣長，傳統固定輸入的模型就能完美處理。但實際上，過多的零填充會干擾模型的特徵學習，且無法真正適應無限變長的動態需求 [00:33]。正確的理解是我們需要設計如自注意力機制（Self-attention）這類能夠動態處理全域變長輸入的架構（補充）。</p>
+<p><strong>小結</strong>：1. 傳統機器學習與卷積神經網路（Convolutional Neural Network, CNN）多假設輸入為固定大小的向量或矩陣 [00:00]。2. 真實世界的許多工（如文書處理）其輸入是長度可變的一排向量 [00:33]。3. 建立變長序列輸入的問題背景，正是引進自注意力機制的核心動機。</p>
+
+<h2>2. 詞彙表徵與序列資料的廣泛應用 <small><a href="https://youtu.be/hYdO9CscNes?t=65" target="_blank">⏱ 01:05</a></small></h2>
+<p><strong>本章要回答的問題</strong>：當模型的輸入變成數量與長度可變的一排向量時，文字、語音與圖結構等不同型別的真實資料，該如何有效地表示為一串向量？</p>
+<p><strong>直覺</strong>：這就像你在做圖神經網路研究或操作詐騙異質圖時，要把複雜的社群網路或分子結構轉成機器能讀懂的數值格式一樣；如果不小心把所有節點的特徵獨立看待，就會像在傳播學院裡只懂單一受眾分析卻忽略了整體輿論網路的脈絡一樣，完全抓不到資料之間的語義關聯（補充）。</p>
+<p><strong>正式說明</strong>：在處理真實世界的序列資料（Sequence Data）時，我們常需要將物件轉為向量集合（Vector Set）。以文字為例，最簡單的方法是獨熱編碼（One-hot Encoding），若詞彙表（Vocabulary）大小為 <span class="math inline">$V$</span>，則每個詞彙被表示為一個 <span class="math inline">$V$</span> 維的向量 <span class="math inline">$\mathbf{x} \in \mathbb{R}^V$</span>，其中只有一個維度為 1，其餘皆為 0（[01:35]）。然而，這種方法的數學內積恆常為零，無法捕捉詞與詞之間的語義相似度（[02:06]）。因此，我們改用詞向量表徵（Word Embedding），將每個詞彙對應到一個低維且帶有語義空間的稠密向量 <span class="math inline">$\mathbf{e} \in \mathbb{R}^d$</span>（其中 <span class="math inline">$d \ll V$</span>）（[02:39]）。對於語音訊號，則是利用長度 25 毫秒（ms）的視窗（Window）切割，並以 10 ms 的步幅（Stride）向右滑動，將連續音訊轉化為一連串的訊號幀向量（Frame）（[03:12]、[03:44]、[04:14]）。對於圖結構（Graph），無論是社群網路還是藥物發現（Drug Discovery）中的分子結構，每一個節點或原子（Atom）都可以透過其屬性或獨熱編碼轉化為向量，使得整個圖形最終也能被視為一排向量的集合（[05:16]、[05:46]、[06:19]）。</p>
+<p><strong>例子</strong>：假設我們有一段英文句子包含三個單詞「Apple」、「Bag」、「Cat」，若使用大小為 3 的詞彙表進行獨熱編碼，則「Apple」可表示為 <span class="math inline">$[1, 0, 0]^T$</span>、「Bag」為 <span class="math inline">$[0, 1, 0]^T$</span>、「Cat」為 <span class="math inline">$[0, 0, 1]^T$</span>（[01:35]、[02:06]）。而在一分鐘的語音訊號中，因每秒有 100 個向量，總共會產生 <span class="math inline">$100 \times 60 = 6000$</span> 個向量（[04:45]）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為獨熱編碼的內積能代表詞彙之間的相似程度，但實際上不同詞彙的獨熱向量彼此正交，無法看出如貓與狗都是動物的相近關係（[02:06]）。另一個常見誤解是認為語音視窗的大小和移動步幅可以隨意調整，但實際上這些超引數通常是前人經過無數實驗調校出來的最佳結果（[04:14]）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>文字、語音與圖結構等異質資料，皆可透過適當的轉換方法表示為長度可變的一排向量。</li>
+<li>獨熱編碼雖然直觀但缺乏語義資訊，詞向量表徵則能有效解決此侷限。</li>
+<li>語音訊號與圖結構資料透過時域切割或節點特徵化後，也能完美融入一排向量的輸入框架中。</li>
+</ol>
+
+<h2>3. 序列標註與任務型態的劃分 <small><a href="https://youtu.be/hYdO9CscNes?t=411" target="_blank">⏱ 06:51</a></small></h2>
+<p><strong>本章要回答的問題</strong>：依據輸入與輸出數量的對應關係，機器學習任務可以被劃分為哪幾種主要型別？</p>
+<p><strong>直覺</strong>：這就像是在分析一整串社群網路（Social Network）中的使用者行為一樣，如果我們把每個人當作圖論（Graph Theory）中的一個節點（Node），第一種情況就像是我們要為圖中的每一個節點都預測它是否會購買某個商品 [09:27]，輸入與輸出是一對一對應的；第二種情況就像是給定整個社群網路或一個分子結構，只需要輸出一個整體的標籤（Label）來判斷它是否有毒 [10:31]；第三種情況則是輸出數量未知，需要由模型自己決定。不過，這個比方在處理需要動態調整長度的機器學習任務時會有些限制，因為真實世界的序列長度往往不固定，無法單純用固定大小的節點集合來概括（補充）。</p>
+<p><strong>正式說明</strong>：在機器學習中，當輸入變為一排向量（Sequence of vectors）時，依據輸入向量數量 <span class="math inline">$n$</span> 與輸出標籤數量 <span class="math inline">$n&#x27;$</span> 的對應關係，主要可分為三種型別。第一型是輸入與輸出長度完全相同，即 <span class="math inline">$n = n&#x27;$</span>，每個輸入向量均對應一個輸出標籤，若標籤為連續值則屬於迴歸（Regression）問題，若為離散類別則屬於分類（Classification）問題 [06:51]；第二型是整個序列僅輸出單一標籤，即輸出數量固定為 <span class="math inline">$1$</span> [09:27]；第三型則是輸入與輸出數量不對等且長度由模型自行決定，即 <span class="math inline">$n \neq n&#x27;$</span> 的序列到序列（Sequence-to-Sequence）任務 [11:03]。</p>
+<p><strong>例子</strong>：以文書處理為例，第一種型別的任務包含詞性標註（Part-of-Speech Tagging，簡稱 POS Tagging），輸入包含 4 個詞彙的句子時，模型必須輸出 4 個對應的詞性標籤（例如動詞或名詞） [07:23]。第二種型別的任務包含情感分析（Sentiment Analysis），給定一整段網友的評論文字，模型只需要輸出一個整體是正面（Positive）或負面（Negative）的標籤 [10:00]。第三種型別的任務則是機器翻譯，輸入一段英文句子，輸出對應長度的中文句子，其詞彙數量不一定相等 [11:33]。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為只要輸入是文字或語音，就一定只能使用 Sequence-to-Sequence 模型來處理所有任務。事實上，若任務只需要判斷整體情感或辨識說話者身份，使用第二型輸出就已足夠，不需要動用複雜的序列對序列架構。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>機器學習任務可依輸入與輸出數量的對應關係劃分為三大主要型別。</li>
+<li>第一型適用於輸入與輸出長度相同的任務，如詞性標註或圖節點特性預測。</li>
+<li>第二型適用於整體序列只需輸出單一標籤的任務，如情感分析或分子毒性預測。</li>
+</ol>
+
+<h2>4. 全連接網路處理序列的侷限與窗口法 <small><a href="https://youtu.be/hYdO9CscNes?t=725" target="_blank">⏱ 12:05</a></small></h2>
+<p><strong>本章要回答的問題</strong>：若直接使用全連線網路處理序列標註任務，會遇到什麼樣的上下文對應瓶頸？</p>
+<p><strong>直覺</strong>：想像你在處理社群網路的圖結構分析（例如辨識圖神經網路中具有相同特徵的節點），如果只根據節點自身的區域性鄰居（Local Neighborhood）來判斷其標籤，當兩個節點的特徵向量完全一模一樣時，模型就會陷入困惑；不過，這種「只看區域性」的直覺在圖結構中很常見，但一旦遇到需要全域資訊（Global Information）的任務時就會徹底失效（補充）。</p>
+<p><strong>正式說明</strong>：在處理第 3 章提到的序列標註（Sequence Labeling）任務時，最直覺的想法是使用全連線網路（Fully Connected Network, FCN），將序列中的每個向量獨立輸入 [12:37]。若令輸入向量為 <span class="math inline">$x_t$</span>，輸出為 <span class="math inline">$\hat{y}_t = f(x_t)$</span>，其中 <span class="math inline">$f$</span> 為全連線網路的對應函式。此時若遇到相同的輸入 <span class="math inline">$x_a = x_b$</span>，模型將會給出相同的輸出 <span class="math inline">$\hat{y}_a = \hat{y}_b$</span>。為了克服這個侷限，常見的做法是採用視窗法（Window Method），將當前向量 <span class="math inline">$x_t$</span> 與其前後各 <span class="math inline">$k$</span> 個向量串接（Concatenate）起來，形成一個大小為 <span class="math inline">$2k+1$</span> 的視窗，共同作為全連線網路的輸入 [13:40]：</p>
+<div class="math block">
+$$\tilde{x}_t = [x_{t-k}, \dots, x_t, \dots, x_{t+k}]$$
+</div>
+<p>然而，這種區域性視窗法雖然在語音或簡單任務中表現良好，但當任務需要考慮一整個序列（Entire Sequence）的長距離相依性（Long-range Dependency）時，固定大小的視窗便達到了極限 [14:42]。</p>
+<p><strong>例子</strong>：假設輸入句子為「I saw a saw」，其中包含了兩個一模一樣的詞彙「saw」（此處修正講者口誤的 soul 為實際語境常見的同形字例子 [13:09]）。若直接用單一向量輸入全連線網路，第一個「saw」（當作動詞）與第二個「saw」（當作名詞）會得到完全相同的特徵表達，導致模型無法分辨並給出正確的詞性標註 [13:09]。若改用視窗法，只要視窗範圍夠大涵蓋到前後文，模型便能勉強區分 [13:40]，但若遇到需要跨越整個長篇句子的上下文脈絡，固定視窗法依然無能為力 [14:42]。</p>
+<p><strong>常見誤解</strong>：</p>
+<ol>
+<li>誤以為只要把全連線網路疊得更深，就能自動解決相同輸入卻需要不同輸出的問題。事實上，在沒有額外上下文（Context）輸入的情況下，純粹的對應函式對相同輸入永遠只會產生相同的輸出。</li>
+<li>誤以為視窗法可以無限擴大來涵蓋整條序列。視窗法若將範圍擴大到整個序列，引數量會急劇膨脹，失去區域性特化的優勢，因此傳統視窗法有其結構上的極限 [14:42]。</li>
+</ol>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>傳統全連線網路採用「各個擊破」的方式處理序列，無法處理相同輸入但需要不同輸出的狀況 [12:37]。</li>
+<li>視窗法透過引入前後相鄰的上下文資訊（如前後各五個向量），能解決部分的區域性歧義問題 [14:11]。</li>
+<li>當任務需要考慮一整個序列的全域相依性時，固定視窗法便會遇到無法突破的極限 [14:42]。</li>
+</ol>
+
+<h2>5. 自注意力機制的架構與核心概念 <small><a href="https://youtu.be/hYdO9CscNes?t=913" target="_blank">⏱ 15:13</a></small></h2>
+<p><strong>本章要回答的問題</strong>：自注意力機制如何透過全域資訊互動，讓每個輸出的向量都能考慮整個序列？</p>
+<p><strong>直覺</strong>：這就像是在閱讀一篇論文時，如果我們只看當前盯著的那個單字（類似前一章的窗口法），往往會誤解整句意義；相反地，我們會在腦海中同時掃過整篇摘要與前後文，找出哪些段落跟當前的詞彙最相關，再把它們的重點融合成一個全新的理解。不過，這個比方在真實神經網路中不成立的地方在於：人類讀文章時會依據語意自主聚焦，但模型必須透過可微分的數學運算與權重分配，把整段序列的資訊全部線性組合起來，而不是像人腦那樣具有跳躍式的直覺聯想（補充）。</p>
+<p><strong>正式說明</strong>：在自注意力機制（Self-attention）中，我們輸入一串向量序列 <span class="math inline">$\mathbf{a}^1, \mathbf{a}^2, \dots, \mathbf{a}^N$</span>（其中 <span class="math inline">$\mathbf{a}$</span> 可以是網路的原始輸入，也可以是某個隱藏層 [hidden layer] 的輸出），並希望輸出等長的一排向量 <span class="math inline">$\mathbf{b}^1, \mathbf{b}^2, \dots, \mathbf{b}^N$</span> [19:24]。每一個輸出的向量 <span class="math inline">$\mathbf{b}^i$</span> 都是考慮了整個序列的所有 <span class="math inline">$\mathbf{a}$</span> 之後才生成的 [19:24]。為了知道序列中其他向量與目標向量 <span class="math inline">$\mathbf{a}^i$</span> 的關聯程度，模型會計算一個注意力分數（Attention Score），記為 <span class="math inline">$\alpha$</span> [20:57]。以產生 <span class="math inline">$\mathbf{b}^1$</span> 為例，模型會評估 <span class="math inline">$\mathbf{a}^1$</span> 與序列中每一個 <span class="math inline">$\mathbf{a}^j$</span> 的相關性，這透過計算模組來達成 [21:30]。最常見的做法是將輸入的向量分別乘以不同的權重矩陣 [21:30]，其數學形式為：
+<div class="math inline">$$\alpha = f(\mathbf{a}^i, \mathbf{a}^j)$$</div>
+其中 <span class="math inline">$f代表計算 attention 的模組，而$</span>\alpha$ 則代表關聯程度的數值 [20:57]。</p>
+<p><strong>例子</strong>：假設我們輸入了 4 個向量 <span class="math inline">$\mathbf{a}^1, \mathbf{a}^2, \mathbf{a}^3, \mathbf{a}^4$</span> [19:54]。當我們要計算第一個輸出向量 <span class="math inline">$\mathbf{b}^1$</span> 時，模型不會像傳統全連接網路（Fully Connected Network）那樣只侷限在一個固定的小窗口 [16:46]，而是讓 <span class="math inline">$\mathbf{b}^1$</span> 同時看過 <span class="math inline">$\mathbf{a}^1, \mathbf{a}^2, \mathbf{a}^3, \mathbf{a}^4$</span> 的全部資訊 [19:54]，並透過計算出的 <span class="math inline">$\alpha$</span> 值來決定每個向量對 <span class="math inline">$\mathbf{b}^1$</span> 的貢獻比例，最後再將這些資訊交由全連接網路進行後續的類別或數值判斷 [16:46]。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為自注意力機制只能使用一次，做完就結束了。正確的理解是：自注意力機制與全連接網路可以交替使用，你可以先用自注意力機制處理整個序列的資訊，接著用全連接網路專注於處理某個位置的資訊，然後再疊加另一層自注意力機制重新考慮整個序列 [17:48]。另一個誤解是認為 <span class="math inline">$\mathbf{b}$</span> 的數量會跟 <span class="math inline">$\mathbf{a}$</span> 不同，但實際上輸入幾個向量就剛好輸出幾個向量 [16:16]。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>自注意力機制打破了傳統窗口法的限制，讓每個輸出的向量都能夠透過全域互動來考慮整個序列的資訊 [16:46]。</li>
+<li>輸入一串向量序列 <span class="math inline">$\mathbf{a}$</span> 後，模型會輸出等長的向量序列 <span class="math inline">$\mathbf{b}$</span>，且每個 <span class="math inline">$\mathbf{b}$</span> 都融合了全體 <span class="math inline">$\mathbf{a}$</span> 的資訊 [19:24]。</li>
+<li>模型會透過特定的關聯分數 <span class="math inline">$\alpha$</span>，自動決定序列中哪些部分對當前位置是最重要的 [20:57]。</li>
+</ol>
+
+<h2>6. 注意力分數的計算與點積模型 <small><a href="https://youtu.be/hYdO9CscNes?t=1290" target="_blank">⏱ 21:30</a></small></h2>
+<p><strong>本章要回答的問題</strong>：模型該如何自動計算兩個向量之間的關聯程度（即 Attention Score）？</p>
+<p><strong>直覺</strong>：這就像是在社群網路分析或圖神經網路中，我們要去計算兩個節點（例如兩個使用者或兩個概念）之間的邊權重一樣（補充）。我們希望透過節點自身的特徵，來量化彼此的關聯性。不過，直接拿兩個原始特徵向量去做內積有時不夠靈活，因為傳送訊息的人和接收訊息的人扮演的角色不同；這就像在傳播學中，發訊者（Sender）與收訊者（Receiver）的權責不對等，不能單靠雙方原始屬性直接衡量，必須先經過不同的視角轉換（補充）。</p>
+<p><strong>正式說明</strong>：在自注意力機制（Self-attention）中，為了計算兩個向量之間的注意力分數（Attention Score，即 <span class="math inline">$\alpha$</span>），我們需要衡量它們的關聯程度 [21:30]。最常見的做法是點積模型（Dot-product model） [21:40]。給定兩個輸入向量 <span class="math inline">$a^i$</span> 與 <span class="math inline">$a^j$</span>，我們分別將它們乘以兩個不同的權重矩陣 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 得到查詢向量（Query）<span class="math inline">$q$</span> 與鍵向量（Key）<span class="math inline">$k$</span> [21:50]：
+<div class="math inline">$$q = W^q a^i$$</div>
+<div class="math inline">$$k = W^k a^j$$</div>
+接著，我們計算 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 的內積（Dot product）來得到純量（Scalar）<span class="math inline">$\alpha$</span> [22:15]：
+<div class="math inline">$$\alpha = q \cdot k = (W^q a^i)^T (W^k a^j)$$</div>
+這裡的 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 是可學習的引數矩陣。除了點積模型外，亦有將 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 串接後送入激勵函式（Activation function）的加法模型（Additive attention），但在 Transformer 中最常使用的仍是點積模型 [22:23]。</p>
+<p><strong>例子</strong>：假設我們有兩個維度為 2 的輸入向量 <span class="math inline">$a^1 = [1, 0]^T$</span> 與 <span class="math inline">$a^2 = [0, 1]^T$</span>，以及簡單的權重矩陣 <span class="math inline">$W^q = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}$</span> 與 <span class="math inline">$W^k = \begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 0 \end{bmatrix}$</span>。我們可計算出 <span class="math inline">$q = W^q a^1 = [1, 0]^T$</span>，而 <span class="math inline">$k = W^k a^2 = [1, 0]^T$</span>。接著計算兩者的內積得到注意力分數 <span class="math inline">$\alpha = q \cdot k = (1)(1) + (0)(0) = 1$</span>（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為計算注意力分數時，可以直接拿原始輸入向量 <span class="math inline">$a^i$</span> 和 <span class="math inline">$a^j$</span> 互相比對或做內積；但正確的做法是必須先透過 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 將其投影到 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 的空間中，才能有效地捕捉不對稱且具任務導向的關聯性 [21:50]。</p>
+<p><strong>小結</strong>：1. 注意力分數 <span class="math inline">$\alpha$</span> 用於量化兩個向量之間的關聯程度。2. 點積模型透過 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 矩陣將輸入轉換為 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 後進行內積運算。3. 雖然存在加法模型等其他計算方式，但點積模型是 Transformer 架構中最常用的標準做法 [22:33]。</p>
+
+<h2>7. Query、Key、Value 與加權總和輸出 <small><a href="https://youtu.be/hYdO9CscNes?t=1385" target="_blank">⏱ 23:05</a></small></h2>
+<p><strong>本章要回答的問題</strong>：如何透過 Query、Key 與 Value 的矩陣投影與 Softmax 正規化，最終萃取出序列中的重要資訊？</p>
+<p><strong>直覺</strong>：這就像是在圖神經網路（Graph Neural Network）中進行節點特徵聚合（Aggregation），每一個節點（對應序列中的向量）需要決定它要關注鄰居節點的哪些資訊。我們可以用圖論中計算鄰居權重的 Attention 機制來比喻：Query 就像是目標節點發出的查詢請求，Key 像是各個候選鄰居節點的特徵標籤，兩者匹配算出重要程度。然而，這個比方在處理異質圖（Heterogeneous Graph）時會有侷限，因為在真實的詐騙異質圖操作中，不同類型的邊與節點需要乘上不同的權重矩陣來投影到共同的特徵空間，而本章所述的自注意力機制則是透過全連接的矩陣變換讓每個向量都能與全部向量互動（（補充））。</p>
+<p><strong>正式說明</strong>：在自注意力機制中，輸入序列的每一個向量 <span class="math inline">$A_i$</span> 會透過權重矩陣進行線性投影。首先，將向量 <span class="math inline">$A_1$</span> 乘上查詢權重矩陣 <span class="math inline">$W^Q$</span> 得到查詢向量（Query）<span class="math inline">$Q_1 = A^1 W^Q$</span> [23:35]。同時，將所有的向量 <span class="math inline">$A_j$</span> 乘上鍵值權重矩陣 <span class="math inline">$W^K$</span> 得到鍵向量（Key）<span class="math inline">$K_j = A^j W^K$</span> [23:35, 24:36]。接著，透過計算 <span class="math inline">$Q_1$</span> 與 <span class="math inline">$K_j$</span> 的內積（Inner Product）來評估彼此的關聯性，得到注意力分數（Attention Score） <span class="math inline">$\alpha_{1,j} = Q_1 \cdot K_j$</span> [24:06]。取得原始分數後，透過 Softmax 函數進行正規化，將分數轉化為總和為 1 的權重 <span class="math inline">$\alpha&#x27;_{1,j}$</span> [25:38]：
+<div class="math inline">$$\alpha&#x27;_{1,j} = \frac{\exp(\alpha_{1,j})}{\sum_k \exp(\alpha_{1,k})}$$</div>（已更正）
+最後，將輸入向量乘上價值權重矩陣 <span class="math inline">$W^V$</span> 得到價值向量（Value）<span class="math inline">$V_j = A^j W^V$</span>，並利用正規化後的權重 <span class="math inline">$\alpha&#x27;_{1,j}$</span> 對所有 <span class="math inline">$V_j$</span> 進行加權總和（Weighted Sum），藉此萃取出最終的輸出向量 <span class="math inline">$B_1$</span> [27:12]：
+<div class="math inline">$$B_1 = \sum_j \alpha&#x27;_{1,j} V_j$$</div></p>
+<p><strong>例子</strong>：假設我們有一個包含 3 個元素的序列，向量維度經過投影後計算。若 <span class="math inline">$Q_1$</span> 與 <span class="math inline">$K_1, K_2, K_3$</span> 計算出的原始 Attention Score 分別為 <span class="math inline">$[2.0, 1.0, 0.0]$</span>，經過 Softmax 計算後，得到的 <span class="math inline">$\alpha&#x27;$</span> 大約為 <span class="math inline">$[0.67, 0.24, 0.09]$</span>。這代表 <span class="math inline">$A_1$</span> 在萃取資訊時，有 67% 的注意力放在第一個元素對應的 Value 上。接著將此權重與對應的 <span class="math inline">$V_1, V_2, V_3$</span> 做內積加總，即可得到最終融合了全域上下文的輸出向量 <span class="math inline">$B_1$</span>（（補充））。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為 Softmax 是自注意力機制中不可或缺且唯一的選擇，但實際上講者指出，雖然 Softmax 最常見，但並非絕對必要，也有研究嘗試過使用 ReLU 等其他激活函數（Activation Function）甚至能得到更好的結果 [26:09]。另一個誤解是認為 Query 和 Key 是同一種東西，但它們分別來自不同的矩陣投影（<span class="math inline">$W^Q$</span> 與 <span class="math inline">$W^K$</span>），用以實現非對稱的相似度匹配。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>藉由將輸入向量分別投影為 Query、Key 與 Value，能有效計算序列中各元素間的相互關聯性。</li>
+<li>透過內積計算 Attention Score 並經由正規化（如 Softmax）轉換成機率分佈般的權重。</li>
+<li>最終利用加權總和（Weighted Sum）機制，由權重最高者主導（Dominate）萃取出對應的特徵輸出向量。</li>
+</ol>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>本章需要運用線性代數中的矩陣乘法與向量內積概念，來理解輸入向量如何透過權重矩陣投影為 Query、Key 與 Value，並計算彼此之間的相似度分數。</p>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+<tr><td>Sequence Labeling</td><td>序列標註</td><td>輸入與輸出長度相同的序列任務，對每個向量給出對應標籤。</td></tr>
+<tr><td>One-hot Encoding</td><td>獨熱編碼</td><td>長度等於詞彙總數、僅有一個維度為 1 其餘為 0 的向量表示法。</td></tr>
+<tr><td>Word Embedding</td><td>詞嵌入</td><td>將詞彙映射至低維且帶有語義資訊的密集向量空間技術。</td></tr>
+<tr><td>POS Tagging</td><td>詞性標註</td><td>自動判定句子中每個詞彙屬於名詞、動詞等詞性的序列標註任務。</td></tr>
+<tr><td>Sentiment Analysis</td><td>情感分析</td><td>輸入一段文字並輸出該段落為正面或負面評價的分類任務。</td></tr>
+<tr><td>Fully Connected Network</td><td>全連接網路</td><td>相鄰層之間所有神經元皆互相連接的神經網路基本架構。</td></tr>
+<tr><td>Self-attention</td><td>自注意力機制</td><td>讓序列中每個元素都能與同序列所有元素計算關聯並萃取資訊的模組。</td></tr>
+<tr><td>Transformer</td><td>變形金剛</td><td>以自注意力機制為核心所組成的深度學習模型架構。</td></tr>
+<tr><td>Query</td><td>查詢向量</td><td>用來與其他元素的 Key 進行匹配以計算關聯分數的向量。</td></tr>
+<tr><td>Key</td><td>鍵值向量</td><td>用來接收 Query 匹配並計算 Attention Score 的向量。</td></tr>
+<tr><td>Value</td><td>值向量</td><td>乘上注意力權重後進行加權總和以產生最終輸出的向量。</td></tr>
+<tr><td>Attention Score</td><td>注意力分數</td><td>衡量兩個向量之間關聯程度的數值大小。</td></tr>
+<tr><td>Softmax</td><td>歸一化指數函數</td><td>將一組數值轉換為總和為 1 的機率分佈激活函數。</td></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於變長序列輸入與傳統機器學習模型的差異，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=0" target="_blank">⏱ 00:00</a></small></p><ol type='A'><li>傳統模型假設輸入的向量數目與長度皆可隨意改變，因此不需特別處理</li><li>真實世界的文字或語音資料常具備可變動的序列長度，這正是傳統固定大小輸入無法直接應付的問題</li><li>只要透過無限度的零填充，傳統全連接網路就能完全解決長度可變帶來的資訊不對稱問題</li><li>序列資料的長度改變只會影響輸出的維度，完全不會影響輸入端模型的矩陣運算結構</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二個選項，因為講者在來源中明確指出傳統模型假設輸入大小固定，而真實世界的文書處理等任務其序列長度會改變，這正是本章要解決的核心痛點 [00:33]。第一個選項錯在傳統模型無法隨意改變輸入；第三個選項錯在零填充無法根本解決動態長度的架構限制；第四個選項錯在輸入長度改變會直接影響模型的輸入維度與運算設計。</details>
+<p><b>2. 關於本章所提到的詞彙表徵方法，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=65" target="_blank">⏱ 01:05</a></small></p><ol type='A'><li>獨熱編碼可以完美地在向量空間中展現出不同詞彙之間的語義相似度。</li><li>詞向量表徵能讓相似的詞彙（例如貓與狗）在向量空間中聚集在較接近的位置。</li><li>語音訊號無法被轉化為向量集合，因為它的長度是連續且固定的。</li><li>圖結構中的每一個節點絕對不能使用獨熱編碼來表示原子或特徵。</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 (B) 正確，因為詞向量表徵（Word Embedding）能賦予向量語義資訊，使動物等相關詞彙聚集在一起（[02:39]）。選項 (A) 錯在獨熱編碼假設所有詞彙彼此無關且無法看出語義（[02:06]）。選項 (C) 錯在語音訊號透過視窗切割後正是以一排向量的形式呈現（[03:12]）。選項 (D) 錯在圖結構中的原子或節點在來源中確實可以使用獨熱向量來表示（[06:19]）。</details>
+<p><b>3. 在機器學習處理序列資料的任務中，若今天有一個任務是「給定一則電商產品的用戶評論文字，要求模型判斷該評論屬於正面還是負面」，這最符合本章介紹的三大任務型別中的哪一種？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=411" target="_blank">⏱ 06:51</a></small></p><ol type='A'><li>第一型：輸入與輸出長度相同，每一個輸入向量都要對應一個標籤</li><li>第二型：一整個序列只需要輸出一個整體標籤</li><li>第三型：輸入與輸出長度不同，由模型自行決定輸出多少個標籤的序列到序列（Sequence-to-Sequence）任務</li><li>這屬於不需要任何標籤的非監督式學習聚類任務</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二型，因為情感分析（Sentiment Analysis）是給定一整段話，只需要輸出一個整體是正面或負面的標籤 [10:00]。選項 A 錯在誤以為每個詞都需要有獨立的正面負面標籤，混淆了詞性標註的對應關係；選項 C 錯在將其當成翻譯或語音辨識等輸出長度不固定的 Sequence-to-Sequence 任務；選項 D 則是因為情感分析屬於有監督的分類任務。</details>
+<p><b>4. 在處理序列標註任務時，若句子中出現兩個完全相同的詞彙（例如「I saw a saw」中的兩個 saw），但根據語意它們分別需要被標註為動詞與名詞，此時若使用傳統的單一向量全連接網路會發生什麼事？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=725" target="_blank">⏱ 12:05</a></small></p><ol type='A'><li>模型會因為接收到完全相同的輸入向量，而輸出完全相同的標籤結果，導致無法正確區分詞性。</li><li>模型會自動透過全域注意力機制，瞬間計算出兩個詞彙在整句中的長距離相依性並給出正確標籤。</li><li>模型會自動將輸入的向量轉換為圖神經網路的節點嵌入，藉此避開詞彙重複的問題。</li><li>模型會自動擴大窗口法的大小，將整句話完整納入計算而不會產生任何錯誤。</li></ol><details><summary>看答案</summary><b>(A)</b> 正確答案是第一個選項，因為在沒有上下文資訊的輔助下，全連接網路對相同的輸入向量必然會輸出相同的結果 [13:09]。第二個選項錯誤，因為此時尚未引入自注意力機制。第三個選項錯誤，這是混淆了圖結構與序列標註的處理方式。第四個選項錯誤，傳統窗口法的大小是固定的，不會自動隨任務需求無限擴大 [14:42]。</details>
+<p><b>5. 關於自注意力機制（Self-attention）的運作方式與架構設計，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=913" target="_blank">⏱ 15:13</a></small></p><ol type='A'><li>自注意力機制的輸出向量數量必須小於輸入向量的數量，以避免過擬合（overfitting）。</li><li>自注意力機制僅能使用一次，無法與全連接網路交替疊加使用。</li><li>每一個輸出的向量 <span class="math inline">$\mathbf{b}^i$</span> 都是在考慮了整個輸入序列的資訊後才被生成出來的。</li><li>計算注意力分數（Attention Score）時，模型不需要對輸入向量進行任何矩陣乘法或線性轉換。</li></ol><details><summary>看答案</summary><b>(C)</b> 正確答案是第三個選項，根據課程內容，self-attention 的運作方式就是吃一整個序列的資訊，輸入幾個向量就輸出幾個向量，且每一個輸出的向量都是考慮了一整個序列以後才得到的 [16:16]。第一個選項錯在輸出與輸入數量相同 [16:16]；第二個選項錯在可以將自注意力機制與全連線網路交替使用、疊加多次 [17:48]；第四個選項錯在常見做法會將輸入向量乘上不同的權重矩陣（如 <span class="math inline">$\mathbf{W}^Q$</span> 等）來計算分數 [21:30]。</details>
+<p><b>6. 在計算自注意力機制的注意力分數（Attention Score）時，關於模型設計與運算過程，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1290" target="_blank">⏱ 21:30</a></small></p><ol type='A'><li>模型直接將兩個原始輸入向量 <span class="math inline">$a^i$</span> 與 <span class="math inline">$a^j$</span> 進行內積來作為注意力分數。</li><li>我們需要透過不同的權重矩陣 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 將輸入向量分別轉換為 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 向量，再進行點積運算。</li><li>加法模型（Additive attention）是目前 Transformer 架構中最常使用的注意力分數計算方法。</li><li>注意力分數 <span class="math inline">$\alpha$</span> 是一個高維度的矩陣，用來記錄整段序列所有特徵的交互作用。</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二個選項，因為根據課程內容，計算 <span class="math inline">$\alpha$</span> 時必須先將輸入分別乘上 <span class="math inline">$W^q$</span> 與 <span class="math inline">$W^k$</span> 得到 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 再做點積。第一個選項錯在誤以為可以直接用原始輸入向量計算；第三個選項錯在把最常用的點積模型與加法模型搞混了（Transformer 使用的是點積模型而非加法模型）；第四個選項錯在 <span class="math inline">$\alpha$</span> 經點積後得到的是一個純量（Scalar）而非高維矩陣。</details>
+<p><b>7. 關於自注意力機制中運算過程的敘述，下列何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1385" target="_blank">⏱ 23:05</a></small></p><ol type='A'><li>Softmax 正規化是自注意力機制中絕對不可替代的唯一數學元件，若換成 ReLU 等激活函數將導致模型完全失效。</li><li>Query、Key 與 Value 是完全相同的向量，只是在不同計算步驟中被賦予了不同的名稱。</li><li>模型會將 Query 與各個 Key 進行內積計算來取得 Attention Score，再以此權重對 Value 進行加權總和。</li><li>計算 Attention Score 時，向量只能與序列中的其他不同向量計算，不能與自己計算關聯性。</li></ol><details><summary>看答案</summary><b>(C)</b> 選項 C 正確，這精準描述了利用 Query 與 Key 計算內積得到 Attention Score，再對 Value 進行加權總和的核心流程。選項 A 錯誤，因為講者明確指出不一定要用 Softmax，用 ReLU 也可行 [26:09]。選項 B 錯誤，因為它們分別是由不同的投影矩陣 <span class="math inline">$W^Q$</span>、<span class="math inline">$W^K$</span> 與 <span class="math inline">$W^V$</span> 所轉換而來的。選項 D 錯誤，因為實作上向量（例如 <span class="math inline">$A_1$</span>）也會與自己計算關聯性 [25:07]。</details>
+<h2>延伸閱讀</h2><ul><li>Attention is all you need</li></ul>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:41:07</footer></body></html>

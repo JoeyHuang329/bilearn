@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 3 章　第三章：自注意力機制的引入與 Transformer 脈絡</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 3 章　第三章：自注意力機制的引入與 Transformer 脈絡</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《自注意力機制 (Self-attention) (上) 講義》第 3/6 章</p>
+</div>
+<h2>1. 第三章：自注意力機制的引入與 Transformer 脈絡 <small><a href="https://youtu.be/hYdO9CscNes?t=913" target="_blank">⏱ 15:13</a></small></h2>
+<p>在處理可變長度序列資料時，傳統方法若想突破區域視窗（Window）的限制，直覺上可能會嘗試將視窗開到最大，企圖涵蓋整個序列。然而，這會導致全連線網路（Fully Connected Network, FCN）的引數量暴增、運算量過大，且極易產生過擬合（Overfitting）。為瞭解決這個結構性缺陷，我們引入了自注意力機制（Self-Attention）。</p>
+<p>自注意力機制的運作核心，在於它能夠「一次性考慮整個序列」的資訊。假設我們輸入 <span class="math inline">$N$</span> 個向量，Self-Attention 就會輸出 <span class="math inline">$N$</span> 個對應的向量。每一個輸出向量都不再只受限於區域性視窗，而是融合了全域性序列的上下文資訊。這些包含了全域性視野的向量隨後可以再被送入 FCN 中，用來決定對應的類別或數值。數學上，若將輸入序列表示為矩陣 <span class="math inline">$X = [x_1, x_2, \dots, x_N]$</span>，Self-Attention 的運作可形式化為一個對映函式 <span class="math inline">$f_{\text{SA}}$</span>：
+<div class="math inline">$$[y_1, y_2, \dots, y_N] = f_{\text{SA}}(x_1, x_2, \dots, x_N)$$</div>
+其中每個輸出 <span class="math inline">$y_i$</span> 都受到所有輸入向量的共同影響。</p>
+<p>此外，Self-Attention 與 FCN 可以交替疊加使用：Self-Attention 負責綜觀全域性、處理整個序列的資訊；而 FCN 則專注於處理特定位置的資訊。這種交替架構在深度學習發展中佔有舉足輕重的地位，最具代表性的里程碑便是由 Google 在論文《Attention Is All You Need》中所提出的 Transformer 架構。Transformer 將 Self-Attention 視為核心模組（如同變形金剛的「火種源」），將此技術發揚光大，確立了其在現代機器學習中的核心地位。</p>
+<p>具體而言，想像我們有一句包含 4 個單字的句子，傳統方法若使用大小為 2 的滑動視窗，每個單字只能看到自己和相鄰的一個單字，無法理解跨越整句的長距離依賴關係。改用 Self-Attention 後，當模型在處理句首的單字時，便能直接參照句尾的關鍵資訊，產出一個帶有全句上下文特徵的新向量，再交由後續的 FCN 進行深度運算。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於自注意力機制（Self-Attention）與傳統全連接網路（Fully Connected Network）的結合與運作方式，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=913" target="_blank">⏱ 15:13</a></small></p><ol type='A'><li>若想透過開大視窗來涵蓋整個長度不一的序列，不會增加任何運算量或過擬合風險</li><li>Self-Attention 每次僅能輸入一個向量，且輸出也固定為一個向量</li><li>Self-Attention 與全連接網路可以交替使用，前者負責處理整個序列的全局資訊，後者專注於處理特定位置的資訊</li><li>Google 的《Attention Is All You Need》論文首次發明瞭 Self-Attention 這個名詞與架構</li></ol><details><summary>看答案</summary><b>(C)</b> 根據課程內容，Self-Attention 與 FCN 可以交替使用，Self-Attention 負責處理整個 Sequence 的資訊，而 Fully Connected Network 則專注於處理某一個位置的資訊。選項 A 錯誤，因為開大視窗會導致引數暴增、運算量大且易過擬合；選項 B 錯誤，Self-Attention 會吃一整串 Sequence（輸入幾個向量就輸出幾個向量）；選項 D 錯誤，因為很多更早的 paper 就提出過類似架構（如 Self Matching），該篇 paper 是將其發揚光大。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T23:40:14</footer></body></html>

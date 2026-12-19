@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 2 章　詞彙表徵與序列資料的廣泛應用</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 2 章　詞彙表徵與序列資料的廣泛應用</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《【機器學習2021】自注意力機制 (Self-attention) (上) 講義大綱》第 2/7 章</p>
+</div>
+<h2>1. 詞彙表徵與序列資料的廣泛應用 <small><a href="https://youtu.be/hYdO9CscNes?t=65" target="_blank">⏱ 01:05</a></small></h2>
+<p><strong>本章要回答的問題</strong>：當模型的輸入變成數量與長度可變的一排向量時，文字、語音與圖結構等不同型別的真實資料，該如何有效地表示為一串向量？</p>
+<p><strong>直覺</strong>：這就像你在做圖神經網路研究或操作詐騙異質圖時，要把複雜的社群網路或分子結構轉成機器能讀懂的數值格式一樣；如果不小心把所有節點的特徵獨立看待，就會像在傳播學院裡只懂單一受眾分析卻忽略了整體輿論網路的脈絡一樣，完全抓不到資料之間的語義關聯（補充）。</p>
+<p><strong>正式說明</strong>：在處理真實世界的序列資料（Sequence Data）時，我們常需要將物件轉為向量集合（Vector Set）。以文字為例，最簡單的方法是獨熱編碼（One-hot Encoding），若詞彙表（Vocabulary）大小為 <span class="math inline">$V$</span>，則每個詞彙被表示為一個 <span class="math inline">$V$</span> 維的向量 <span class="math inline">$\mathbf{x} \in \mathbb{R}^V$</span>，其中只有一個維度為 1，其餘皆為 0（[01:35]）。然而，這種方法的數學內積恆常為零，無法捕捉詞與詞之間的語義相似度（[02:06]）。因此，我們改用詞向量表徵（Word Embedding），將每個詞彙對應到一個低維且帶有語義空間的稠密向量 <span class="math inline">$\mathbf{e} \in \mathbb{R}^d$</span>（其中 <span class="math inline">$d \ll V$</span>）（[02:39]）。對於語音訊號，則是利用長度 25 毫秒（ms）的視窗（Window）切割，並以 10 ms 的步幅（Stride）向右滑動，將連續音訊轉化為一連串的訊號幀向量（Frame）（[03:12]、[03:44]、[04:14]）。對於圖結構（Graph），無論是社群網路還是藥物發現（Drug Discovery）中的分子結構，每一個節點或原子（Atom）都可以透過其屬性或獨熱編碼轉化為向量，使得整個圖形最終也能被視為一排向量的集合（[05:16]、[05:46]、[06:19]）。</p>
+<p><strong>例子</strong>：假設我們有一段英文句子包含三個單詞「Apple」、「Bag」、「Cat」，若使用大小為 3 的詞彙表進行獨熱編碼，則「Apple」可表示為 <span class="math inline">$[1, 0, 0]^T$</span>、「Bag」為 <span class="math inline">$[0, 1, 0]^T$</span>、「Cat」為 <span class="math inline">$[0, 0, 1]^T$</span>（[01:35]、[02:06]）。而在一分鐘的語音訊號中，因每秒有 100 個向量，總共會產生 <span class="math inline">$100 \times 60 = 6000$</span> 個向量（[04:45]）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為獨熱編碼的內積能代表詞彙之間的相似程度，但實際上不同詞彙的獨熱向量彼此正交，無法看出如貓與狗都是動物的相近關係（[02:06]）。另一個常見誤解是認為語音視窗的大小和移動步幅可以隨意調整，但實際上這些超引數通常是前人經過無數實驗調校出來的最佳結果（[04:14]）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>文字、語音與圖結構等異質資料，皆可透過適當的轉換方法表示為長度可變的一排向量。</li>
+<li>獨熱編碼雖然直觀但缺乏語義資訊，詞向量表徵則能有效解決此侷限。</li>
+<li>語音訊號與圖結構資料透過時域切割或節點特徵化後，也能完美融入一排向量的輸入框架中。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於本章所提到的詞彙表徵方法，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=65" target="_blank">⏱ 01:05</a></small></p><ol type='A'><li>獨熱編碼可以完美地在向量空間中展現出不同詞彙之間的語義相似度。</li><li>詞向量表徵能讓相似的詞彙（例如貓與狗）在向量空間中聚集在較接近的位置。</li><li>語音訊號無法被轉化為向量集合，因為它的長度是連續且固定的。</li><li>圖結構中的每一個節點絕對不能使用獨熱編碼來表示原子或特徵。</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 (B) 正確，因為詞向量表徵（Word Embedding）能賦予向量語義資訊，使動物等相關詞彙聚集在一起（[02:39]）。選項 (A) 錯在獨熱編碼假設所有詞彙彼此無關且無法看出語義（[02:06]）。選項 (C) 錯在語音訊號透過視窗切割後正是以一排向量的形式呈現（[03:12]）。選項 (D) 錯在圖結構中的原子或節點在來源中確實可以使用獨熱向量來表示（[06:19]）。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:41:07</footer></body></html>

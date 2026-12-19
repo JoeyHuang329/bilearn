@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 2 章　編碼器與解碼器堆疊架構</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 2 章　編碼器與解碼器堆疊架構</h1><p class='src'>來源：<a href="https://arxiv.org/pdf/1706.03762" target="_blank">Attention Is All You Need</a></p><div class='sum'><p>《Transformer 模型的架構與自注意力機制解析》第 2/8 章</p>
+</div>
+<h2>1. 編碼器與解碼器堆疊架構 <small><a href="https://arxiv.org/pdf/1706.03762#page=3" target="_blank">⏱ p.3</a></small></h2>
+<p><strong>本章要回答的問題</strong>：如何透過堆疊多層次子網路來建構完整的編碼器與解碼器結構？</p>
+<p><strong>直覺</strong>：這就像是在建構一座異質圖神經網路（Graph Neural Network, GNN）的深層運算管線，每一層都會將節點特徵透過鄰居聚合進行更新（補充）。不過，GNN 的訊息傳遞通常是依賴圖的拓樸結構來傳遞，而這裡的編解碼器則是透過自我注意力機制與前饋網路進行全域特徵的非線性變換，因此不需要邊的索引來限制訊息流動（補充）。</p>
+<p><strong>正式說明</strong>：Transformer 的編碼器（Encoder）由 <span class="math inline">$N = 6$</span> 個相同的層堆疊而成，其中每一層包含兩個子層：一個是多頭自我注意力機制（Multi-Head Self-Attention），另一個是簡單的逐位置全連接前饋網路（Position-wise Feed-Forward Network）。在每個子層周圍，模型都採用了殘差連接（Residual Connection），隨後進行層正規化（Layer Normalization, LayerNorm） (p.3)。其數學表達式定義為：<div class="math inline">$$\text{LayerNorm}(x + \text{Sublayer}(x))$$</div> 其中 <span class="math inline">$x$</span> 表示子層的輸入向量，<span class="math inline">$\text{Sublayer}(x)$</span> 是由子層本身所實現的函數，為了讓殘差連接能夠順利相加，模型中所有的子層與嵌入層所產生的輸出維度皆固定為 <span class="math inline">$d_{\text{model}} = 512$</span> (p.3)。解碼器（Decoder）同樣由 <span class="math inline">$N = 6$</span> 個相同的層堆疊而成，但除了編碼器原有的兩個子層外，解碼器在兩者之間插入了第三個子層，用來對編碼器的輸出執行多頭注意力機制（即編碼器-解碼器注意力） (p.3)。此外，解碼器修改了自我注意力子層，透過遮罩（Masking）技術防止模型的位置去關注後續位置，結合輸出嵌入向右偏移一個位置的特性，確保位置 <span class="math inline">$i$</span> 的預測僅能依賴小於 <span class="math inline">$i$</span> 的已知輸出 (p.3)。</p>
+<p><strong>例子</strong>：假設輸入序列的特徵維度 <span class="math inline">$d_{\text{model}} = 512$</span>，當某個詞彙的嵌入向量 <span class="math inline">$x$</span> 通過編碼器某一層的子層後，輸出 <span class="math inline">$\text{Sublayer}(x)$</span> 的維度保持 512 維不變。接著將 <span class="math inline">$x$</span> 與 <span class="math inline">$\text{Sublayer}(x)$</span> 進行元素相加（Element-wise Addition），得到一個 512 維的新向量，最後再送入層正規化函數中調整均值與變異數，產出穩定的 512 維特徵表示供下一層使用（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為解碼器中的遮罩（Masking）是把整句話的所有未來資訊全部永久刪除，再也不參與訓練；但實際上它只是在訓練或推論時透過將注意力矩陣中對應未來非法連接的值設為 <span class="math inline">$-\infty$</span>，讓它們在經過 softmax 函數後機率歸零，從而保護自體迴歸（Auto-regressive）性質，避免作弊（補充）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>編碼器與解碼器皆由 <span class="math inline">$N = 6$</span> 個相同層堆疊而成，每個子層的輸出維度固定為 512。</li>
+<li>每個子層皆搭配殘差連接與層正規化以穩定深層網路訓練。</li>
+<li>解碼器額外包含編碼器-解碼器注意力子層，並透過遮罩機制確保自體迴歸性質。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在 Transformer 的編碼器與解碼器架構中，關於殘差連接（Residual Connection）與層正規化（Layer Normalization）的結合方式，下列敘述何者正確？</b> <small><a href="https://arxiv.org/pdf/1706.03762#page=3" target="_blank">⏱ p.3</a></small></p><ol type='A'><li>模型先對輸入進行層正規化後再相加殘差連接，即 Sublayer(LayerNorm(x)) + x</li><li>模型先將子層輸出與輸入相加進行殘差連接，隨後再對其結果進行層正規化，即 LayerNorm(x + Sublayer(x))</li><li>殘差連接僅應用於解碼器的第三個子層，編碼器則不需要任何殘差連接</li><li>為了容納不同長度的句子，每一層的輸出維度 d_model 會隨著層數遞增</li></ol><details><summary>看答案</summary><b>(B)</b> 正確答案是第二個選項，根據論文描述，每個子層的輸出計算方式為 LayerNorm(x + Sublayer(x))，即先做殘差連接相加再進行層正規化。第一個選項順序顛倒；第三個選項錯誤，因為編碼器與解碼器的所有子層周圍都有殘差連接；第四個選項錯誤，因為所有子層與嵌入層的輸出維度皆固定為 d_model = 512。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:42:20</footer></body></html>

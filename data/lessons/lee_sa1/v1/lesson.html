@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>自注意力機制 (Self-attention) (上) 講義</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>自注意力機制 (Self-attention) (上) 講義</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>本講義依據李宏毅老師機器學習 2021 年課程逐字稿編寫，專為具備基礎機器學習與線性代數背景的學習者設計。內容涵蓋類神經網路在處理可變長度序列輸入（如自然語言、語音訊號與圖結構）時面臨的挑戰，並詳細推導序列標註（Sequence Labeling）問題。核心深入探討自注意力機制（Self-Attention）的運作原理，包含 Query、Key、Value 的矩陣投影、注意力分數（Attention Score）計算，以及 Softmax 正規化與加權求和的完整數學與程式架構。</p>
+</div>
+<h2>1. 第一章：序列輸入與各類任務型態 <small><a href="https://youtu.be/hYdO9CscNes?t=0" target="_blank">⏱ 00:00</a></small></h2>
+<p>在處理許多真實世界的資料時，傳統機器學習模型接收固定長度向量輸入的假設會受到限制。因此，我們需要處理可變長度序列（Sequence）輸入的必要性。一個序列可以被視為一排向量的集合（Vector set），其長度會隨著輸入內容的不同而改變。常見的序列資料包含自然語言處理（Natural Language Processing）中的句子、語音訊號透過滑動視窗（Window）切分後的一連串影格（Frame），以及社群網路或化學分子等圖結構（Graph）。當模型接收這類序列輸入時，主要會面對三種主要的輸出型別：第一種是輸入與輸出長度相同，每一個輸入向量都有對應的標籤（Label），例如詞性標註（Part-of-Speech Tagging, POS tagging）；第二種是整個序列只需要輸出一個標籤，例如情感分析（Sentiment Analysis）或語者辨認；第三種則是機器必須自行決定輸出長度的序列到序列（Sequence-to-sequence）任務，如機器翻譯。數學上，若將輸入序列表示為 <span class="math inline">$X = (x_1, x_2, \dots, x_n)$</span>，其中每一個 <span class="math inline">$x_i$</span> 都是一個特徵向量，模型的任務就是學習一個對應函式 <span class="math inline">$f$</span> 來產生輸出 <span class="math inline">$Y$</span>。例如在第一種型別中，輸出可以表示為：</p>
+<div class="math block">
+$$Y = (y_1, y_2, \dots, y_n)$$
+</div>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>學習者已修過圖神經網路、線性代數與機器學習，對於向量空間、矩陣運算以及基本的監督式學習分類與迴歸任務已有扎實底子，因此能迅速理解向量集合與標籤對應的概念。此處的詞彙表示法如獨熱編碼（One-hot encoding）與詞嵌入（Word Embedding）在自然語言處理範疇中相當直觀，不需額外贅述。</p>
+</div>
+<h2>2. 第二章：序列標註與傳統全連接層的極限 <small><a href="https://youtu.be/hYdO9CscNes?t=725" target="_blank">⏱ 12:05</a></small></h2>
+<p>在機器學習的任務中，當我們的輸入與輸出數目相同時，這種型別的問題被稱為<strong>序列標註（Sequence Labeling）</strong>。在序列標註任務中，我們必須為序列中的每一個向量（Vector）都給出一個對應的標籤（Label）。</p>
+<p>面對序列標註，一個最直覺的想法就是採用傳統的**全連接網路（Fully Connected Network, FCN）**來「各個擊破」。也就是不管輸入是否為一個序列，把每一個向量分別獨立輸入到 FCN 中，根據是要做迴歸（Regression）或是分類（Classification）來產生對應的輸出。其數學映射可以簡單表示為：
+<div class="math inline">$$\hat{y}_t = f(x_t)$$</div>
+其中 <span class="math inline">$x_t$</span> 是時間步 <span class="math inline">$t$</span> 的輸入向量，<span class="math inline">$f$</span> 代表 FCN 的權重與激活函數運算，<span class="math inline">$\hat{y}_t$</span> 則是對應的輸出標籤。</p>
+<p>然而，這種作法有嚴重的結構性缺陷。假設我們遇到一個詞性標註（Part-of-Speech Tagging）的句子：「I saw a saw」，句中的第一個「saw」是動詞，第二個「saw」是名詞。對標準的 FCN 而言，由於輸入的向量完全一模一樣，它沒有任何機制去區分這兩個相同的詞在句子中所扮演的不同角色，因此面對相同的輸入，它一定會吐出相同的輸出，導致模型感到困惑。</p>
+<p>為了克服這個缺陷，直覺的做法是讓 FCN 考慮**上下文（Context）**的資訊。我們不再只看單一向量，而是把目標向量與其前後相鄰的幾個向量串接（Concatenate）起來，一起丟進 FCN 裡面。例如在語音處理的作業中，助教可能會讓模型看目前畫格（Frame）的前面 5 個加上後面 5 個，總共 11 個 frame 來決定它的音標。這樣的作法賦予了模型一個有限大小的視窗（Window）來捕捉鄰近資訊。然而，這種基於固定視窗大小的方法依然存在極限：如果我們面臨的任務不是看一個區域的 window 就能解決，而是必須考慮一整個長序列的全局資訊時，傳統全連接層與視窗限制就會顯得力不從心。</p>
+
+<h2>3. 第三章：自注意力機制的引入與 Transformer 脈絡 <small><a href="https://youtu.be/hYdO9CscNes?t=913" target="_blank">⏱ 15:13</a></small></h2>
+<p>在處理可變長度序列資料時，傳統方法若想突破區域視窗（Window）的限制，直覺上可能會嘗試將視窗開到最大，企圖涵蓋整個序列。然而，這會導致全連線網路（Fully Connected Network, FCN）的引數量暴增、運算量過大，且極易產生過擬合（Overfitting）。為瞭解決這個結構性缺陷，我們引入了自注意力機制（Self-Attention）。</p>
+<p>自注意力機制的運作核心，在於它能夠「一次性考慮整個序列」的資訊。假設我們輸入 <span class="math inline">$N$</span> 個向量，Self-Attention 就會輸出 <span class="math inline">$N$</span> 個對應的向量。每一個輸出向量都不再只受限於區域性視窗，而是融合了全域性序列的上下文資訊。這些包含了全域性視野的向量隨後可以再被送入 FCN 中，用來決定對應的類別或數值。數學上，若將輸入序列表示為矩陣 <span class="math inline">$X = [x_1, x_2, \dots, x_N]$</span>，Self-Attention 的運作可形式化為一個對映函式 <span class="math inline">$f_{\text{SA}}$</span>：
+<div class="math inline">$$[y_1, y_2, \dots, y_N] = f_{\text{SA}}(x_1, x_2, \dots, x_N)$$</div>
+其中每個輸出 <span class="math inline">$y_i$</span> 都受到所有輸入向量的共同影響。</p>
+<p>此外，Self-Attention 與 FCN 可以交替疊加使用：Self-Attention 負責綜觀全域性、處理整個序列的資訊；而 FCN 則專注於處理特定位置的資訊。這種交替架構在深度學習發展中佔有舉足輕重的地位，最具代表性的里程碑便是由 Google 在論文《Attention Is All You Need》中所提出的 Transformer 架構。Transformer 將 Self-Attention 視為核心模組（如同變形金剛的「火種源」），將此技術發揚光大，確立了其在現代機器學習中的核心地位。</p>
+<p>具體而言，想像我們有一句包含 4 個單字的句子，傳統方法若使用大小為 2 的滑動視窗，每個單字只能看到自己和相鄰的一個單字，無法理解跨越整句的長距離依賴關係。改用 Self-Attention 後，當模型在處理句首的單字時，便能直接參照句尾的關鍵資訊，產出一個帶有全句上下文特徵的新向量，再交由後續的 FCN 進行深度運算。</p>
+
+<h2>4. 第四章：計算關聯性：Query 與 Key 的內積 <small><a href="https://youtu.be/hYdO9CscNes?t=1164" target="_blank">⏱ 19:24</a></small></h2>
+<p>在自注意力機制（Self-Attention）中，為了讓模型在處理某個特定向量（例如代表當前關注物件的輸入 <span class="math inline">$a^i$</span>）時，能夠自動找出序列中哪些部分與它最相關，我們需要一套計算關聯程度的機制。這個由兩個輸入向量計算出關聯數值的方法，就是透過計算注意力分數（Attention Score，記作 <span class="math inline">$\alpha$</span>）來達成。</p>
+<p>正式來說，最常見且被廣泛應用於 Transformer 架構中的做法是利用點積（Dot-product，語音轉錄中常譯為「達誇檔」或「大發達」）。當我們想要計算某個向量與其他向量的關聯時，會先將輸入向量分別乘上不同的權重矩陣進行線性轉換。具體而言，我們將用來發出查詢的向量乘上矩陣 <span class="math inline">$W^Q$</span> 得到查詢向量，稱為 Query（<span class="math inline">$q$</span>）；而將被比較、等待被檢索的向量乘上矩陣 <span class="math inline">$W^K$</span> 得到鍵值向量，稱為 Key（<span class="math inline">$k$</span>）。公式表示如下：
+<div class="math inline">$$q = a^i W^Q$$</div>
+<div class="math inline">$$k = a^j W^K$$</div>
+接著，我們將 Query 與 Key 進行內積（Inner Product），也就是將兩者做對應元素的相乘後相加，產生的純量（Scalar）即為注意力分數 <span class="math inline">$\alpha$</span>：
+<div class="math inline">$$\alpha_{i, j} = q_i \cdot k_j$$</div></p>
+<p>舉例來說，假設我們想知道序列中的第一個向量 <span class="math inline">$a^1$</span> 與其他向量（包含 <span class="math inline">$a^1$</span> 自身以及 <span class="math inline">$a^2, a^3, a^4$</span>）的關聯性。我們先將 <span class="math inline">$a^1$</span> 乘上 <span class="math inline">$W^Q$</span> 得到 Query 向量 <span class="math inline">$Q^1$</span>；接著將 <span class="math inline">$a^2, a^3, a^4$</span> 分別乘上 <span class="math inline">$W^K$</span> 得到對應的 Key 向量 <span class="math inline">$K^2, K^3, K^4$</span>（實作上 <span class="math inline">$a^1$</span> 也會乘 <span class="math inline">$W^K$</span> 得到 <span class="math inline">$K^1$</span> 以計算自己與自己的關聯）。最後，將 <span class="math inline">$Q^1$</span> 分別與 <span class="math inline">$K^1, K^2, K^3, K^4$</span> 進行內積運算，就能夠得到 <span class="math inline">$\alpha_{1,1}$</span>、<span class="math inline">$\alpha_{1,2}$</span>、<span class="math inline">$\alpha_{1,3}$</span> 與 <span class="math inline">$\alpha_{1,4}$</span> 這四個注意力分數，代表 <span class="math inline">$a^1$</span> 與序列中各個位置之間的關聯程度。</p>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>學習者已修過線性代數，對於矩陣乘法、向量內積（Inner Product）與純量（Scalar）等概念具備扎實基礎，因此能直接理解 Query 與 Key 透過矩陣轉換與點積計算關聯性的數學操作。</p>
+</div>
+<h2>5. 第五章：Softmax 正規化與注意力權重 <small><a href="https://youtu.be/hYdO9CscNes?t=1538" target="_blank">⏱ 25:38</a></small></h2>
+<p>在上一章我們透過查詢向量（Query）與鍵向量（Key）的內積計算出了原始的關聯分數（Attention Score）。然而，這些直接計算出來的分數在範圍與尺度上可能不太適合直接拿來做加權求和。因此，本章的核心目的便是探討如何將這些分數進行正規化，轉換成具備機率分佈特性的注意力權重（Attention Weight）。</p>
+<p>具體而言，最常見的做法是使用 Softmax 函數。如同多分類問題中的用法一樣，我們將每個原始分數 <span class="math inline">$\alpha$</span> 取指數（Exponential），接著將所有的指數值加總起來進行正規化（Normalize），藉此得到一排經過正規化後的注意力權重 <span class="math inline">$\alpha&#x27;$</span>。用數學式來表示，若我們有一組分數 <span class="math inline">$\alpha_1, \alpha_2, \dots, \alpha_n$</span>，經過 Softmax 轉換後的第 <span class="math inline">$i$</span> 個權重 <span class="math inline">$\alpha_i&#x27;$</span> 可以寫為：</p>
+<div class="math block">
+$$\alpha_i&#x27; = \frac{\exp(\alpha_i)}{\sum_{j} \exp(\alpha_j)}$$
+</div>
+<p>透過這個步驟，所有的注意力權重皆會大於零，且其總和會等於 <span class="math inline">$1$</span>，非常適合用於後續的加權求和計算。</p>
+<p>然而，這並不意味著 Softmax 是唯一的選擇。在實際的模型設計中，這裡所使用的激勵函數（Activation Function）其實具有高度的彈性。你未必要使用 Softmax，甚至有人嘗試過使用 ReLU 等其他激勵函數，實驗結果顯示有時效果甚至比 Softmax 還要好一點。這代表我們可以使用任何高興使用的激勵函數來處理這些分數，Softmax 只是其中最常見的一種標準作法。</p>
+<p>為了更具體地理解這個過程，想像我們計算出某個詞與序列中其他三個詞的原始關聯分數分別為 <span class="math inline">$2.0$</span>、<span class="math inline">$1.0$</span> 與 <span class="math inline">$0.0$</span>。如果我們套用 Softmax 進行正規化，首先會對這些數值取指數得到 <span class="math inline">$e^2 \approx 7.39$</span>、<span class="math inline">$e^1 \approx 2.72$</span> 以及 <span class="math inline">$e^0 = 1$</span>。接著將這三者相加得到總和 <span class="math inline">$7.39 + 2.72 + 1 = 11.11$</span>。最後將各自的指數值除以總和，便能得到大約 <span class="math inline">$0.665$</span>、<span class="math inline">$0.245$</span> 與 <span class="math inline">$0.090$</span> 的注意力權重。這些權重明確地指出了該詞與序列中其他各部分之間的相對重要程度。</p>
+
+<h2>6. 第六章：萃取重要資訊：Value 向量的加權求和 <small><a href="https://youtu.be/hYdO9CscNes?t=1600" target="_blank">⏱ 26:40</a></small></h2>
+<p>在前面幾個章節中，我們已經透過 Query 與 Key 的內積計算出注意力分數（Attention Score），並藉由 Softmax 正規化得到了代表關聯程度的注意力權重（Attention Weight）。在本章中，我們要進入最後一步：如何利用這些權重來萃取序列中的重要資訊。直覺來說，當我們知道了某個位置與其他所有位置的關聯性之後，我們就希望根據這些關聯性的大小，把真正重要的資訊「抓出來」融合成一個新的向量。</p>
+<p>為了達到這個目的，模型會將原本的輸入向量透過線性轉換矩陣 <span class="math inline">$W^V$</span> 投影成一組新的向量，稱之為 Value 向量。正式來說，對於輸入序列中的每一個元素，我們都會計算其對應的 Value 向量 <span class="math inline">$V^i$</span>。接著，我們將這些 Value 向量根據前面步驟算出的注意力權重 <span class="math inline">$\alpha_{i, j}$</span>（即詞彙 <span class="math inline">$i$</span> 對詞彙 <span class="math inline">$j$</span> 的注意力分數）進行加權求和（Weighted Sum），藉此產出融合了全局序列資訊的輸出向量 <span class="math inline">$b^i$</span>。</p>
+<p>數學上，輸出向量 <span class="math inline">$b^i$</span> 的計算方式可以表示為：</p>
+<div class="math block">
+$$b^i = \sum_{j} \alpha_{i, j} V^j$$
+</div>
+<p>其中 <span class="math inline">$\alpha_{i, j}$</span> 代表第 <span class="math inline">$i$</span> 個元素對第 <span class="math inline">$j$</span> 個元素的注意力權重，而 <span class="math inline">$V^j$</span> 則是第 <span class="math inline">$j$</span> 個元素的 Value 向量。透過這個加權總結的過程，如果某個向量 <span class="math inline">$V^j$</span> 與當前目標的關聯性極高（亦即其注意力分數 <span class="math inline">$\alpha_{i, j}$</span> 很大），那麼它在加權求和後的結果中就會佔據主導地位（Dominate），使得最終產出的輸出向量 <span class="math inline">$b^i$</span> 會比較接近該 Value 向量。</p>
+<p>舉一個具體的例子：假設我們在處理句子「我 喜歡 機器 學習」，當我們在計算第一個詞「我」（對應 <span class="math inline">$i=1$</span>）的輸出向量 <span class="math inline">$b^1$</span> 時，模型透過注意力權重發現「我」與「喜歡」的關聯最強（<span class="math inline">$\alpha_{1, 2}$</span> 值最大），而與「機器」和「學習」的關聯較弱。此時，我們將每個詞的 Value 向量（<span class="math inline">$V^1, V^2, V^3, V^4$</span>）分別乘上對應的注意力權重 <span class="math inline">$\alpha_{1, j}$</span> 並相加。因為 <span class="math inline">$\alpha_{1, 2}$</span> 最大，相加後的結果 <span class="math inline">$b^1$</span> 將會大幅度地受到 <span class="math inline">$V^2$</span>（即「喜歡」這個詞的 Value 向量）的影響，成功萃取出對當前詞彙最具代表性的全局上下文資訊。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+<tr><td>Sequence</td><td>序列</td><td>一組依序排列的向量集合，長度可隨樣本改變，常見於文字、語音與圖結構。</td></tr>
+<tr><td>Sequence Labeling</td><td>序列標註</td><td>輸入與輸出長度相同的任務型態，序列中的每一個向量都需要對應產生一個標籤。</td></tr>
+<tr><td>One-hot Encoding</td><td>獨熱編碼</td><td>用長度等於詞彙總數的向量來表示詞彙，僅在對應索引處為 1，其餘為 0。</td></tr>
+<tr><td>Word Embedding</td><td>詞嵌入</td><td>將詞彙對應到低維度密集向量的方法，能捕捉詞彙之間的語義與相似度資訊。</td></tr>
+<tr><td>Frame</td><td>影格／訊號片段</td><td>語音處理中對一小段時間窗格（如 25ms）內聲音訊號所萃取出的特徵向量。</td></tr>
+<tr><td>Graph</td><td>圖</td><td>由節點與邊組成的資料結構，可用於表示社交網路、分子結構等關聯數據。</td></tr>
+<tr><td>POS Tagging</td><td>詞性標註</td><td>自然語言處理任務，要求機器自動辨識並標註句子中每一個詞彙的詞性（如名詞、動詞）。</td></tr>
+<tr><td>Sentiment Analysis</td><td>情感分析</td><td>給定一整段文字序列，輸出單一標籤以判斷該文字屬於正面或負面情緒的任務。</td></tr>
+<tr><td>Sequence-to-Sequence</td><td>序列對序列</td><td>輸入與輸出長度皆可變且不相等的機器學習任務，常見於機器翻譯與語音辨識。</td></tr>
+<tr><td>Fully Connected Network</td><td>全連接網路</td><td>每一層的每個神經元都與上一層所有神經元相連的神經網路基本架構。</td></tr>
+<tr><td>Self-Attention</td><td>自注意力機制</td><td>允許模型在處理序列時，自動計算序列內部各個元素之間關聯性的神經網路模組。</td></tr>
+<tr><td>Transformer</td><td>變形金剛模型</td><td>以自注意力機制為核心、由 Google 提出並在自然語言處理領域取得巨大成功的深度學習架構。</td></tr>
+<tr><td>Query</td><td>查詢向量</td><td>自注意力機制中用來與其他向量的 Key 進行匹配、尋找相關資訊的向量（由輸入乘上矩陣 <span class="math inline">$W^q$</span> 得到）。</td></tr>
+<tr><td>Key</td><td>鍵向量</td><td>自注意力機制中用來被 Query 匹配、計算相關分數的向量（由輸入乘上矩陣 <span class="math inline">$W^k$</span> 得到）。</td></tr>
+<tr><td>Value</td><td>值向量</td><td>自注意力機制中包含實際內容、將在計算注意力權重後進行加權求和的向量（由輸入乘上矩陣 <span class="math inline">$W^v$</span> 得到）。</td></tr>
+<tr><td>Attention Score</td><td>注意力分數</td><td>衡量兩個向量之間關聯程度的數值，通常透過 Query 與 Key 做點積運算而得。</td></tr>
+<tr><td>Softmax</td><td>指數歸一化函數</td><td>將一組數值轉換為總和為 1 的機率分佈函數，常用於分類與注意力權重的正規化。</td></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在機器學習處理可變長度序列的任務中，關於三種主要的輸出型別，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=0" target="_blank">⏱ 00:00</a></small></p><ol type='A'><li>情感分析（Sentiment Analysis）屬於第一種輸出型別，每一個輸入的詞彙都需要有一個對應的正負面標籤。</li><li>詞性標註（POS tagging）屬於第一種輸出型別，其輸入的向量數目與輸出的標籤數目相同。</li><li>機器翻譯屬於第二種輸出型別，整段輸入文字只需要輸出一個總結性的標籤。</li><li>語音辨識的最終任務通常屬於第二種輸出型別，即給定一整段聲音訊號輸出單一類別。</li></ol><details><summary>看答案</summary><b>(B)</b> 第一種輸出型別的特點是每一個輸入向量都有一個對應的 label，且輸入與輸出的長度相同。詞性標註（POS tagging）正是給定一句話中的每一個詞彙（對應一排向量），並讓機器對每一個詞彙輸出對應的詞性（名詞、動詞等），因此輸入與輸出數目相同，屬於第一型。選項 A 的情感分析是給一整個句子輸出一個 label（正負面），屬於第二型；選項 C 與 D 的機器翻譯與完整的語音辨識涉及長度可能不同的轉換，屬於需要機器自行決定輸出長度的第三型（Sequence-to-sequence）。</details>
+<p><b>2. 關於使用傳統全連接層（Fully Connected Network）來處理序列標註（Sequence Labeling）任務，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=725" target="_blank">⏱ 12:05</a></small></p><ol type='A'><li>如果將單一向量各自獨立輸入全連接層，模型可以完美區分句子中完全相同但詞性不同的字詞。</li><li>為了讓全連接層考慮上下文，可以將目標向量與前後相鄰的向量串接（Concatenate）成一個視窗（Window）輸入。</li><li>基於固定大小視窗的傳統方法，足以應付所有必須考慮一整個長序列全局資訊的複雜任務。</li><li>序列標註任務指的是輸入與輸出數目不相等的機器學習問題。</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 (B) 正確，因為課程中提到若要讓 FCN 考慮上下文，可以把目標向量與前後幾個向量串接起來一起丟入 FCN（如看前後各 5 個，共 11 個）。選項 (A) 錯誤，因為單獨輸入相同字詞會導致 FCN 無法區分不同詞性；選項 (C) 錯誤，視窗方法有其極限，無法解決必須考慮一整個長序列的任務；選項 (D) 錯誤，序列標註是指輸入與輸出數目一樣多的狀況。</details>
+<p><b>3. 關於自注意力機制（Self-Attention）與傳統全連接網路（Fully Connected Network）的結合與運作方式，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=913" target="_blank">⏱ 15:13</a></small></p><ol type='A'><li>若想透過開大視窗來涵蓋整個長度不一的序列，不會增加任何運算量或過擬合風險</li><li>Self-Attention 每次僅能輸入一個向量，且輸出也固定為一個向量</li><li>Self-Attention 與全連接網路可以交替使用，前者負責處理整個序列的全局資訊，後者專注於處理特定位置的資訊</li><li>Google 的《Attention Is All You Need》論文首次發明瞭 Self-Attention 這個名詞與架構</li></ol><details><summary>看答案</summary><b>(C)</b> 根據課程內容，Self-Attention 與 FCN 可以交替使用，Self-Attention 負責處理整個 Sequence 的資訊，而 Fully Connected Network 則專注於處理某一個位置的資訊。選項 A 錯誤，因為開大視窗會導致引數暴增、運算量大且易過擬合；選項 B 錯誤，Self-Attention 會吃一整串 Sequence（輸入幾個向量就輸出幾個向量）；選項 D 錯誤，因為很多更早的 paper 就提出過類似架構（如 Self Matching），該篇 paper 是將其發揚光大。</details>
+<p><b>4. 在計算自注意力機制（Self-Attention）的注意力分數（Attention Score）時，最常見的做法是將輸入向量分別轉換為什麼樣的向量並進行何種數學運算？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1164" target="_blank">⏱ 19:24</a></small></p><ol type='A'><li>將輸入分別轉換為 Query 與 Value 向量，並進行向量加法運算</li><li>將輸入分別轉換為 Query 與 Key 向量，並進行內積（Dot-product）運算</li><li>將輸入分別轉換為 Key 與 Value 向量，並進行外積運算</li><li>將輸入直接與序列中所有向量進行全連接層的非線性激活函數轉換</li></ol><details><summary>看答案</summary><b>(B)</b> 根據課程內容，計算 Attention Score 時最常見且用於 Transformer 的做法，是將輸入向量分別乘上 <span class="math inline">$W^Q$</span> 與 <span class="math inline">$W^K$</span> 得到 Query（<span class="math inline">$q$</span>）與 Key（<span class="math inline">$k$</span>）向量，再將它們進行點積（Inner Product / Dot-product）來計算彼此的關聯程度。</details>
+<p><b>5. 關於自注意力機制中對注意力分數（Attention Score）進行正規化的過程，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1538" target="_blank">⏱ 25:38</a></small></p><ol type='A'><li>一定要使用 Softmax 函數，因為它是數學上唯一被證明有效的激勵函數</li><li>Softmax 輸出的一排權重總和不一定為 1，但數值必定大於 0</li><li>除了最常見的 Softmax 之外，也可以嘗試使用 ReLU 等其他激勵函數來處理這些分數</li><li>正規化的主要目的是將分數轉換為負數，以便在後續步驟中抑制不重要的資訊</li></ol><details><summary>看答案</summary><b>(C)</b> 根據課程內容，雖然 Softmax 是最常見的選擇，但這邊使用的激勵函數（Activation Function）並沒有強制限制，你不一定要用 Softmax，甚至有人嘗試過使用 ReLU 等其他函數且效果也不錯，因此選項三為正確敘述。</details>
+<p><b>6. 在自注意力機制（Self-Attention）中，最後要如何利用注意力權重（Attention Weight）來產出融合全局資訊的輸出向量？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1600" target="_blank">⏱ 26:40</a></small></p><ol type='A'><li>將所有輸入向量直接相加後再乘上注意力權重</li><li>將 Value 向量根據注意力權重進行加權求和（Weighted Sum）</li><li>將 Query 向量與 Key 向量相乘後取平均</li><li>透過 Softmax 將所有 Value 向量進行正規化</li></ol><details><summary>看答案</summary><b>(B)</b> 根據本章內容，當我們透過 Query 和 Key 得到注意力權重（Alpha）後，會將每一個輸入向量轉換得到的 Value 向量（<span class="math inline">$V$</span>）乘上對應的注意力權重，並將它們加起來（Weighted Sum），藉此萃取序列中的重要資訊並產出輸出向量 <span class="math inline">$b$</span>。</details>
+<h2>延伸閱讀</h2><ul><li>Attention Is All You Need (Vaswani et al., 2017)</li><li>Deep Learning for NLP and Speech Processing Lecture Notes</li></ul>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T23:40:14</footer></body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 2 章　黑盒搜尋測驗與經典 O(N) 複雜度界限</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 2 章　黑盒搜尋測驗與經典 O(N) 複雜度界限</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 2/9 章</p>
+</div>
+<h2>1. 黑盒搜尋測驗與經典 O(N) 複雜度界限 <small><a href="https://youtu.be/RQWpF2Gb-gU?t=65" target="_blank">⏱ 01:05</a></small></h2>
+<h3>直覺說明</h3>
+<p>在經典計算的世界中，如果我們面臨一個無法解析內部邏輯的「黑盒驗證函數（Mystery Function）」，目標是從廣大的可能性中找出唯一能觸發特定條件的「目標金鑰（Secret Key）」，我們能採取的最佳策略只有「猜測與驗證（Guess and Check）」。這就如同在一座巨大草堆中搜尋一把特定形狀的針，除了逐一抽查每個位置外，別無捷徑。幸運時可能前幾次就找到，運氣差時則需檢驗到最後一個。</p>
+<h3>正式定義與時間複雜度推導</h3>
+<p>假設搜尋空間包含 <span class="math inline">$N$</span> 個可能的候選值。在經典電腦上進行逐一驗證時，平均所需的嘗試次數為：
+<div class="math inline">$$\text{Average Attempts} = \frac{N}{2}$$</div></p>
+<p>在計算機科學中，我們關注的是演算法執行時間隨資料規模增長時的「漸進刻度行為（Scaling behavior）」，並以「大 <span class="math inline">$O$</span> 記號（Big-O Notation）」來表示時間複雜度。大 <span class="math inline">$O$</span> 記號會忽略固定常數（如 <span class="math inline">$\frac{1}{2}$</span>）以及成長速度較慢的次要項，僅保留決定增長趨勢的核心因子。因此，經典黑盒搜尋的時間複雜度刻畫為：
+<div class="math inline">$$T_{\text{classical}}(N) = O(N)$$</div></p>
+<p>這代表執行時間與資料規模 <span class="math inline">$N$</span> 呈線性正比關係。若搜尋空間擴大 10 倍（即 <span class="math inline">$N \to 10N$</span>），尋找金鑰所需的平均執行時間也會恰好增加 10 倍。</p>
+<p>大眾常對量子計算產生直覺迷思，誤以為量子電腦能達到 <span class="math inline">$O(1)$</span> 的複雜度——即無論 <span class="math inline">$N$</span> 多大都能在常數時間內完成搜尋。這種誤解源於流行科普將「量子疊加態」過度簡化，暗示量子電腦能「同時對所有 <span class="math inline">$N$</span> 個輸入進行平行運算並瞬間輸出答案」。另一種常見的錯誤直覺則是認為量子計算能帶來「指數加速（Exponential Speedup）」，從而將時間複雜度誤判為 <span class="math inline">$O(\log N)$</span>（即規模擴大 10 倍時，時間僅增加固定的常數增量）。</p>
+<h3>具體例子</h3>
+<p>假設我們要破解一個擁有 <span class="math inline">$N = 10^6$</span>（一百萬）種可能組合的數位密碼鎖，且鎖具僅回傳「正確/錯誤」。
+在經典電腦的 <span class="math inline">$O(N)$</span> 限制下，平均需要呼叫該驗證黑盒：
+<div class="math inline">$$\frac{10^6}{2} = 500,000\text{ 次}$$</div>
+若密碼長度增加導致搜尋空間擴大 10 倍至 <span class="math inline">$N = 10^7$</span>，平均測試次數將線性增加至 <span class="math inline">$5,000,000$</span> 次。這種耗時隨規模呈比例擴張的特徵，即為經典 <span class="math inline">$O(N)$</span> 複雜度的本質限制。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在經典黑盒搜尋問題中，關於時間複雜度 <span class="math inline">$O(N)$</span> 與大眾對量子加速迷思的描述，下列何者正確？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=65" target="_blank">⏱ 01:05</a></small></p><ol type='A'><li>經典搜尋平均需要 <span class="math inline">$N/2$</span> 次嘗試，因此在大 <span class="math inline">$O$</span> 記號下嚴格記為 <span class="math inline">$O(\frac{1}{2}N)$</span>。</li><li>大眾常誤以為量子搜尋複雜度為 <span class="math inline">$O(1)$</span>，主因是誤信了「將所有可能性放入疊加態進行平行運算即可瞬間揭曉答案」的科普簡化。</li><li>若搜尋空間 <span class="math inline">$N$</span> 擴大 10 倍，在 <span class="math inline">$O(\log N)$</span> 的複雜度下，執行時間也會隨之擴大 10 倍。</li><li>經典電腦若使用最優化的猜測演算法，能將無結構黑盒搜尋的時間複雜度降至 <span class="math inline">$O(\log N)$</span>。</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 1 正確：來源指出 <span class="math inline">$O(1)$</span> 是大眾最常選的錯誤答案，源於流行科普將量子疊加簡化為「同時對所有位元串平行運算並直接產出答案」的誤導性描述。選項 0 錯誤，Big-O 會忽略常數 <span class="math inline">$\frac{1}{2}$</span>；選項 2 錯誤，<span class="math inline">$O(\log N)$</span> 規模擴大 10 倍時時間僅增加常數加法量而非 10 倍；選項 4 錯誤，經典無結構黑盒搜尋的最優策略僅能達到 <span class="math inline">$O(N)$</span>。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

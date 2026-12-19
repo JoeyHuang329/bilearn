@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 7 章　Grover 演算法核心：經典邏輯閘到量子 Oracle 的轉譯</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 7 章　Grover 演算法核心：經典邏輯閘到量子 Oracle 的轉譯</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 7/9 章</p>
+</div>
+<h2>1. Grover 演算法核心：經典邏輯閘到量子 Oracle 的轉譯 <small><a href="https://youtu.be/RQWpF2Gb-gU?t=1101" target="_blank">⏱ 18:21</a></small></h2>
+<p>在 NP 問題中，尋找解答往往非常困難，但驗證解答卻十分迅速。Grover 演算法的核心直觀，正是將這種經典的快速驗證邏輯，轉化為量子電腦能夠處理的幾何操作。直觀來說，演算法一開始會將量子態初始化為所有可能解答的等權重疊加態（Superposition）。接著，利用一個稱為量子 Oracle（Quantum Oracle）的運算元對目標解（Secret Key）進行「標記」。雖然單純翻轉振幅的正負號或相位反轉（Sign Flip）並不會直接改變該狀態被測量到的機率（因為機率正比於振幅模長的平方），但它改變了態向量在空間中的幾何方向，為後續的振幅放大奠定了基礎。</p>
+<p>正式而言，假設有一個由經典邏輯閘（Logic Gates）構成的驗證函式 <span class="math inline">$f: \{0, 1\}^n \to \{0, 1\}$</span>，當輸入 <span class="math inline">$x$</span> 為正確解答時 <span class="math inline">$f(x) = 1$</span>，否則 <span class="math inline">$f(x) = 0$</span>。Grover 證明任何經典邏輯閘組合皆可轉譯為等價的量子運算元。當此量子 Oracle <span class="math inline">$O$</span> 作用於純態（Pure State） <span class="math inline">$|x\rangle$</span> 時，其數學表示式為：
+<div class="math inline">$$O |x\rangle = (-1)^{f(x)} |x\rangle$$</div></p>
+<p>具體作用規則如下：</p>
+<ul>
+<li>若 <span class="math inline">$f(x) = 1$</span>，則 <span class="math inline">$O |x\rangle = -|x\rangle$</span>（相位反轉）。</li>
+<li>若 <span class="math inline">$f(x) = 0$</span>，則 <span class="math inline">$O |x\rangle = |x\rangle$</span>（保持不變）。</li>
+</ul>
+<p>根據量子運算元的線性（Linearity）特徵，當 Oracle 作用於任意疊加態 <span class="math inline">$\sum_x c_x |x\rangle$</span> 時，將只對觸發經典驗證函式為 1 的分量進行正負號翻轉：
+<div class="math inline">$$O \left( \sum_x c_x |x\rangle \right) = \sum_x (-1)^{f(x)} c_x |x\rangle$$</div></p>
+<p>以一個簡單的三維狀態空間為例，假設系統包含三個狀態 <span class="math inline">$|0\rangle, |1\rangle, |2\rangle$</span>，其中秘密金鑰為 <span class="math inline">$|1\rangle$</span>（即 <span class="math inline">$f(1)=1$</span> 且 <span class="math inline">$f(0)=f(2)=0$</span>）。系統初始透過 Hadamard 閘建立等權重疊加態 <span class="math inline">$|B\rangle = \frac{1}{\sqrt{3}}|0\rangle + \frac{1}{\sqrt{3}}|1\rangle + \frac{1}{\sqrt{3}}|2\rangle$</span>。當量子 Oracle 作用於此態向量時，結果變為：
+<div class="math inline">$$O |B\rangle = \frac{1}{\sqrt{3}}|0\rangle - \frac{1}{\sqrt{3}}|1\rangle + \frac{1}{\sqrt{3}}|2\rangle$$</div>
+可以看到，目標解 <span class="math inline">$|1\rangle$</span> 的振幅分量被成功反轉正負號，完成了量子 Oracle 對解答的資訊編碼。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 將 NP 問題的經典驗證邏輯閘轉譯為量子 Oracle 後，當該 Oracle 作用於量子疊加態向量時，會產生什麼直接效果？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=1101" target="_blank">⏱ 18:21</a></small></p><ol type='A'><li>直接將非目標解答的分量振幅消除為 0</li><li>立即放大目標解答的測量機率至接近 100%</li><li>保持各分量機率大小不變，僅將符合驗證條件 <span class="math inline">$f(x)=1$</span> 的目標態分量進行相位反轉（Sign Flip）</li><li>將目標態的相位旋轉 <span class="math inline">$90^\circ$</span>，使其分量變為純虛數</li></ol><details><summary>看答案</summary><b>(C)</b> 量子 Oracle 的數學定義為 <span class="math inline">$O|x\rangle = (-1)^{f(x)}|x\rangle$</span>。當作用於疊加態時，它只會將符合 <span class="math inline">$f(x)=1$</span> 的目標解答態之分量乘以 <span class="math inline">$-1$</span>（相位反轉），而模長平方（即測量機率）在單純經過 Oracle 作用後並不會改變，需要搭配後續的幾何反射操作才能放大機率。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

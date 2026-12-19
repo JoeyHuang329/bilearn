@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 1 章　第一章：序列輸入與各類任務型態</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 1 章　第一章：序列輸入與各類任務型態</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《自注意力機制 (Self-attention) (上) 講義》第 1/6 章</p>
+</div>
+<h2>1. 第一章：序列輸入與各類任務型態 <small><a href="https://youtu.be/hYdO9CscNes?t=0" target="_blank">⏱ 00:00</a></small></h2>
+<p>在處理許多真實世界的資料時，傳統機器學習模型接收固定長度向量輸入的假設會受到限制。因此，我們需要處理可變長度序列（Sequence）輸入的必要性。一個序列可以被視為一排向量的集合（Vector set），其長度會隨著輸入內容的不同而改變。常見的序列資料包含自然語言處理（Natural Language Processing）中的句子、語音訊號透過滑動視窗（Window）切分後的一連串影格（Frame），以及社群網路或化學分子等圖結構（Graph）。當模型接收這類序列輸入時，主要會面對三種主要的輸出型別：第一種是輸入與輸出長度相同，每一個輸入向量都有對應的標籤（Label），例如詞性標註（Part-of-Speech Tagging, POS tagging）；第二種是整個序列只需要輸出一個標籤，例如情感分析（Sentiment Analysis）或語者辨認；第三種則是機器必須自行決定輸出長度的序列到序列（Sequence-to-sequence）任務，如機器翻譯。數學上，若將輸入序列表示為 <span class="math inline">$X = (x_1, x_2, \dots, x_n)$</span>，其中每一個 <span class="math inline">$x_i$</span> 都是一個特徵向量，模型的任務就是學習一個對應函式 <span class="math inline">$f$</span> 來產生輸出 <span class="math inline">$Y$</span>。例如在第一種型別中，輸出可以表示為：</p>
+<div class="math block">
+$$Y = (y_1, y_2, \dots, y_n)$$
+</div>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>學習者已修過圖神經網路、線性代數與機器學習，對於向量空間、矩陣運算以及基本的監督式學習分類與迴歸任務已有扎實底子，因此能迅速理解向量集合與標籤對應的概念。此處的詞彙表示法如獨熱編碼（One-hot encoding）與詞嵌入（Word Embedding）在自然語言處理範疇中相當直觀，不需額外贅述。</p>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在機器學習處理可變長度序列的任務中，關於三種主要的輸出型別，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=0" target="_blank">⏱ 00:00</a></small></p><ol type='A'><li>情感分析（Sentiment Analysis）屬於第一種輸出型別，每一個輸入的詞彙都需要有一個對應的正負面標籤。</li><li>詞性標註（POS tagging）屬於第一種輸出型別，其輸入的向量數目與輸出的標籤數目相同。</li><li>機器翻譯屬於第二種輸出型別，整段輸入文字只需要輸出一個總結性的標籤。</li><li>語音辨識的最終任務通常屬於第二種輸出型別，即給定一整段聲音訊號輸出單一類別。</li></ol><details><summary>看答案</summary><b>(B)</b> 第一種輸出型別的特點是每一個輸入向量都有一個對應的 label，且輸入與輸出的長度相同。詞性標註（POS tagging）正是給定一句話中的每一個詞彙（對應一排向量），並讓機器對每一個詞彙輸出對應的詞性（名詞、動詞等），因此輸入與輸出數目相同，屬於第一型。選項 A 的情感分析是給一整個句子輸出一個 label（正負面），屬於第二型；選項 C 與 D 的機器翻譯與完整的語音辨識涉及長度可能不同的轉換，屬於需要機器自行決定輸出長度的第三型（Sequence-to-sequence）。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T23:40:14</footer></body></html>

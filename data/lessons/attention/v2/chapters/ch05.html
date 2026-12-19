@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 5 章　計算複雜度與自我注意力機制評比</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 5 章　計算複雜度與自我注意力機制評比</h1><p class='src'>來源：<a href="https://arxiv.org/pdf/1706.03762" target="_blank">Attention Is All You Need</a></p><div class='sum'><p>《Transformer 模型的架構與自注意力機制解析》第 5/8 章</p>
+</div>
+<h2>1. 計算複雜度與自我注意力機制評比 <small><a href="https://arxiv.org/pdf/1706.03762#page=6" target="_blank">⏱ p.6</a></small></h2>
+<p><strong>本章要回答的問題</strong>：自我注意力機制在計算複雜度與最大路徑長度上為何優於傳統架構？</p>
+<p><strong>直覺</strong>：這就像是在資料結構中，傳統的循環神經網路（Recurrent Neural Network, RNN）如同一個單向的「鏈結串列（Linked List）」，你必須從頭到尾走訪每一個節點才能找到第 <span class="math inline">$n$</span> 個元素，這在演算法分析中需要 <span class="math inline">$O(n)$</span> 的時間；而自我注意力機制（Self-Attention）則像是「雜湊表（Hash Table）」或是陣列的隨機存取，能夠在常數時間 <span class="math inline">$O(1)$</span> 內直接建立任意兩個元素之間的關聯（p.6）。然而，這個比方不完全成立的地方在於，鏈結串列的空間與更新是循序且動態省記憶體的，但自我注意力在處理長序列時，其矩陣相乘的計算量與記憶體消耗會隨著序列長度呈平方級成長（p.6–7）。</p>
+<p><strong>正式說明</strong>：在序列長度為 <span class="math inline">$n$</span>、表示維度為 <span class="math inline">$d$</span>、卷積核心大小為 <span class="math inline">$k$</span>、限制注意力鄰居大小為 <span class="math inline">$r$</span> 的條件下，我們可以從三個維度來評估各類層類型（Layer Type）：總計算複雜度（Complexity per Layer）、序列操作數（Sequential Operations）以及最大路徑長度（Maximum Path Length）（p.6）。自我注意力層的每層計算複雜度為 <span class="math inline">$O(n^2 \cdot d)$</span>，其序列操作數為常數 <span class="math inline">$O(1)$</span>，最大路徑長度亦為 <span class="math inline">$O(1)$</span>（p.6）。相較之下，循環層的每層計算複雜度為 <span class="math inline">$O(n \cdot d^2)$</span>，序列操作數為 <span class="math inline">$O(n)$</span>，最大路徑長度為 <span class="math inline">$O(n)$</span>（p.6）。當序列長度 <span class="math inline">$n$</span> 小於表示維度 <span class="math inline">$d$</span> 時（這在現代機器翻譯中很常見），自我注意力的計算速度會超越循環層（p.6–7）。</p>
+<p><strong>例子</strong>：假設我們有一個長度 <span class="math inline">$n = 4$</span> 的短句子與維度 <span class="math inline">$d = 2$</span> 的向量表示（補充）。對於自我注意力層而言，其計算複雜度與序列長度平方成正比，即 <span class="math inline">$4^2 \times 2 = 32$</span> 的運算規模，且需要 <span class="math inline">$O(1)$</span> 的序列操作步驟；而對於循環神經網路，其序列操作數隨著長度線性成長，需要完整的 4 個循序步驟才能完成整個序列的特徵傳遞。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為「自我注意力機制的計算複雜度 <span class="math inline">$O(n^2 \cdot d)$</span> 永遠比循環網路的 <span class="math inline">$O(n \cdot d^2)$</span> 高」。正確的理解是：當序列長度 <span class="math inline">$n$</span>小於特徵維度 <span class="math inline">$d$</span>（例如短句子搭配較大的隱藏層維度）時，自我注意力的計算速度反而比循環層更快（p.6–7）。另一個誤解是認為卷積網路不需要任何堆疊即可捕捉全域依賴，但實際上單一卷積層無法連接所有位置，必須透過多層堆疊或膨脹卷積（Dilated Convolutions）來增加路徑長度（p.7）。</p>
+<p><strong>小結</strong>：</p>
+<ul>
+<li>自我注意力機制透過常數級的序列操作與最大路徑長度 <span class="math inline">$O(1)$</span>，大幅提升了長距離依賴的學習效率。</li>
+<li>當序列長度小於表示維度時，自我注意力層的計算速度優於傳統循環神經網路。</li>
+<li>為了在超長序列任務中保持高效，未來可透過限制鄰居大小 <span class="math inline">$r$</span> 的區域性自我注意力來將最大路徑長度控制在 <span class="math inline">$O(n/r)$</span>（p.7）。</li>
+</ul>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>在演算法與資料結構中，時間複雜度分析（如大 O 符號 <span class="math inline">$O(\cdot)$</span>）與矩陣乘法的計算成本是評估模型運算效率的基礎工具。</p>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 當我們在處理一個序列長度 <span class="math inline">$n$</span> 遠大於表示維度 <span class="math inline">$d$</span>（即 <span class="math inline">$n &gt; d$</span>）的超長文本時，關於自我注意力機制（Self-Attention）與循環層（Recurrent Layer）的運算效能表現，下列敘述何者正確？</b> <small><a href="https://arxiv.org/pdf/1706.03762#page=6" target="_blank">⏱ p.6</a></small></p><ol type='A'><li>自我注意力的每層計算複雜度 <span class="math inline">$O(n^2 \cdot d)$</span> 在此情況下會比循環層的 <span class="math inline">$O(n \cdot d^2)$</span> 更具有計算效率優勢。</li><li>循環層的序列操作數為 <span class="math inline">$O(n)$</span>，因此在平行化訓練上始終優於自我注意力機制。</li><li>自我注意力的每層計算複雜度 <span class="math inline">$O(n^2 \cdot d)$</span> 會變得很巨大，此時若不採用限制鄰居大小等方法，其計算成本會超越傳統循環層。</li><li>自我注意力機制的最大路徑長度會隨著序列長度 <span class="math inline">$n$</span> 增加而變成 <span class="math inline">$O(n)$</span>，因此失去了常數路徑的優勢。</li></ol><details><summary>看答案</summary><b>(C)</b> 正確答案是第三個選項。根據課文說明，自我注意力的每層計算複雜度為 <span class="math inline">$O(n^2 \cdot d)$</span>，當序列長度 <span class="math inline">$n$</span>大於表示維度 <span class="math inline">$d$</span> 時，這個平方項會導致計算成本大幅增加，因此論文提到為了改善極長序列的效能，可以限制自我注意力只考慮大小為 <span class="math inline">$r$</span> 的鄰居（p.6-7）。第一個選項錯在搞反了 <span class="math inline">$n$</span> 與 <span class="math inline">$d$</span> 的大小關係（當 <span class="math inline">$n$</span> 小於 <span class="math inline">$d$</span> 時自我注意力才較快）；第二個選項混淆了「平行化」與「計算複雜度」的概念（循環層序列操作為 <span class="math inline">$O(n)$</span>，無法平行化）；第四個選項錯誤，自我注意力的最大路徑長度固定為 <span class="math inline">$O(1)$</span>，並不會隨 <span class="math inline">$n$</span> 變成 <span class="math inline">$O(n)$</span>。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:42:20</footer></body></html>

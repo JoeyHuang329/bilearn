@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 8 章　二維子空間中的幾何反射與振幅放大機制</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 8 章　二維子空間中的幾何反射與振幅放大機制</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 8/9 章</p>
+</div>
+<h2>1. 二維子空間中的幾何反射與振幅放大機制 <small><a href="https://youtu.be/RQWpF2Gb-gU?t=1317" target="_blank">⏱ 21:57</a></small></h2>
+<p>在 Grover 演算法中，即便狀態向量位於高維希爾伯特空間，整體的幾何運動其實被限制在一個由「目標態（Secret Key Direction）」與「非目標態均勻疊加（Equal Balance of Non-key States）」所張成的二維平面（2D Subspace）中。</p>
+<p><strong>直覺說明</strong>
+演算法起始於全域均勻疊加態（Equal Balance State），並設定目標態方向為 <span class="math inline">$y$</span> 軸，非目標態均勻疊加方向為 <span class="math inline">$x$</span> 軸。演算法的核心理念是透過交替執行兩次幾何反射來達成振幅放大機制（Amplitude Amplification Mechanism）：第一次反射將向量對 <span class="math inline">$x$</span> 軸翻轉，第二次反射則繞著均勻疊加態軸線翻轉。這兩次反射的組合效果，會精準地將態向量往目標態方向「推近」一段角度。</p>
+<p><strong>正式定義與推導</strong>
+設總狀態數為 <span class="math inline">$N$</span>。設 <span class="math inline">$y$</span> 軸為目標態，矩陣基底向量在目標分量以外均為 0。全域均勻疊加態向量記為 <span class="math inline">$B$</span>，其每個分量皆為 <span class="math inline">$1/\sqrt{N}$</span>。向量 <span class="math inline">$B$</span> 與目標態向量點積（Dot Product）結果為：
+<div class="math inline">$$\langle B | \text{Key} \rangle = \frac{1}{\sqrt{N}}$$</div>
+若設向量 <span class="math inline">$B$</span> 與 <span class="math inline">$x$</span> 軸的夾角為 <span class="math inline">$\theta$</span>，則 <span class="math inline">$B$</span> 與 <span class="math inline">$y$</span> 軸夾角的餘弦值等於與 <span class="math inline">$x$</span> 軸夾角的正弦值：
+<div class="math inline">$$\sin(\theta) = \frac{1}{\sqrt{N}}$$</div>
+當 <span class="math inline">$N$</span> 足夠大時，<span class="math inline">$\theta$</span> 為極小角度，可採用近似：
+<div class="math inline">$$\theta \approx \sin(\theta) = \frac{1}{\sqrt{N}}$$</div>
+演算法的單次迭代包含兩個反射步驟：</p>
+<ol>
+<li><strong>Oracle 反射</strong>：透過邏輯閘對目標態進行相位反轉（Sign Flip），在幾何上相當於對 <span class="math inline">$x$</span> 軸進行反射。</li>
+<li><strong>均勻態反射</strong>：繞著均勻疊加態向量 <span class="math inline">$B$</span> 的方向進行反射。
+依據幾何學定理，連續對兩條夾角為 <span class="math inline">$\theta$</span> 的軸線進行反射，其綜合算子效果等同於在平面上進行旋轉（Rotation），旋轉角度為兩軸夾角的兩倍，即 <span class="math inline">$2\theta$</span>。</li>
+</ol>
+<p><strong>具體例子</strong>
+假設狀態總數 <span class="math inline">$N = 100$</span>，則均勻疊加態向量與 <span class="math inline">$x$</span> 軸夾角滿足 <span class="math inline">$\sin(\theta) = 1/\sqrt{100} = 0.1$</span>。演算法開始時，向量 <span class="math inline">$B$</span> 與 <span class="math inline">$x$</span> 軸僅有約 <span class="math inline">$0.1$</span> 弧度的夾角。進行第一次迭代時，先將向量對 <span class="math inline">$x$</span> 軸進行翻轉（使目標態分量變為負值），接著繞著與 <span class="math inline">$x$</span> 軸夾角為 <span class="math inline">$\theta$</span> 的 <span class="math inline">$B$</span> 軸翻轉。這兩次反射完成後，態向量整體朝 <span class="math inline">$y$</span> 軸方向旋轉了 <span class="math inline">$2\theta$</span>（約 <span class="math inline">$0.2$</span> 弧度），使目標態分量與測量機率獲得提升。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在 Grover 演算法的二維子空間幾何模型中，已知均勻疊加態向量與代表非目標態的 <span class="math inline">$x$</span> 軸夾角為 <span class="math inline">$\theta$</span>。若依序執行「對 <span class="math inline">$x$</span> 軸反射（Oracle 反射）」與「對均勻疊加態方向反射」，態向量產生的淨幾何變化為何？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=1317" target="_blank">⏱ 21:57</a></small></p><ol type='A'><li>朝目標態（y 軸）方向旋轉角度 <span class="math inline">$2\theta$</span></li><li>朝目標態（y 軸）方向旋轉角度 <span class="math inline">$\theta$</span></li><li>沿 y 軸進行鏡像對稱反射</li><li>向量長度縮短以提升目標分量比例</li></ol><details><summary>看答案</summary><b>(A)</b> 依據二維幾何性質，連續對兩條相交且夾角為 <span class="math inline">$\theta$</span> 的軸線進行反射，其整體轉換效果等同於旋轉兩軸夾角的兩倍角度（<span class="math inline">$2\theta$</span>），方向為從第一條反射軸朝向第二條反射軸，即朝著目標態方向旋轉。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

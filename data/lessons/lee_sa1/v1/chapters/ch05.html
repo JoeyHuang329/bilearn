@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 5 章　第五章：Softmax 正規化與注意力權重</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 5 章　第五章：Softmax 正規化與注意力權重</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《自注意力機制 (Self-attention) (上) 講義》第 5/6 章</p>
+</div>
+<h2>1. 第五章：Softmax 正規化與注意力權重 <small><a href="https://youtu.be/hYdO9CscNes?t=1538" target="_blank">⏱ 25:38</a></small></h2>
+<p>在上一章我們透過查詢向量（Query）與鍵向量（Key）的內積計算出了原始的關聯分數（Attention Score）。然而，這些直接計算出來的分數在範圍與尺度上可能不太適合直接拿來做加權求和。因此，本章的核心目的便是探討如何將這些分數進行正規化，轉換成具備機率分佈特性的注意力權重（Attention Weight）。</p>
+<p>具體而言，最常見的做法是使用 Softmax 函數。如同多分類問題中的用法一樣，我們將每個原始分數 <span class="math inline">$\alpha$</span> 取指數（Exponential），接著將所有的指數值加總起來進行正規化（Normalize），藉此得到一排經過正規化後的注意力權重 <span class="math inline">$\alpha&#x27;$</span>。用數學式來表示，若我們有一組分數 <span class="math inline">$\alpha_1, \alpha_2, \dots, \alpha_n$</span>，經過 Softmax 轉換後的第 <span class="math inline">$i$</span> 個權重 <span class="math inline">$\alpha_i&#x27;$</span> 可以寫為：</p>
+<div class="math block">
+$$\alpha_i&#x27; = \frac{\exp(\alpha_i)}{\sum_{j} \exp(\alpha_j)}$$
+</div>
+<p>透過這個步驟，所有的注意力權重皆會大於零，且其總和會等於 <span class="math inline">$1$</span>，非常適合用於後續的加權求和計算。</p>
+<p>然而，這並不意味著 Softmax 是唯一的選擇。在實際的模型設計中，這裡所使用的激勵函數（Activation Function）其實具有高度的彈性。你未必要使用 Softmax，甚至有人嘗試過使用 ReLU 等其他激勵函數，實驗結果顯示有時效果甚至比 Softmax 還要好一點。這代表我們可以使用任何高興使用的激勵函數來處理這些分數，Softmax 只是其中最常見的一種標準作法。</p>
+<p>為了更具體地理解這個過程，想像我們計算出某個詞與序列中其他三個詞的原始關聯分數分別為 <span class="math inline">$2.0$</span>、<span class="math inline">$1.0$</span> 與 <span class="math inline">$0.0$</span>。如果我們套用 Softmax 進行正規化，首先會對這些數值取指數得到 <span class="math inline">$e^2 \approx 7.39$</span>、<span class="math inline">$e^1 \approx 2.72$</span> 以及 <span class="math inline">$e^0 = 1$</span>。接著將這三者相加得到總和 <span class="math inline">$7.39 + 2.72 + 1 = 11.11$</span>。最後將各自的指數值除以總和，便能得到大約 <span class="math inline">$0.665$</span>、<span class="math inline">$0.245$</span> 與 <span class="math inline">$0.090$</span> 的注意力權重。這些權重明確地指出了該詞與序列中其他各部分之間的相對重要程度。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於自注意力機制中對注意力分數（Attention Score）進行正規化的過程，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=1538" target="_blank">⏱ 25:38</a></small></p><ol type='A'><li>一定要使用 Softmax 函數，因為它是數學上唯一被證明有效的激勵函數</li><li>Softmax 輸出的一排權重總和不一定為 1，但數值必定大於 0</li><li>除了最常見的 Softmax 之外，也可以嘗試使用 ReLU 等其他激勵函數來處理這些分數</li><li>正規化的主要目的是將分數轉換為負數，以便在後續步驟中抑制不重要的資訊</li></ol><details><summary>看答案</summary><b>(C)</b> 根據課程內容，雖然 Softmax 是最常見的選擇，但這邊使用的激勵函數（Activation Function）並沒有強制限制，你不一定要用 Softmax，甚至有人嘗試過使用 ReLU 等其他函數且效果也不錯，因此選項三為正確敘述。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T23:40:14</footer></body></html>

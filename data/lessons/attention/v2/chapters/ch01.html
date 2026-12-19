@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 1 章　序列轉換與注意力機制的背景動機</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 1 章　序列轉換與注意力機制的背景動機</h1><p class='src'>來源：<a href="https://arxiv.org/pdf/1706.03762" target="_blank">Attention Is All You Need</a></p><div class='sum'><p>《Transformer 模型的架構與自注意力機制解析》第 1/8 章</p>
+</div>
+<h2>1. 序列轉換與注意力機制的背景動機 <small><a href="https://arxiv.org/pdf/1706.03762#page=1" target="_blank">⏱ p.1</a></small></h2>
+<p><strong>本章要回答的問題</strong>：為什麼傳統循環神經網路（Recurrent Neural Networks, RNN）在處理序列時無法平行化且難以學習長距離依賴？</p>
+<p><strong>直覺</strong>：這就像是一條長長的資訊傳遞鏈，每個人只能把訊息悄悄話告訴下一個人。如果你想知道第 100 個人聽到了什麼，訊息必須依序通過前面 99 個人，這不僅速度慢（無法平行化），而且傳到後面常常會失真（梯度消失或爆炸，難以學習長距離依賴）。在圖神經網路中，這類似於訊息傳遞受限於固定的鄰居迭代步數，而全注意力機制（Full Attention Mechanism）則試圖打破這種依賴鏈，讓任意節點（或詞彙）之間能直接建立一對一的捷徑（補充）。</p>
+<p><strong>正式說明</strong>：在序列模型中，循環模型通常沿著符號位置 <span class="math inline">$t$</span> 因子化計算，產生隱藏狀態 <span class="math inline">$h_t$</span>，其函數關係為 <span class="math inline">$h_t = f(h_{t-1}, x_t)$</span>，其中 <span class="math inline">$x_t$</span> 為時間步 <span class="math inline">$t$</span> 的輸入，這項特性導致計算具備強烈的序列相依性，無法在訓練時跨時間步平行化（p.2）。為了衡量隨機變數的波動，若假設查詢向量 <span class="math inline">$q$</span> 與鍵向量 <span class="math inline">$k$</span> 的分量是獨立隨機變數，且均值為 0、變異數為 1，則它們的點積 <span class="math inline">$q \cdot k = \sum_{i=1}^{d_k} q_i k_i$</span> 的均值為 0 且變異數為 <span class="math inline">$d_k$</span>（p.4）。當維度 <span class="math inline">$d_k$</span> 很大時，點積數值會過大，推入使 softmax 函數梯度極小的區域，這正是為什麼需要引入縮放因子 <span class="math inline">$\frac{1}{\sqrt{d_k}}$</span> 的統計學與隨機過程原因（p.4）。</p>
+<p><strong>例子</strong>：考慮一個長度為 3 的句子「The Law will never be perfect」（p.14）。在 RNN 架構中，計算第 5 個字「perfect」的隱藏狀態時，必須依序經過「The」、「Law」、「will」、「never」四個步驟。而在 Transformer 架構中，由於採用了基於注意力機制的編碼器（Encoder）堆疊 <span class="math inline">$N = 6$</span> 層結構，每一層包含多頭自注意力機制（Multi-Head Self-Attention）與位置式完全連接前饋網路（Position-wise Feed-Forward Network），透過殘差連接（Residual Connection）與層正規化（Layer Normalization），其輸出維度保持在 <span class="math inline">$d_{\text{model}} = 512$</span>，讓任意兩個位置之間的計算路徑長度直接降為常數級別（p.3, p.6）。</p>
+<p><strong>常見誤解</strong>：初學者常以為 Transformer 完全不需要任何順序資訊就能辨識句意，但事實上因為其捨棄了循環與卷積結構，模型本身對順序毫無所悉，必須額外透過位置編碼（Positional Encoding）將絕對或相對位置注入輸入嵌入（Input Embeddings）中（p.6）。另一個誤解是認為注意力機制不需要計算矩陣乘法，但實際上它是透過高度最佳化的矩陣運算同時處理所有查詢矩陣 <span class="math inline">$Q$</span>、鍵矩陣 <span class="math inline">$K$</span> 與值矩陣 <span class="math inline">$V$</span>（p.4）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>傳統 RNN 因時間遞迴特性無法在訓練階段平行化序列計算。</li>
+<li>點積注意力機制在高維度下會因變異數增大導致 softmax 梯度過小，故需進行縮放。</li>
+<li>Transformer 捨棄循環與卷積，完全依賴注意力機制來捕捉全域依賴關係並大幅提升訓練效率。</li>
+</ol>
+
+<div class='pre'>📌 <b>先備補充</b>：<p>本章運用了線性代數中的矩陣運算與高維向量內積性質，以及隨機過程裡隨機變數之均值與變異數的數學推導。當處理高維隨機向量的點積時，需掌握其變異數隨維度線性成長的特性，這對理解注意力機制的縮放設計至關重要。</p>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在 Transformer 的自注意力機制中，為什麼當鍵向量的維度 <span class="math inline">$d_k$</span> 很大時，必須在計算點積後除以 <span class="math inline">$\sqrt{d_k}$</span>？</b> <small><a href="https://arxiv.org/pdf/1706.03762#page=1" target="_blank">⏱ p.1</a></small></p><ol type='A'><li>為了防止點積數值過大，導致 softmax 函數進入梯度極小的飽和區</li><li>為了增加模型的參數總量以提升模型的擬合能力</li><li>為了將輸入序列的長度強制對齊到固定的維度大小</li><li>為了消除殘差連接所帶來的數值爆發與不穩定性</li></ol><details><summary>看答案</summary><b>(A)</b> 正確答案是第一個選項。根據隨機過程推導，若 <span class="math inline">$q$</span> 與 <span class="math inline">$k$</span> 的分量為均值 0、變異數 1 的獨立隨機變數，其點積的變異數為 <span class="math inline">$d_k$</span>，當 <span class="math inline">$d_k$</span> 很大時點積數值會過大，將 softmax 推向梯度極小的區域，因此需透過 <span class="math inline">$\sqrt{d_k}$</span> 進行縮放（p.4）。第二個選項對應「增加模型參數」的常見誤解；第三個選項混淆了序列長度對齊；第四個選項則將縮放機制錯誤歸因於殘差連接。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:42:20</footer></body></html>

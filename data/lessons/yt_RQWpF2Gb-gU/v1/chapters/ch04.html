@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 4 章　量子計算抽象層：態向量與離散測量的機率分佈</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 4 章　量子計算抽象層：態向量與離散測量的機率分佈</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 4/9 章</p>
+</div>
+<h2>1. 量子計算抽象層：態向量與離散測量的機率分佈 <small><a href="https://youtu.be/RQWpF2Gb-gU?t=323" target="_blank">⏱ 05:23</a></small></h2>
+<p>在傳統計算中，記憶體內部的狀態與最終讀取出來的資料並無二致，皆為確定的位元串。然而在量子計算的「抽象層（Abstraction layers）」觀點下，兩者有著根本上的差異：量子電腦內部運算時操作的是一個連續的「態向量（State Vector）」，但最終經由測量讀取出的，卻是離散的位元串。此外，量子電腦的讀取結果具備「隨機性（Randomness）」，執行一個量子程式並非直接獲得一個固定輸出，而是決定了一個跨越所有可能輸出的「機率分佈（Probability Distribution）」。</p>
+<p><strong>正式數學模型</strong>：
+考慮一個由 <span class="math inline">$k$</span> 個「量子位元（Qubit）」組成的量子電腦系統：</p>
+<ol>
+<li>最終讀取出的結果為長度為 <span class="math inline">$k$</span> 的離散位元串。</li>
+<li>系統存在 <span class="math inline">$2^k$</span> 個互斥且相異的可能輸出狀態。</li>
+<li>量子程式會在這些可能輸出上建立一個隱式的機率分佈 <span class="math inline">$P(x)$</span>，其中 <span class="math inline">$x \in \{0, 1\}^k$</span>，並滿足總機率歸一化條件：
+<div class="math inline">$$\sum_{x \in \{0, 1\}^k} P(x) = 1$$</div></li>
+<li>這個機率分佈是「隱式（Implicit）」存在的，使用者無法直接觀察到完整的機率分佈，亦無法讓所有可能位元串同時呈現於眼前；每次執行測量時，僅會依據該分佈隨機抽樣並讀取到「單一」位元串。在符號表示上，會使用如 <span class="math inline">$|x\rangle$</span> 的「Ket 記號（Ket notation）」來標示來自量子電腦讀取出的狀態。</li>
+</ol>
+<p><strong>具體例子</strong>：
+以一個 4-Qubit 的量子電腦為例，其最終讀取的位元串長度為 4（例如 <span class="math inline">$|0110\rangle$</span>），總共包含 <span class="math inline">$2^4 = 16$</span> 種可能的離散輸出。不同的量子程式會在這 16 個輸出上設定不同的機率分佈：某些程式可能會將絕大部分機率集中在特定的某個輸出位元串上，而某些程式則可能讓機率極為均勻地分散在所有 16 種位元串之中。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 在 <span class="math inline">$k$</span>-Qubit 量子電腦的抽象層與測量模型中，下列關於狀態與讀取結果的敘述何者正確？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=323" target="_blank">⏱ 05:23</a></small></p><ol type='A'><li>執行量子程式時，使用者可以直接觀察到連續態向量所對應的完整機率分佈</li><li>測量時量子電腦會將所有 <span class="math inline">$2^k$</span> 種可能的位元串同時輸出並呈現給使用者</li><li>系統具備 <span class="math inline">$2^k$</span> 種可能的離散輸出狀態，程式會決定其隱式機率分佈，測量時則隨機獲得其中一個 <span class="math inline">$k$</span>-bit 位元串</li><li>量子記憶體的連續態向量與最終讀取出的離散位元串完全相同，不具有隨機性</li></ol><details><summary>看答案</summary><b>(C)</b> 根據本章的抽象層模型，<span class="math inline">$k$</span>-Qubit 量子電腦有 <span class="math inline">$2^k$</span> 種可能的離散輸出。量子程式操作連續態向量以設定隱式的機率分佈，但在進行測量時，只會隨機抽樣輸出其中單一個長度為 <span class="math inline">$k$</span> 的位元串，使用者無法直接觀察完整分佈或讓所有輸出同時並存。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 2 章　第二章：序列標註與傳統全連接層的極限</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 2 章　第二章：序列標註與傳統全連接層的極限</h1><p class='src'>來源：<a href="https://youtu.be/hYdO9CscNes" target="_blank">【機器學習2021】自注意力機制 (Self-attention) (上)</a></p><div class='sum'><p>《自注意力機制 (Self-attention) (上) 講義》第 2/6 章</p>
+</div>
+<h2>1. 第二章：序列標註與傳統全連接層的極限 <small><a href="https://youtu.be/hYdO9CscNes?t=725" target="_blank">⏱ 12:05</a></small></h2>
+<p>在機器學習的任務中，當我們的輸入與輸出數目相同時，這種型別的問題被稱為<strong>序列標註（Sequence Labeling）</strong>。在序列標註任務中，我們必須為序列中的每一個向量（Vector）都給出一個對應的標籤（Label）。</p>
+<p>面對序列標註，一個最直覺的想法就是採用傳統的**全連接網路（Fully Connected Network, FCN）**來「各個擊破」。也就是不管輸入是否為一個序列，把每一個向量分別獨立輸入到 FCN 中，根據是要做迴歸（Regression）或是分類（Classification）來產生對應的輸出。其數學映射可以簡單表示為：
+<div class="math inline">$$\hat{y}_t = f(x_t)$$</div>
+其中 <span class="math inline">$x_t$</span> 是時間步 <span class="math inline">$t$</span> 的輸入向量，<span class="math inline">$f$</span> 代表 FCN 的權重與激活函數運算，<span class="math inline">$\hat{y}_t$</span> 則是對應的輸出標籤。</p>
+<p>然而，這種作法有嚴重的結構性缺陷。假設我們遇到一個詞性標註（Part-of-Speech Tagging）的句子：「I saw a saw」，句中的第一個「saw」是動詞，第二個「saw」是名詞。對標準的 FCN 而言，由於輸入的向量完全一模一樣，它沒有任何機制去區分這兩個相同的詞在句子中所扮演的不同角色，因此面對相同的輸入，它一定會吐出相同的輸出，導致模型感到困惑。</p>
+<p>為了克服這個缺陷，直覺的做法是讓 FCN 考慮**上下文（Context）**的資訊。我們不再只看單一向量，而是把目標向量與其前後相鄰的幾個向量串接（Concatenate）起來，一起丟進 FCN 裡面。例如在語音處理的作業中，助教可能會讓模型看目前畫格（Frame）的前面 5 個加上後面 5 個，總共 11 個 frame 來決定它的音標。這樣的作法賦予了模型一個有限大小的視窗（Window）來捕捉鄰近資訊。然而，這種基於固定視窗大小的方法依然存在極限：如果我們面臨的任務不是看一個區域的 window 就能解決，而是必須考慮一整個長序列的全局資訊時，傳統全連接層與視窗限制就會顯得力不從心。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於使用傳統全連接層（Fully Connected Network）來處理序列標註（Sequence Labeling）任務，下列敘述何者正確？</b> <small><a href="https://youtu.be/hYdO9CscNes?t=725" target="_blank">⏱ 12:05</a></small></p><ol type='A'><li>如果將單一向量各自獨立輸入全連接層，模型可以完美區分句子中完全相同但詞性不同的字詞。</li><li>為了讓全連接層考慮上下文，可以將目標向量與前後相鄰的向量串接（Concatenate）成一個視窗（Window）輸入。</li><li>基於固定大小視窗的傳統方法，足以應付所有必須考慮一整個長序列全局資訊的複雜任務。</li><li>序列標註任務指的是輸入與輸出數目不相等的機器學習問題。</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 (B) 正確，因為課程中提到若要讓 FCN 考慮上下文，可以把目標向量與前後幾個向量串接起來一起丟入 FCN（如看前後各 5 個，共 11 個）。選項 (A) 錯誤，因為單獨輸入相同字詞會導致 FCN 無法區分不同詞性；選項 (C) 錯誤，視窗方法有其極限，無法解決必須考慮一整個長序列的任務；選項 (D) 錯誤，序列標註是指輸入與輸出數目一樣多的狀況。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T23:40:14</footer></body></html>

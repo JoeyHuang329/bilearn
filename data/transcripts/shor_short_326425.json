@@ -1,0 +1,80 @@
+{
+ "slug": "shor_short_326425",
+ "title": "shor_short.m4a",
+ "youtube_url": "",
+ "lang": null,
+ "method": "gemini:gemini-3.5-flash-lite",
+ "created_at": "2026-12-19T08:08:39",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 14.15,
+   "text": "one of the things I find fascinating about quantum mechanics is how it completely changes the fields of classical information theory and classical computation."
+  },
+  {
+   "start": 14.15,
+   "end": 23.95,
+   "text": "For instance, there are problems that you can solve on a quantum computer in many, many fewer steps than you can solve on a classical computer."
+  },
+  {
+   "start": 23.95,
+   "end": 36.63,
+   "text": "And one of these is the factoring algorithm which can be solved in roughly n cube time on a quantum computer where N is the number of bits and the number you want to factor,"
+  },
+  {
+   "start": 36.63,
+   "end": 43.16,
+   "text": "but it takes an exponentially long time on a classical computer."
+  },
+  {
+   "start": 43.16,
+   "end": 46.55,
+   "text": "So, how does a quantum computer work?"
+  },
+  {
+   "start": 46.55,
+   "end": 49.02,
+   "text": "Well, it's essentially a physics experiment."
+  },
+  {
+   "start": 49.02,
+   "end": 55.45,
+   "text": "Instead of bits, which can either be zero or one and live in a classical computer,"
+  },
+  {
+   "start": 55.45,
+   "end": 105.78,
+   "text": "a quantum computer runs on qubits, which are two level quantum systems which can either be zero or one or some superposition of zero and one,"
+  },
+  {
+   "start": 105.78,
+   "end": 115.86,
+   "text": "and they also can be entangled and can interfere with each other and um have all the properties of quantum systems."
+  },
+  {
+   "start": 115.86,
+   "end": 134.82,
+   "text": "So, the way the quantum factoring algorithm works is you take uh you take the number you want to be factor, and you can turn, using number theory, the problem into a problem of finding the period of a really long sequence."
+  },
+  {
+   "start": 134.82,
+   "end": 141.84,
+   "text": "And then, you use the the quantum computer as computational interferometer."
+  },
+  {
+   "start": 141.84,
+   "end": 149.34,
+   "text": "So, if you shine light through a diffraction grating, it gives you a pattern which tells you the spacing of the grating."
+  },
+  {
+   "start": 149.34,
+   "end": 157.94,
+   "text": "So, we have a periodic pattern and we put the information through a computational interferometer, which gives you the period."
+  },
+  {
+   "start": 157.94,
+   "end": 187.94,
+   "text": "And once you have the period, you can use number theory on a classical computer to factor the number."
+  }
+ ]
+}

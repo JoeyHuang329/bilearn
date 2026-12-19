@@ -1,0 +1,17 @@
+# BiLearn 本地版套件（torch 另外安裝：RTX 50 系列需要 CUDA 12.8 版，見步驟文件）
+google-genai
+anthropic
+opencc-python-reimplemented
+markdown-it-py
+mdit-py-plugins
+pyyaml
+gdown
+gradio>=6
+yt-dlp[default]
+transformers
+numpy
+python-dotenv
+pypdf
+requests
+imageio-ffmpeg
+ipykernel

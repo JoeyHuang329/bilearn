@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>從線性代數與幾何反射剖析 Grover 量子搜尋演算法</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>從線性代數與幾何反射剖析 Grover 量子搜尋演算法</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>本講義旨在擺脫常見科普中「量子疊加即平行運算」的誤解，為具備線性代數與演算法背景的學習者建立嚴謹的量子計算數學模型。內容從態向量、機率振幅與 Born 規則出發，將量子位元抽象化為高維空間中的單位向量。隨後聚焦於 Grover 演算法，詳細解析如何將 NP 問題的黑盒驗證函數轉換為量子 Oracle（符號翻轉），並結合均勻態反射算符，在二維幾何子空間中實現振幅放大。最後導出 O(√N) 時間複雜度與 π/4 係數的幾何推導，提供直覺且精確的量子加速理論架構。</p>
+<p><strong>目錄</strong></p>
+<ul>
+<li><a href="ch01.html">第 1 章　流行科普的量子計算迷思與平行運算誤解</a>（00:00）</li>
+<li><a href="ch02.html">第 2 章　黑盒搜尋測驗與經典 O(N) 複雜度界限</a>（01:05）</li>
+<li><a href="ch03.html">第 3 章　量子搜尋界限與 NP 問題的二次方加速</a>（03:14）</li>
+<li><a href="ch04.html">第 4 章　量子計算抽象層：態向量與離散測量的機率分佈</a>（05:23）</li>
+<li><a href="ch05.html">第 5 章　Born 規則、態向量塌陷與 Qubit 幾何幾何表示</a>（09:08）</li>
+<li><a href="ch06.html">第 6 章　Ket 記號與量子閘的矩陣變換（以 Hadamard 閘為例）</a>（14:02）</li>
+<li><a href="ch07.html">第 7 章　Grover 演算法核心：經典邏輯閘到量子 Oracle 的轉譯</a>（18:21）</li>
+<li><a href="ch08.html">第 8 章　二維子空間中的幾何反射與振幅放大機制</a>（21:57）</li>
+<li><a href="ch09.html">第 9 章　迭代次數 (π/4)√N 推導與幾何路徑直觀</a>（26:47）</li>
+</ul>
+</div>
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+<tr><td>Superposition</td><td>量子疊加</td><td>量子系統同時處於多個基態組合的線性疊加狀態，其狀態由態向量的線性組合表示。</td></tr>
+<tr><td>State Vector</td><td>態向量</td><td>描述量子系統完整狀態的高維單位向量，其每個分量的模長平方代表對應測量結果的機率。</td></tr>
+<tr><td>Qubit (Quantum Bit)</td><td>量子位元</td><td>量子計算的基本資訊單位，數學上表示為二維複數向量空間（或實數單位圓）中的單位向量。</td></tr>
+<tr><td>Born Rule</td><td>波恩規則</td><td>量子力學的基本假定，指出測量量子態得到某一特定基態結果的機率，等於該基態前複數振幅的模長平方。</td></tr>
+<tr><td>Ket Notation</td><td>Ket 記號 / 右矢記號</td><td>由狄拉克引進的符號表示法（如 |0110⟩），用於表示量子態空間中的列向量。</td></tr>
+<tr><td>Hadamard Gate</td><td>哈達瑪閘</td><td>一種單量子位元閘，能將確定基態（如 |0⟩ 或 |1⟩）轉換為概率各半的均勻疊加態。</td></tr>
+<tr><td>Grover&#x27;s Algorithm</td><td>哥羅佛演算法</td><td>由 Lov Grover 於 1996 年提出的量子搜尋演算法，能在 O(√N) 時間內於未排序資料庫或黑盒函數中找到目標解。</td></tr>
+<tr><td>Quantum Oracle</td><td>量子預言機</td><td>將經典驗證函數轉換為量子邏輯閘的黑盒算符，對滿足條件的目標態進行相位反轉（乘以 -1）。</td></tr>
+<tr><td>Amplitude Amplification</td><td>振幅放大</td><td>利用連續的幾何反射操作，逐步增加目標量子態之機率振幅的量子演算法技巧。</td></tr>
+<tr><td>Measurement Collapse</td><td>測量塌陷</td><td>對量子態進行觀測時，連續的態向量瞬間塌陷為單一特定離散基態的物理過程。</td></tr>
+<tr><td>NP Problem</td><td>NP 問題</td><td>可在多項式時間內驗證給定解是否正確的決定性問題集合。</td></tr>
+<tr><td>Quadratic Speedup</td><td>二次方加速</td><td>量子演算法相較於經典演算法在時間複雜度上實現平方根級別的提升（如從 O(N) 降至 O(√N)）。</td></tr>
+</table><h2>自我測驗</h2>
+<h2>延伸閱讀</h2><ul><li>Andy Matuschak &amp; Michael Nielsen - Quantum Computing for the Very Curious (極適合建立長期記憶與幾何直覺的互動式教材)</li><li>Looking Glass Universe (Athena Yoganathan) - Beginner Quantum Physics &amp; Grover&#x27;s Algorithm Video Series</li><li>Adam Brown - Paper on the exact equivalence between colliding blocks computing pi and Grover&#x27;s algorithm (雙物體彈性碰撞計算 π 與 Grover 演算法幾何同構之論文)</li><li>Scott Aaronson - Quantum Computing since Democritus (從計算複雜度理論深入探究量子邊界的經典著作)</li></ul>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

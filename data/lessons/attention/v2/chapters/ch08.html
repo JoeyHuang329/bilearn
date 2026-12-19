@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 8 章　英語選言句法分析與結論展望</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 8 章　英語選言句法分析與結論展望</h1><p class='src'>來源：<a href="https://arxiv.org/pdf/1706.03762" target="_blank">Attention Is All You Need</a></p><div class='sum'><p>《Transformer 模型的架構與自注意力機制解析》第 8/8 章</p>
+</div>
+<h2>1. 英語選言句法分析與結論展望 <small><a href="https://arxiv.org/pdf/1706.03762#page=9" target="_blank">⏱ p.9</a></small></h2>
+<p><strong>本章要回答的問題</strong>：Transformer 是否能成功泛化至結構約束強且長度差異大的句法分析任務？</p>
+<p><strong>直覺</strong>：這就像是一支原本專門在國際田徑賽中奪金的短跑代表隊，當人們懷疑他們只能跑直線時，教練直接派他們去挑戰充滿高度技術性與嚴格欄架規範的跨欄比賽（英語選言句法分析，English Constituency Parsing），結果發現他們不僅能適應，還能跳出極佳的成績（p.9）。不過，這個比方不完全成立的地方在於，田徑隊轉換項目需要大幅更改訓練菜單，但 Transformer 幾乎不需要針對任務做特殊架構修改，僅僅調整了超參數便能跨界（補充）。</p>
+<p><strong>正式說明</strong>：在機器翻譯任務取得突破後，為了驗證 Transformer 的泛化能力（Generalization），作者將其應用於輸出受強烈結構約束且長度顯著大於輸入的句法分析任務（p.9）。在華爾街日報（Wall Street Journal, WSJ）的 Penn Treebank 資料集上，模型配置了 4 層、模型維度 <span class="math inline">$d_{\text{model}} = 1024$</span>，在僅使用 4 萬句的訓練資料下（WSJ only, discriminative），取得了 91.3 的 F1 分數（p.10, Table 4）。而在使用包含約 1700M 句的高信心半監督（Semi-supervised）語料庫時，F1 分數更提升至 92.7（p.9, p.10）。</p>
+<p><strong>例子</strong>：想像一個長度為 <span class="math inline">$n$</span> 的句子輸入模型，其產生的解析樹輸出長度通常會大於 <span class="math inline">$n$</span>，且每個括號與句法標籤都必須嚴格對應（如 NP, VP 等結構約束）。當模型在推論（Inference）階段時，將最大輸出設定為輸入長度加 300，並使用 beam size 為 21 與長度懲罰 <span class="math inline">$\alpha = 0.3$</span>，就能成功輸出結構完整的句法樹（p.9, p.10）。</p>
+<p><strong>常見誤解</strong>：初學者常以為 Transformer 只能處理輸入與輸出長度相近的翻譯任務，且離開了大規模平行語料就無法運作。事實上，它在僅有 4 萬句的小規模資料集（WSJ only）上，就能打敗許多傳統的統計與循環神經網路解析器（p.10）。</p>
+<p><strong>小結</strong>：</p>
+<ul>
+<li>Transformer 不僅能做機器翻譯，也能成功泛化至結構約束強的句法分析任務。</li>
+<li>即使在小規模資料集（WSJ only）的訓練環境下，4 層的 Transformer 依然展現出強大的競爭力。</li>
+<li>透過半監督學習擴充語料後，模型的 F1 分數可進一步提升至 92.7（p.10）。</li>
+</ul>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於 Transformer 模型在英語選言句法分析任務上的表現與設定，下列敘述何者正確？</b> <small><a href="https://arxiv.org/pdf/1706.03762#page=9" target="_blank">⏱ p.9</a></small></p><ol type='A'><li>Transformer 無法處理輸出長度大於輸入長度的任務，因此在句法分析上表現極差。</li><li>在僅使用 WSJ 4萬句訓練資料的小規模設定下，4層的 Transformer 依然能超越部分傳統解析器。</li><li>為了適應句法分析的強烈結構約束，模型架構必須將自注意力機制全面替換為循環神經網路。</li><li>半監督學習設定下，模型不需要任何額外的高信心語料就能直接達到 92.7 的 F1 分數。</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 (1) 正確，對應 p.10 提到即使在 WSJ 僅 4 萬句的訓練集下，4 層 Transformer 表現依然超越了 BerkeleyParser 等傳統模型。選項 (0) 錯誤，因為句法分析的輸出本就顯著大於輸入。選項 (2) 錯誤，Transformer 並未替換為 RNN。選項 (3) 錯誤，半監督學習正是依賴了約 17M 句的額外語料才達到 92.7 F1 分數。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:42:20</footer></body></html>

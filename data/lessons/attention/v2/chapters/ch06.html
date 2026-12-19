@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 6 章　模型訓練與正規化策略</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 6 章　模型訓練與正規化策略</h1><p class='src'>來源：<a href="https://arxiv.org/pdf/1706.03762" target="_blank">Attention Is All You Need</a></p><div class='sum'><p>《Transformer 模型的架構與自注意力機制解析》第 6/8 章</p>
+</div>
+<h2>1. 模型訓練與正規化策略 <small><a href="https://arxiv.org/pdf/1706.03762#page=7" target="_blank">⏱ p.7</a></small></h2>
+<p><strong>本章要回答的問題</strong>：如何設定超參數、優化器及正規化方法以高效訓練 Transformer 模型？</p>
+<p><strong>直覺</strong>：這就像是在調校一個高通量的資料流傳輸系統，當我們透過平行運算讓資料灌進來時，如果沒有設置好學習率的動態調變與水管防漏（正規化），整個系統要嘛因為流量過大而震盪崩潰，要嘛在節點間過擬合（Overfitting）。不過，這比方不完全成立的地方在於，模型訓練不是單純的管線流量控制，而是要在高維度的損失曲面上進行動態優化（補充）。</p>
+<p><strong>正式說明</strong>：在訓練階段，資料集採用 WMT 2014 英文-德文（English-German）資料集（約 4.5 百萬句對）與英文-法文（English-French）資料集，並透過位元組對編碼（Byte-Pair Encoding, BPE）進行切詞 (p.7)。為了在硬體上發揮最高效率，模型使用 Adam 優化器 (Adam optimizer) 進行權重更新，其超參數設定為 <span class="math inline">$\beta_1 = 0.9$</span>、<span class="math inline">$\beta_2 = 0.98$</span> 與 <span class="math inline">$\epsilon = 10^{-9}$</span> (p.7)。學習率（Learning rate）隨訓練步數動態調整的公式如下：
+<div class="math inline">$$\text{lrate} = d_{\text{model}}^{-0.5} \cdot \min(\text{step\_num}^{-0.5}, \text{step\_num} \cdot \text{warmup\_steps}^{-1.5})$$</div>
+其中 <span class="math inline">$d_{\text{model}}$</span> 為模型的隱藏層維度，<span class="math inline">$\text{step\_num}$</span> 代表目前的訓練步數（Training steps），<span class="math inline">$\text{warmup\_steps}$</span> 設定為 4000 (p.7)。此公式在前 4000 步讓學習率線性增加，之後與步數的平方根成反比遞減。此外，模型採用三種正規化策略：殘差 Dropout（Residual Dropout）以 <span class="math inline">$P_{\drop} = 0.1$</span> 的比率作用於子層輸出與嵌入層總和，以及標籤平滑（Label Smoothing）設定 <span class="math inline">$\epsilon_{ls} = 0.1$</span> 來提升準確率 (p.8)。</p>
+<p><strong>例子</strong>：假設模型在第 2000 步時，根據上述公式處於線性成長階段，學習率會隨著 <span class="math inline">$\text{step\_num}$</span> 增加而逐步爬升；當跨過 4000 步的熱身期後，學習率則會轉為依循 <span class="math inline">$\text{step\_num}^{-0.5}$</span> 逐步遞減，確保後期權重更新趨於平穩細緻（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常認為標籤平滑（Label Smoothing）會讓模型對預測結果更加確信、降低不確定性，但事實上，標籤平滑刻意讓模型變得稍微「有些不確定」，這反而能有效防止過擬合並提升整體的 BLEU 分數 (p.8)。另一個誤解是認為 Adam 優化器的學習率是固定不變的，但 Transformer 中採用的是具備預熱（Warmup）與遞減機制的動態學習率排程 (p.7)。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>訓練過程採用 Adam 優化器並配合動態學習率排程，在前 4000 步進行預熱後隨步數遞減 (p.7)。</li>
+<li>批次處理以大約 25000 個來源與目標 Token 的近似長度進行分組 (p.7)。</li>
+<li>透過殘差 Dropout 與標籤平滑來加強正規化，有效避免模型過擬合並提高準確度 (p.8)。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於 Transformer 在訓練階段採用的學習率（Learning rate）調整策略與正規化方法，下列敘述何者正確？</b> <small><a href="https://arxiv.org/pdf/1706.03762#page=7" target="_blank">⏱ p.7</a></small></p><ol type='A'><li>學習率在訓練全程保持固定不變，以確保梯度下降的穩定性。</li><li>學習率在前 4000 步採線性增加，之後隨著訓練步數增加而按反比遞減。</li><li>標籤平滑（Label Smoothing）的主要目的是讓模型對其預測結果保持絕對的確信，藉此降低困惑度。</li><li>殘差 Dropout 僅應用在解碼器的輸出層，不影響編碼器與嵌入層的加總。</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 (2) 正確，對應文中公式，學習率在前 warmup_steps（4000 步）線性增加，之後與步數平方根成反比遞減。選項 (1) 錯在學習率是動態調整的而非固定；選項 (3) 錯在標籤平滑反而讓模型學會更保守、不那麼絕對，以避免過擬合；選項 (4) 錯在 Dropout 同時應用於編碼器與解碼器的子層輸出以及嵌入與位置編碼的總和。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-19T23:42:20</footer></body></html>

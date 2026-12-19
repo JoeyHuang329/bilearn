@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 1 章　流行科普的量子計算迷思與平行運算誤解</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 1 章　流行科普的量子計算迷思與平行運算誤解</h1><p class='src'>來源：<a href="https://www.youtube.com/watch?v=RQWpF2Gb-gU" target="_blank">But what is quantum computing?  (Grover&#x27;s Algorithm)</a></p><div class='sum'><p>《從線性代數與幾何反射剖析 Grover 量子搜尋演算法》第 1/9 章</p>
+</div>
+<h2>1. 流行科普的量子計算迷思與平行運算誤解 <small><a href="https://youtu.be/RQWpF2Gb-gU?t=0" target="_blank">⏱ 00:00</a></small></h2>
+<h3>直覺說明</h3>
+<p>許多流行科普（Pop Science）在介紹量子計算時，常將「量子疊加態（Quantum Superposition）」簡化為「量子電腦能同時代表所有可能的位元串，並在此狀態下同時進行經典電腦的平行運算（Parallel Computing）」。這種簡化極易引發誤解，讓人以為量子加速只是一種「極致的暴力搜尋」。事實上，單純將所有可能性置於疊加態中，並不等於量子電腦已經完成搜尋或處理。</p>
+<h3>正式定義與數學推導</h3>
+<p>為了建立嚴謹的數學直觀，我們將問題抽象化為搜尋一個黑盒函式（Mystery Function） <span class="math inline">$f(x)$</span>。搜尋空間的大小為 <span class="math inline">$N$</span>，其中存在唯一一個秘密金鑰（Secret Key） <span class="math inline">$x^*$</span> 滿足 <span class="math inline">$f(x^*) = 1$</span>，其餘 <span class="math inline">$x \neq x^*$</span> 均滿足 <span class="math inline">$f(x) = 0$</span>。</p>
+<p>若我們將 <span class="math inline">$N$</span> 個可能性建構成均勻的量子疊加態：
+<div class="math inline">$$\vert \psi \rangle = \frac{1}{\sqrt{N}} \sum_{x=0}^{N-1} \vert x \rangle$$</div></p>
+<p>若「量子平行運算」真如科普所言能夠直接輸出結果，我們應該能瞬間獲得答案。然而，量子學會受到「測量（Measurement）」機制的限制。若在此時直接對狀態 <span class="math inline">$\vert \psi \rangle$</span> 進行測量，觀測到目標解 <span class="math inline">$x^*$</span> 的機率為：
+<div class="math inline">$$P(x^*) = \left| \frac{1}{\sqrt{N}} \right|^2 = \frac{1}{N}$$</div></p>
+<p>這與經典電腦（Classical Computer）隨機猜測一次成功的機率完全相同。因此，量子加速的本質絕非「同時執行經典計算」，而是必須在不破壞相干性的前提下，透過高維向量空間的變換來操作機率幅。</p>
+<h3>具體例子</h3>
+<p>假設搜尋空間大小 <span class="math inline">$N = 4$</span>（對應 2 個 Qubit，狀態包含 00, 01, 10, 11），目標解為 <span class="math inline">$x^* = 10$</span>。若僅將系統準備為均勻疊加態：
+<div class="math inline">$$\vert \psi \rangle = \frac{1}{2}\vert 00 \rangle + \frac{1}{2}\vert 01 \rangle + \frac{1}{2}\vert 10 \rangle + \frac{1}{2}\vert 11 \rangle$$</div>
+此時若直接測量，得到 <span class="math inline">$10$</span> 的機率僅有 <span class="math inline">$\left|\frac{1}{2}\right|^2 = \frac{1}{4} = 25\%$</span>。這證明瞭單純「建立疊加」並無法自動解決搜尋問題。</p>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於流行科普中對「量子疊加態」與「量子平行運算」常見迷思的釐清，下列敘述何者最正確？</b> <small><a href="https://youtu.be/RQWpF2Gb-gU?t=0" target="_blank">⏱ 00:00</a></small></p><ol type='A'><li>量子電腦之所以比經典電腦快，是因為疊加態可以同時對所有位元串執行經典邏輯閘，並直接讀出正確結果</li><li>單純將所有可能輸入寫入均勻疊加態中，若未經相干算子處理而直接測量，得到正確答案的機率與經典隨機猜測相同</li><li>量子疊加態實際上無法同時表示多個位元串，科普所提到的「多重狀態」只是實驗上的統計誤差</li><li>黑盒搜尋問題在量子電腦中可以達到 <span class="math inline">$O(1)$</span> 的確定性時間複雜度，不需要任何試錯過程</li></ol><details><summary>看答案</summary><b>(B)</b> 科普最大的迷思是認為「疊加態＝同時進行經典平行運算並直接獲得解答」。事實上，如果只是將所有可能性放在均勻疊加態中直接進行測量，狀態會隨機坍縮，獲得目標解的機率仍只有 <span class="math inline">$1/N$</span>，與經典隨機猜測無異。量子加速必須靠後續的量子算子干涉與振幅放大才能達成。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash｜提示詞 v1｜自介 inputs/profile.txt｜2026-12-19T09:43:20</footer></body></html>

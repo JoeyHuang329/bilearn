@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 1 章　量子計算與古典計算的根本差異</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:24px auto;padding:0 16px;line-height:1.75;color:#222}
+h1{font-size:1.6em}h2{font-size:1.25em;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:1.6em}
+.src{color:#666}.sum{background:#f4f6fb;padding:12px 16px;border-radius:8px}
+.pre{background:#fff8e1;border-left:4px solid #f0b429;padding:8px 12px;margin:10px 0;border-radius:4px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px;vertical-align:top}
+details{background:#f7f7f7;padding:6px 10px;border-radius:6px;margin:6px 0}a{color:#1a5fb4}
+footer{color:#888;font-size:.85em;margin-top:2em;border-top:1px solid #ddd;padding-top:8px}
+@media print{a{color:#000}details{border:1px solid #ccc}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+ onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script></head><body>
+<h1>第 1 章　量子計算與古典計算的根本差異</h1><p class='src'>來源：<a href="https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG" target="_blank">https://youtu.be/hOlOY7NyMfs?si=0LNgpMF9ojHRgvPG</a></p><div class='sum'><p>《量子計算與古典資訊理論的交會：以質因數分解為例》第 1/3 章</p>
+</div>
+<h2>1. 量子計算與古典計算的根本差異 <small><a href="https://youtu.be/hOlOY7NyMfs?t=0" target="_blank">⏱ 00:00</a></small></h2>
+<p><strong>本章要回答的問題</strong>：量子電腦如何透過更少步驟解決古典電腦耗時的問題？</p>
+<p><strong>直覺</strong>：想像你在處理圖神經網路或異質圖的權重優化時，古典電腦就像是一個只能逐一走訪每個鄰居節點的演算法，而量子系統則像是具備某種全域視角，能夠在極短步驟內穿透複雜的網路結構。不過，這種比方在實際物理實作上並不完全成立，因為量子系統並非直接走訪所有路徑，而是透過物理實驗中的量子特性來改寫資訊處理的本質 [00:00]（補充）。</p>
+<p><strong>正式說明</strong>：在古典資訊理論（Classical Information Theory）中，系統的狀態以位元（Bit）表示，其運算步驟隨問題規模呈指數成長。相對地，量子電腦透過對系統狀態的根本改變，能以較少的步驟完成特定運算 [00:00]。以質因數分解演算法（Factoring Algorithm）為例，若令 <span class="math inline">$n$</span> 代表欲分解數字的位元數（Number of bits of the number you want to factor），則在量子電腦上所需的時間複雜度大約為立方級別，即：
+<div class="math inline">$$\mathcal{O}(n^3)$$</div>
+其中 <span class="math inline">$\mathcal{O}$</span> 表示漸進成長率。這與古典電腦（Classical Computer）處理質因數分解時所需的時間形成強烈對比，後者需要指數級長的時間 [00:32]。</p>
+<p><strong>例子</strong>：假設我們想分解一個位元數 <span class="math inline">$n = 10$</span> 的數字。在古典電腦上，若演算法需要耗費大約 <span class="math inline">$2^n$</span> 個步驟，則計算次數約為 <span class="math inline">$2^{10} = 1024$</span> 次；而在量子電腦上，若以 <span class="math inline">$n^3$</span> 的步驟估算，計算次數則僅需 <span class="math inline">$10^3 = 1000$</span> 次（補充）。當 <span class="math inline">$n$</span> 增加到 100 時，古典電腦的 <span class="math inline">$2^{100}$</span> 次方將是天文數字，而量子電腦的 <span class="math inline">$100^3 = 1,000,000$</span> 卻仍在可掌控範圍內（補充）。</p>
+<p><strong>常見誤解</strong>：初學者常誤以為量子電腦只是運算速度比較快的超級古典電腦，只要把頻率拉高就能達到一樣的效果；但正確的理解是，量子計算從根本的資訊理論與物理實作上就與古典計算不同，它是透過減少步驟數來解決問題，而不是靠硬體頻率的暴力破解 [00:00]（補充）。另一個誤解是認為所有問題在量子電腦上都能加速，但實際上只有特定問題（如質因數分解）能展現這種指數級的步驟差異 [00:00]（補充）。</p>
+<p><strong>小結</strong>：</p>
+<ol>
+<li>量子計算徹底改變了古典資訊理論與古典計算的架構。</li>
+<li>質因數分解在量子電腦上僅需約 <span class="math inline">$n^3$</span> 時間，遠快於古典電腦的指數時間。</li>
+<li>量子電腦的效能優勢來自於解決問題時所需的步驟數大幅減少。</li>
+</ol>
+
+<h2>術語表</h2><table><tr><th>English</th><th>中文</th><th>定義</th></tr>
+</table><h2>自我測驗</h2>
+<p><b>1. 關於量子計算與古典計算在處理質因數分解時的根本差異，下列敘述何者正確？</b> <small><a href="https://youtu.be/hOlOY7NyMfs?t=0" target="_blank">⏱ 00:00</a></small></p><ol type='A'><li>量子電腦是靠著極高的硬體時脈頻率，以暴力破解法在短時間內完成古典電腦的所有步驟</li><li>量子電腦透過根本改變資訊處理方式，能以大約 <span class="math inline">$n^3$</span> 的較少步驟解決質因數分解，而古典電腦則需要指數級長的時間</li><li>所有類型的計算問題在量子電腦上都能獲得指數級的步驟縮減</li><li>量子電腦與古典電腦的資訊理論本質完全相同，只是物理載體從電晶體換成了量子位元</li></ol><details><summary>看答案</summary><b>(B)</b> 選項 (B) 正確對應了來源中提到的質因數分解在量子電腦上約需 <span class="math inline">$n^3$</span> 時間、古典電腦則需指數時間的核心論述。選項 (A) 錯在誤解量子優勢來自硬體頻率而非演算法與系統根本差異；選項 (C) 錯在誤以為所有問題都能被量子加速；選項 (D) 忽略了量子計算徹底改變了古典資訊理論的根本事實。</details>
+<footer>由 BiLearn 生成｜gemini:gemini-3.5-flash-lite｜提示詞 v2｜自介 inputs/profile.txt｜2026-12-20T00:22:37</footer></body></html>
